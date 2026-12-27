@@ -5,19 +5,12 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Local Web AI Studio (No API)</title>
+  <title>Local Web AI Studio v2 (Chat + Code + Image)</title>
   <style>
     :root {
-      --bg: #0b0f19;
-      --panel: #131a2a;
-      --border: #24304a;
-      --text: #e8eefc;
-      --muted: #93a4c8;
-      --accent: #3b82f6;
-      --accent-hover: #2563eb;
-      --danger: #ef4444;
-      --ok: #10b981;
-      --warn: #f59e0b;
+      --bg: #0b0f19; --panel: #131a2a; --border: #24304a;
+      --text: #e8eefc; --muted: #93a4c8; --accent: #3b82f6;
+      --danger: #ef4444; --ok: #10b981; --warn: #f59e0b;
     }
     * { box-sizing: border-box; }
     html, body {
@@ -34,185 +27,215 @@
     }
     header {
       background: var(--panel); border-bottom: 1px solid var(--border);
-      padding: 10px 14px; display: flex; flex-direction: column; gap: 8px;
+      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
     }
-    .top-row {
-      display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap;
-    }
-    .brand { font-weight: 700; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+    .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
     .pill {
       font-size: 11px; padding: 3px 8px; border-radius: 999px;
       background: #1c2740; color: var(--muted); border: 1px solid var(--border);
     }
     .pill.ok { color: #6ee7b7; border-color: #065f46; background: #064e3b66; }
     .pill.err { color: #fca5a5; border-color: #7f1d1d; background: #7f1d1d66; }
-    .controls {
-      display: grid; grid-template-columns: 1fr auto auto; gap: 8px; align-items: center;
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .tab-btn {
+      padding: 8px; font-size: 14px; font-weight: 700; border-radius: 10px;
+      background: #0e1422; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
     }
-    select, button, textarea {
-      font-size: 16px; /* Prevents iOS Safari auto-zoom */
-      border-radius: 10px; border: 1px solid var(--border);
+    .tab-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
+    .panel-section { display: none; flex: 1; flex-direction: column; min-height: 0; }
+    .panel-section.active { display: flex; }
+    .sub-controls {
+      padding: 8px 12px; background: #101625; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    select, button, textarea, input {
+      font-size: 16px; border-radius: 10px; border: 1px solid var(--border);
       background: #0e1422; color: var(--text);
     }
-    select { padding: 8px 10px; width: 100%; min-width: 0; font-size: 14px; }
+    select { padding: 8px 10px; flex: 1; min-width: 180px; font-size: 14px; }
     button {
-      padding: 8px 14px; cursor: pointer; font-weight: 600; font-size: 14px;
-      background: var(--accent); border-color: transparent; color: #fff;
-      white-space: nowrap;
+      padding: 8px 13px; cursor: pointer; font-weight: 600; font-size: 14px;
+      background: var(--accent); border-color: transparent; color: #fff; white-space: nowrap;
     }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.secondary { background: #1c253b; border: 1px solid var(--border); color: var(--text); }
     button.danger { background: var(--danger); }
-    .mode-row {
-      display: flex; gap: 6px; overflow-x: auto; padding-bottom: 2px;
-    }
+    .mode-row { display: flex; gap: 6px; overflow-x: auto; }
     .mode-btn {
       font-size: 12px; padding: 5px 10px; border-radius: 8px;
       background: #101726; border: 1px solid var(--border); color: var(--muted);
     }
-    .mode-btn.active {
-      background: #1e3a8a; border-color: var(--accent); color: #fff;
-    }
+    .mode-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
     .progress-wrap {
-      display: none; flex-direction: column; gap: 4px; padding: 8px 14px;
+      display: none; flex-direction: column; gap: 4px; padding: 8px 12px;
       background: #0f1626; border-bottom: 1px solid var(--border);
     }
-    .progress-bar {
-      width: 100%; height: 7px; background: #1d2842; border-radius: 999px; overflow: hidden;
-    }
-    .progress-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981);
-      transition: width 0.2s ease;
-    }
+    .progress-bar { width: 100%; height: 7px; background: #1d2842; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.2s; }
     .progress-text { font-size: 12px; color: var(--muted); word-break: break-word; }
     .chat {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px;
+      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
       -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: 92%; padding: 10px 13px; border-radius: 14px; line-height: 1.5;
+      max-width: 94%; padding: 10px 13px; border-radius: 14px; line-height: 1.5;
       font-size: 15px; word-wrap: break-word;
     }
-    .msg.user {
-      align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px;
-    }
-    .msg.ai {
-      align-self: flex-start; background: var(--panel); border: 1px solid var(--border);
-      border-bottom-left-radius: 4px; width: 100%; max-width: 96%;
-    }
+    .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px; }
+    .msg.ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); width: 100%; }
     .msg.system-note {
       align-self: center; background: #161f33; border: 1px dashed var(--border);
       color: var(--muted); font-size: 13px; text-align: center; max-width: 100%;
     }
-    .code-box {
-      margin: 8px 0; border: 1px solid #2b3a5c; border-radius: 10px;
-      overflow: hidden; background: #070b14;
-    }
+    .code-box { margin: 8px 0; border: 1px solid #2b3a5c; border-radius: 10px; overflow: hidden; background: #070b14; }
     .code-head {
       display: flex; justify-content: space-between; align-items: center;
       padding: 6px 10px; background: #121a2d; font-size: 12px; color: var(--muted);
     }
     .code-actions { display: flex; gap: 6px; }
-    .code-actions button {
-      padding: 3px 8px; font-size: 11px; border-radius: 6px;
-    }
-    pre {
-      margin: 0; padding: 10px; overflow-x: auto; font-size: 13px;
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; color: #dbeafe;
-    }
+    .code-actions button { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
+    pre { margin: 0; padding: 10px; overflow-x: auto; font-size: 13px; font-family: ui-monospace, Menlo, monospace; color: #dbeafe; }
     .composer {
       background: var(--panel); border-top: 1px solid var(--border);
       padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end;
     }
-    textarea {
-      flex: 1; resize: none; min-height: 44px; max-height: 130px;
-      padding: 10px 12px; line-height: 1.4;
-    }
+    textarea { flex: 1; resize: none; min-height: 44px; max-height: 130px; padding: 10px 12px; line-height: 1.4; }
     .stats { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    .img-area {
+      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; align-items: center;
+    }
+    .warn-box {
+      width: 100%; background: #451a0366; border: 1px solid #b45309; color: #fde68a;
+      padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+    }
+    .img-preview {
+      width: 100%; max-width: 384px; aspect-ratio: 1 / 1; background: #070b14;
+      border: 1px dashed var(--border); border-radius: 12px; display: flex;
+      align-items: center; justify-content: center; overflow: hidden; color: var(--muted); font-size: 13px;
+    }
+    .img-preview img { width: 100%; height: 100%; object-fit: contain; display: none; }
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.85);
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
       z-index: 99; flex-direction: column; padding: 12px;
       padding-top: calc(12px + env(safe-area-inset-top));
     }
     .modal.open { display: flex; }
     .modal-bar {
       display: flex; justify-content: space-between; align-items: center;
-      background: var(--panel); padding: 8px 12px; border-radius: 10px 10px 0 0;
-      border: 1px solid var(--border);
+      background: var(--panel); padding: 8px 12px; border-radius: 10px 10px 0 0; border: 1px solid var(--border);
     }
-    iframe#previewFrame {
-      flex: 1; width: 100%; background: #fff; border: 1px solid var(--border);
-      border-top: none; border-radius: 0 0 10px 10px;
-    }
-    @media (max-width: 600px) {
-      .controls { grid-template-columns: 1fr; }
-      .controls-btns { display: flex; gap: 8px; }
-    }
+    iframe#previewFrame { flex: 1; width: 100%; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
   </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚡ Local Web AI <span class="pill">No API • 100% On-Device</span></div>
+      <div class="brand">⚡ Local Web AI v2 <span class="pill">No API</span></div>
       <div id="gpuStatus" class="pill">Checking WebGPU...</div>
     </div>
-
-    <div class="controls">
-      <select id="modelSelect">
-        <optgroup label="📱 iPhone Safe (Crash නොවී වැඩ කරන)">
-          <option value="SmolLM2-360M-Instruct-q4f16_1-MLC">SmolLM2 360M (~210MB • iPhone Safest)</option>
-          <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC" selected>Qwen 2.5 0.5B (~300MB • Best iPhone Chat)</option>
-          <option value="Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 0.5B (~300MB • iPhone Coding)</option>
-          <option value="Qwen3-0.6B-q4f16_1-MLC">Qwen 3 0.6B (~350MB • Latest Tiny)</option>
-        </optgroup>
-        <optgroup label="⚡ iPhone Max / Android (1GB - 2GB)">
-          <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (~710MB • iPhone Max Limit)</option>
-          <option value="Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 1.5B (~880MB • Android/PC)</option>
-        </optgroup>
-        <optgroup label="💻 PC / Mac Desktop Only (iPhone හි Crash වේ!)">
-          <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen 2.5 3B (~2.4GB VRAM • Desktop Only)</option>
-          <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 7B (~5.0GB VRAM • Desktop 7B)</option>
-          <option value="Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 7B (~5.0GB VRAM • Desktop 7B Code)</option>
-        </optgroup>
-      </select>
-      <div style="display:flex; gap:8px;">
-        <button id="loadBtn">Load Model</button>
-        <button id="clearBtn" class="secondary" title="Clear Chat">Clear</button>
-      </div>
-    </div>
-
-    <div class="mode-row">
-      <button class="mode-btn active" data-mode="chat">💬 General Chat</button>
-      <button class="mode-btn" data-mode="code">💻 Web / Code Dev</button>
-      <button class="mode-btn" data-mode="translate">🔄 Code Translator</button>
+    <div class="main-tabs">
+      <button class="tab-btn active" data-tab="chatTab">💬 Chat & Code AI</button>
+      <button class="tab-btn" data-tab="imageTab">🎨 Image AI</button>
     </div>
   </header>
 
-  <div id="progressWrap" class="progress-wrap">
-    <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
-    <div id="progressText" class="progress-text">Initializing...</div>
-  </div>
-
-  <main id="chat" class="chat">
-    <div class="msg system-note">
-      iPhone එකේ Crash නොවී Run කරන්න <b>0.5B</b> හෝ <b>360M</b> Model එකක් තෝරා <b>Load Model</b> ඔබන්න.<br/>
-      (පළමු වතාවේ Download වී Browser Cache එකේ Save වේ. ඊළඟ වතාවේ ඉතා වේගයෙන් Load වේ.)<br/>
-      ⚠️ <b>3B / 7B Models</b> Run කළ හැක්කේ 8GB–16GB+ RAM ඇති Laptop/PC වල පමණි.
+  <!-- TAB 1: CHAT & CODE -->
+  <section id="chatTab" class="panel-section active">
+    <div class="sub-controls">
+      <div class="row">
+        <select id="modelSelect">
+          <optgroup label="📱 iPhone Fastest & Safest">
+            <option value="SmolLM2-360M-Instruct-q4f16_1-MLC" selected>SmolLM2 360M (~210MB • Fastest iPhone Test)</option>
+            <option value="Qwen2.5-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 0.5B (~300MB • Better Chat)</option>
+            <option value="Qwen2.5-Coder-0.5B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 0.5B (~300MB • Coding)</option>
+            <option value="Qwen3-0.6B-q4f16_1-MLC">Qwen 3 0.6B (~350MB • Latest Tiny)</option>
+          </optgroup>
+          <optgroup label="⚡ iPhone Max / Android">
+            <option value="Llama-3.2-1B-Instruct-q4f16_1-MLC">Llama 3.2 1B (~710MB • High RAM)</option>
+            <option value="Qwen2.5-Coder-1.5B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 1.5B (~880MB • Android/PC)</option>
+          </optgroup>
+          <optgroup label="💻 PC / Mac Desktop Only">
+            <option value="Qwen2.5-3B-Instruct-q4f16_1-MLC">Qwen 2.5 3B (~2.4GB • Desktop Only)</option>
+            <option value="Qwen2.5-7B-Instruct-q4f16_1-MLC">Qwen 2.5 7B (~5.0GB • Desktop 7B)</option>
+            <option value="Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC">Qwen 2.5 Coder 7B (~5.0GB • Desktop Code)</option>
+          </optgroup>
+        </select>
+        <select id="cacheSelect" style="flex:0 0 auto; min-width:130px;">
+          <option value="indexeddb" selected>Cache: IndexedDB (iOS)</option>
+          <option value="cache">Cache: CacheAPI</option>
+        </select>
+      </div>
+      <div class="row">
+        <button id="loadBtn">Load Model</button>
+        <button id="clearBtn" class="secondary">Clear Chat</button>
+        <span id="loadHint" style="font-size:12px; color:var(--muted);">මුලින් Load Model ඔබා 100% වෙනකම් ඉන්න</span>
+      </div>
+      <div class="mode-row">
+        <button class="mode-btn active" data-mode="chat">💬 General Chat</button>
+        <button class="mode-btn" data-mode="code">💻 Web / Code Dev</button>
+        <button class="mode-btn" data-mode="translate">🔄 Code Translator</button>
+      </div>
     </div>
-  </main>
 
-  <div class="composer">
-    <textarea id="prompt" rows="1" placeholder="ප්‍රශ්නය හෝ Code task එක ලියන්න..."></textarea>
-    <button id="sendBtn" disabled>Send</button>
-    <button id="stopBtn" class="danger" style="display:none;">Stop</button>
-  </div>
+    <div id="progressWrap" class="progress-wrap">
+      <div class="progress-bar"><div id="progressFill" class="progress-fill"></div></div>
+      <div id="progressText" class="progress-text">Initializing...</div>
+    </div>
+
+    <main id="chat" class="chat">
+      <div class="msg system-note">
+        <b>භාවිතා කරන හැටි:</b><br/>
+        1. iPhone එකේ <b>Safari</b> වලින් Open කර Low Power Mode Off කරන්න.<br/>
+        2. <b>SmolLM2 360M (~210MB)</b> තෝරා <b>Load Model</b> ඔබන්න.<br/>
+        3. 4G වලින් Download වෙන්න <b>විනාඩි 1–4ක්</b> යා හැක. <b>✅ Ready</b> ආ පසු Chat කරන්න!
+      </div>
+    </main>
+
+    <div class="composer">
+      <textarea id="prompt" rows="1" placeholder="පළමුව Load Model ඔබා Ready වෙනකම් ඉන්න..." disabled></textarea>
+      <button id="sendBtn" disabled>Send</button>
+      <button id="stopBtn" class="danger" style="display:none;">Stop</button>
+    </div>
+  </section>
+
+  <!-- TAB 2: IMAGE AI -->
+  <section id="imageTab" class="panel-section">
+    <div class="sub-controls">
+      <div class="row">
+        <button id="loadImgBtn">Load Image Model (Janus-Pro 1B)</button>
+        <button id="unloadImgBtn" class="secondary" disabled>Unload</button>
+      </div>
+    </div>
+    <div id="imgProgressWrap" class="progress-wrap">
+      <div class="progress-bar"><div id="imgProgressFill" class="progress-fill"></div></div>
+      <div id="imgProgressText" class="progress-text">Ready to load...</div>
+    </div>
+    <div class="img-area">
+      <div class="warn-box">
+        ⚠️ <b>Image AI සීමාව:</b> <code>Janus-Pro-1B-ONNX</code> Model එක <b>~2.2 GB</b> වේ.<br/>
+        • <b>PC / Mac (8GB+ RAM)</b> වලදී මෙය WebGPU මගින් Offline Images හදයි.<br/>
+        • <b>iPhone Browser</b> වල ~2GB Tab සීමාව නිසා Load වෙද්දී Crash විය හැක (iPhone වල Offline Images සඳහා App Store හි <b>Off Grid</b> හෝ <b>Draw Things</b> App භාවිතා කරන්න).
+      </div>
+      <div class="img-preview" id="imgPreviewBox">
+        <span id="imgPlaceholder">රූපය මෙහි දිස්වේ (384×384)</span>
+        <img id="genImg" alt="Generated AI Image" />
+      </div>
+      <button id="downloadImgBtn" class="secondary" style="display:none;">⬇ Download PNG</button>
+    </div>
+    <div class="composer">
+      <textarea id="imgPrompt" rows="1" placeholder="Image prompt එක English වලින් ලියන්න (උදා: cute cat astronaut)..." disabled></textarea>
+      <button id="genImgBtn" disabled>Generate</button>
+    </div>
+  </section>
 </div>
 
 <!-- Live HTML Preview Modal -->
 <div id="previewModal" class="modal">
   <div class="modal-bar">
-    <span style="font-size:14px; font-weight:600;">🌐 Live Web Preview (Offline Sandbox)</span>
+    <span style="font-size:14px; font-weight:600;">🌐 Live Web Preview (Offline)</span>
     <button id="closePreview" class="secondary" style="padding:4px 10px;">Close</button>
   </div>
   <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
@@ -223,8 +246,10 @@
 
   const gpuStatus = document.getElementById("gpuStatus");
   const modelSelect = document.getElementById("modelSelect");
+  const cacheSelect = document.getElementById("cacheSelect");
   const loadBtn = document.getElementById("loadBtn");
   const clearBtn = document.getElementById("clearBtn");
+  const loadHint = document.getElementById("loadHint");
   const progressWrap = document.getElementById("progressWrap");
   const progressFill = document.getElementById("progressFill");
   const progressText = document.getElementById("progressText");
@@ -236,10 +261,22 @@
   const previewFrame = document.getElementById("previewFrame");
   const closePreview = document.getElementById("closePreview");
 
+  // Image UI
+  const loadImgBtn = document.getElementById("loadImgBtn");
+  const unloadImgBtn = document.getElementById("unloadImgBtn");
+  const imgProgressWrap = document.getElementById("imgProgressWrap");
+  const imgProgressFill = document.getElementById("imgProgressFill");
+  const imgProgressText = document.getElementById("imgProgressText");
+  const imgPromptEl = document.getElementById("imgPrompt");
+  const genImgBtn = document.getElementById("genImgBtn");
+  const genImg = document.getElementById("genImg");
+  const imgPlaceholder = document.getElementById("imgPlaceholder");
+  const downloadImgBtn = document.getElementById("downloadImgBtn");
+
   const SYSTEM_PROMPTS = {
     chat: "You are a helpful, concise, accurate local AI assistant.",
-    code: "You are an expert software and web developer. Provide clean, working code inside fenced markdown code blocks (like ```html, ```js, ```python, ```cpp, ```rust). Keep explanations brief.",
-    translate: "You are an expert code translator. Translate the user's code accurately to the requested programming language, preserving logic and memory safety, and output inside a fenced markdown code block."
+    code: "You are an expert web and software developer. Provide clean, working code inside fenced markdown code blocks (like ```html, ```js, ```python, ```cpp, ```rust).",
+    translate: "You are an expert code translator. Translate the user's code accurately to the target language inside a fenced markdown code block."
   };
 
   let currentMode = "chat";
@@ -249,13 +286,30 @@
   let isGenerating = false;
   let shouldStop = false;
   let history = [];
+  let timerHandle = null;
 
-  // 1. Check WebGPU & shader-f16 support
+  // Image AI state
+  let tfModule = null;
+  let imgProcessor = null;
+  let imgModel = null;
+  let lastImgUrl = null;
+
+  // Tab switching
+  document.querySelectorAll(".tab-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
+      document.querySelectorAll(".panel-section").forEach(p => p.classList.remove("active"));
+      btn.classList.add("active");
+      document.getElementById(btn.dataset.tab).classList.add("active");
+    });
+  });
+
+  // Check WebGPU
   async function checkGPU() {
     if (!("gpu" in navigator)) {
       gpuStatus.textContent = "WebGPU Not Found";
       gpuStatus.className = "pill err";
-      addNote("⚠️ ඔබේ Browser එකේ WebGPU ක්‍රියාත්මක නැත. iPhone Settings → Safari → Advanced → Feature Flags හි WebGPU On කරන්න, නැත්නම් iOS 26+ වෙත Update කරන්න.");
+      addNote("⚠️ ඔබේ Browser එකේ WebGPU නැත. iPhone Settings → Safari → Advanced → Feature Flags හි WebGPU On කරන්න.");
       return;
     }
     try {
@@ -268,12 +322,10 @@
     } catch (e) {
       gpuStatus.textContent = "WebGPU Blocked";
       gpuStatus.className = "pill err";
-      addNote("❌ WebGPU ආරම්භ කිරීමට නොහැකි විය: " + e.message);
     }
   }
   checkGPU();
 
-  // Mode buttons
   document.querySelectorAll(".mode-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
@@ -284,82 +336,123 @@
 
   function resolveModelId(selectedId) {
     if (hasF16) return selectedId;
-    const f32Candidate = selectedId.replace("-q4f16_1-MLC", "-q4f32_1-MLC");
+    const f32Candidate = selectedId.replace("-q4f16_1-MLC", "-q4f32_1-MLC").replace("-q0f16-MLC", "-q0f32-MLC");
     const exists = webllm.prebuiltAppConfig.model_list.some(m => m.model_id === f32Candidate);
     return exists ? f32Candidate : selectedId;
   }
 
-  // 2. Load Model
-  loadBtn.addEventListener("click", async () => {
-    if (!hasWebGPU) {
-      alert("WebGPU නොමැතිව මෙය Run කළ නොහැක. Safari settings පරීක්ෂා කරන්න.");
-      return;
+  async function unloadImageModel() {
+    if (imgModel && typeof imgModel.dispose === "function") {
+      await imgModel.dispose();
     }
-    const rawId = modelSelect.value;
-    const modelId = resolveModelId(rawId);
+    imgModel = null;
+    imgProcessor = null;
+    imgPromptEl.disabled = true;
+    genImgBtn.disabled = true;
+    unloadImgBtn.disabled = true;
+  }
+
+  async function unloadChatModel() {
+    if (engine && typeof engine.unload === "function") {
+      await engine.unload();
+    }
+    engine = null;
+    promptEl.disabled = true;
+    sendBtn.disabled = true;
+  }
+
+  // LOAD CHAT MODEL
+  loadBtn.addEventListener("click", async () => {
+    if (!hasWebGPU) return alert("WebGPU නොමැතිව මෙය Run කළ නොහැක.");
+    const modelId = resolveModelId(modelSelect.value);
+    const cacheBackend = cacheSelect.value;
 
     loadBtn.disabled = true;
+    promptEl.disabled = true;
     sendBtn.disabled = true;
     progressWrap.style.display = "flex";
-    progressFill.style.width = "0%";
-    progressText.textContent = `Preparing ${modelId}...`;
+    progressFill.style.width = "2%";
+    loadHint.textContent = "Downloading...";
+
+    const startMs = Date.now();
+    let lastStatus = "Connecting to HuggingFace...";
+    if (timerHandle) clearInterval(timerHandle);
+    timerHandle = setInterval(() => {
+      const sec = Math.floor((Date.now() - startMs) / 1000);
+      progressText.textContent = `⏳ [${sec}s] ${lastStatus}`;
+    }, 1000);
 
     try {
-      if (engine && typeof engine.unload === "function") {
-        progressText.textContent = "Freeing previous model memory...";
-        await engine.unload();
-        engine = null;
+      await unloadImageModel();
+      await unloadChatModel();
+
+      const appConfig = { ...webllm.prebuiltAppConfig, cacheBackend };
+      const rec = appConfig.model_list.find(m => m.model_id === modelId);
+      if (rec?.model) {
+        lastStatus = "Testing HuggingFace connection...";
+        progressText.textContent = lastStatus;
+        const ctrl = new AbortController();
+        const tid = setTimeout(() => ctrl.abort(), 15000);
+        const testRes = await fetch(rec.model + "mlc-chat-config.json", { signal: ctrl.signal });
+        clearTimeout(tid);
+        if (!testRes.ok) throw new Error(`HuggingFace HTTP ${testRes.status}`);
       }
 
+      lastStatus = "Downloading model files (4G වලින් විනාඩි 1-4ක් යා හැක)...";
+      progressText.textContent = lastStatus;
+
       engine = await webllm.CreateMLCEngine(modelId, {
+        appConfig,
         initProgressCallback: (p) => {
-          const pct = Math.round((p.progress || 0) * 100);
+          const pct = Math.max(2, Math.round((p.progress || 0) * 100));
           progressFill.style.width = pct + "%";
-          progressText.textContent = p.text || `Loading: ${pct}%`;
+          lastStatus = p.text || `Loading ${pct}%`;
+          const sec = Math.floor((Date.now() - startMs) / 1000);
+          progressText.textContent = `⏳ [${sec}s] ${lastStatus}`;
         }
       });
 
+      clearInterval(timerHandle);
+      timerHandle = null;
       history = [];
+      progressFill.style.width = "100%";
       progressText.textContent = `✅ Ready: ${modelId}`;
+      loadHint.textContent = "✅ Model Ready!";
+      promptEl.disabled = false;
+      promptEl.placeholder = "දැන් ප්‍රශ්නය හෝ Code task එක ලියන්න...";
       sendBtn.disabled = false;
-      addNote(`✅ ${modelId} සාර්ථකව Load විය! දැන් Offline පවා Chat කරන්න පුළුවන්.`);
+      addNote(`✅ <b>${modelId}</b> Load විය! දැන් ඔබට චැට් කරන්න පුළුවන්.`);
     } catch (err) {
+      clearInterval(timerHandle);
+      timerHandle = null;
       console.error(err);
-      progressText.textContent = "❌ Error: " + err.message;
-      addNote("❌ Model Load Error: " + err.message + " (කුඩා Model එකක් තෝරා උත්සාහ කරන්න)");
+      const msg = err.name === "AbortError" ? "Network Timeout (HuggingFace සම්බන්ධතාවය Slow/Blocked)" : err.message;
+      progressText.textContent = "❌ Error: " + msg;
+      loadHint.textContent = "❌ Failed";
+      addNote("❌ Load Error: " + msg + "<br/>Safari වලින් උත්සාහ කරන්න, Low Power Mode Off කරන්න.");
     } finally {
       loadBtn.disabled = false;
     }
   });
 
-  // 3. Clear Chat
   clearBtn.addEventListener("click", async () => {
     history = [];
     chatEl.innerHTML = "";
-    if (engine && typeof engine.resetChat === "function") {
-      await engine.resetChat();
-    }
-    addNote("🧹 Chat history පිරිසිදු කරන ලදී (Memory නිදහස් විය).");
+    if (engine && typeof engine.resetChat === "function") await engine.resetChat();
+    addNote("🧹 Chat history පිරිසිදු කරන ලදී.");
   });
 
-  // 4. Send Message
   async function sendMessage() {
     const text = promptEl.value.trim();
     if (!text || !engine || isGenerating) return;
-
     promptEl.value = "";
     promptEl.style.height = "auto";
     addUserMsg(text);
 
-    // Keep last 6 turns to prevent mobile Safari memory overflow
     history.push({ role: "user", content: text });
-    if (history.length > 12) history = history.slice(-12);
+    if (history.length > 10) history = history.slice(-10);
 
-    const messages = [
-      { role: "system", content: SYSTEM_PROMPTS[currentMode] },
-      ...history
-    ];
-
+    const messages = [{ role: "system", content: SYSTEM_PROMPTS[currentMode] }, ...history];
     const aiBox = createAIMsg();
     const contentDiv = aiBox.querySelector(".ai-body");
     const statsDiv = aiBox.querySelector(".stats");
@@ -375,17 +468,11 @@
 
     try {
       const chunks = await engine.chat.completions.create({
-        messages,
-        stream: true,
-        temperature: currentMode === "chat" ? 0.7 : 0.3,
-        max_tokens: 1024
+        messages, stream: true, temperature: currentMode === "chat" ? 0.7 : 0.3, max_tokens: 1024
       });
-
       for await (const chunk of chunks) {
         if (shouldStop) {
-          if (typeof engine.interruptGenerate === "function") {
-            engine.interruptGenerate();
-          }
+          if (typeof engine.interruptGenerate === "function") engine.interruptGenerate();
           break;
         }
         const delta = chunk.choices?.[0]?.delta?.content || "";
@@ -396,7 +483,6 @@
           chatEl.scrollTop = chatEl.scrollHeight;
         }
       }
-
       history.push({ role: "assistant", content: fullText });
       const sec = Math.max((performance.now() - t0) / 1000, 0.1);
       statsDiv.textContent = `${tokenCount} chunks • ${(tokenCount / sec).toFixed(1)} tok/s`;
@@ -418,34 +504,144 @@
     promptEl.style.height = Math.min(promptEl.scrollHeight, 130) + "px";
   });
 
-  // Safe HTML escaper + Code block formatter
+  // LOAD IMAGE AI (Janus-Pro-1B-ONNX)
+  loadImgBtn.addEventListener("click", async () => {
+    if (!hasWebGPU) return alert("Image AI සඳහා WebGPU අවශ්‍යයි.");
+    loadImgBtn.disabled = true;
+    imgProgressWrap.style.display = "flex";
+    imgProgressFill.style.width = "2%";
+    imgProgressText.textContent = "Loading Transformers.js & unloading Chat RAM...";
+
+    try {
+      await unloadChatModel();
+      if (!tfModule) {
+        tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+      }
+      const { AutoProcessor, MultiModalityCausalLM } = tfModule;
+      const modelId = "onnx-community/Janus-Pro-1B-ONNX";
+
+      const fileProgress = {};
+      const onProg = (p) => {
+        if (p.status === "progress" && p.total) {
+          fileProgress[p.file] = { loaded: p.loaded, total: p.total };
+          let l = 0, t = 0;
+          for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
+          const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
+          imgProgressFill.style.width = pct + "%";
+          imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}MB / ${(t/1e6).toFixed(0)}MB)`;
+        } else if (p.status === "initiate") {
+          imgProgressText.textContent = `Fetching ${p.file}...`;
+        }
+      };
+
+      imgProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
+      imgModel = await MultiModalityCausalLM.from_pretrained(modelId, {
+        dtype: hasF16 ? {
+          prepare_inputs_embeds: "q4", language_model: "q4f16",
+          lm_head: "fp16", gen_head: "fp16", gen_img_embeds: "fp16", image_decode: "fp32"
+        } : {
+          prepare_inputs_embeds: "fp32", language_model: "q4",
+          lm_head: "fp32", gen_head: "fp32", gen_img_embeds: "fp32", image_decode: "fp32"
+        },
+        device: {
+          prepare_inputs_embeds: "wasm", language_model: "webgpu",
+          lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu"
+        },
+        progress_callback: onProg
+      });
+
+      imgProgressFill.style.width = "100%";
+      imgProgressText.textContent = "✅ Image Model Ready!";
+      imgPromptEl.disabled = false;
+      genImgBtn.disabled = false;
+      unloadImgBtn.disabled = false;
+    } catch (err) {
+      console.error(err);
+      imgProgressText.textContent = "❌ Error: " + err.message;
+      loadImgBtn.disabled = false;
+    }
+  });
+
+  unloadImgBtn.addEventListener("click", async () => {
+    await unloadImageModel();
+    loadImgBtn.disabled = false;
+    imgProgressText.textContent = "Unloaded.";
+  });
+
+  genImgBtn.addEventListener("click", async () => {
+    const promptText = imgPromptEl.value.trim();
+    if (!promptText || !imgModel || !imgProcessor) return;
+
+    genImgBtn.disabled = true;
+    imgProgressWrap.style.display = "flex";
+    imgProgressFill.style.width = "0%";
+    imgProgressText.textContent = "Preparing prompt...";
+
+    try {
+      const { BaseStreamer } = tfModule;
+      const numTokens = imgProcessor.num_image_tokens;
+      let count = null;
+      class ImgStreamer extends BaseStreamer {
+        put() {
+          if (count === null) { count = 0; return; }
+          count++;
+          const pct = Math.round((count / numTokens) * 100);
+          imgProgressFill.style.width = pct + "%";
+          imgProgressText.textContent = `🎨 Generating image: ${pct}% (${count}/${numTokens} tokens)`;
+        }
+        end() {}
+      }
+
+      const inputs = await imgProcessor([{ role: "<|User|>", content: promptText }], {
+        chat_template: "text_to_image"
+      });
+      const outputs = await imgModel.generate_images({
+        ...inputs,
+        min_new_tokens: numTokens,
+        max_new_tokens: numTokens,
+        do_sample: true,
+        streamer: new ImgStreamer()
+      });
+
+      const blob = await outputs[0].toBlob();
+      if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
+      lastImgUrl = URL.createObjectURL(blob);
+      genImg.src = lastImgUrl;
+      genImg.style.display = "block";
+      imgPlaceholder.style.display = "none";
+      downloadImgBtn.style.display = "inline-block";
+      imgProgressText.textContent = "✅ Image Generated Locally!";
+    } catch (err) {
+      imgProgressText.textContent = "❌ Generation Error: " + err.message;
+    } finally {
+      genImgBtn.disabled = false;
+    }
+  });
+
+  downloadImgBtn.addEventListener("click", () => {
+    if (!lastImgUrl) return;
+    const a = document.createElement("a");
+    a.href = lastImgUrl;
+    a.download = "local-ai-image.png";
+    a.click();
+  });
+
   function escapeHtml(str) {
     return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
 
   function renderMarkdown(text) {
     const codeFence = new RegExp("\\x60\\x60\\x60(\\w*)\\n([\\s\\S]*?)\\x60\\x60\\x60", "g");
-    let out = "";
-    let lastIdx = 0;
-    let match;
+    let out = "", lastIdx = 0, match;
     while ((match = codeFence.exec(text)) !== null) {
-      const before = text.slice(lastIdx, match.index);
-      out += escapeHtml(before).replace(/\n/g, "<br>");
+      out += escapeHtml(text.slice(lastIdx, match.index)).replace(/\n/g, "<br>");
       const lang = (match[1] || "code").toLowerCase();
-      const rawCode = match[2];
-      const encoded = encodeURIComponent(rawCode);
+      const encoded = encodeURIComponent(match[2]);
       const canPreview = lang === "html" || lang === "svg";
-      out += `
-        <div class="code-box">
-          <div class="code-head">
-            <span>${escapeHtml(lang)}</span>
-            <div class="code-actions">
-              ${canPreview ? `<button class="run-btn" data-code="${encoded}">▶ Run Web Preview</button>` : ""}
-              <button class="secondary copy-btn" data-code="${encoded}">Copy</button>
-            </div>
-          </div>
-          <pre>${escapeHtml(rawCode)}</pre>
-        </div>`;
+      out += `<div class="code-box"><div class="code-head"><span>${escapeHtml(lang)}</span><div class="code-actions">
+        ${canPreview ? `<button class="run-btn" data-code="${encoded}">▶ Run Web Preview</button>` : ""}
+        <button class="secondary copy-btn" data-code="${encoded}">Copy</button>
+      </div></div><pre>${escapeHtml(match[2])}</pre></div>`;
       lastIdx = codeFence.lastIndex;
     }
     out += escapeHtml(text.slice(lastIdx)).replace(/\n/g, "<br>");
