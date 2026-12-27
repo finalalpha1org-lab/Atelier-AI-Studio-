@@ -2,7 +2,8 @@
 
 A zero-backend, privacy-first web application for running compressed **Large Language Models (LLMs)**, **Code Assistants**, and **Stable Diffusion Image Generation** 100% locally inside your browser—with no API keys, no subscriptions, and offline support.
 
-🌐 **Live Site:** `https://finalalpha1org-lab.github.io/`
+🌐 **Live Site:** 
+https://finalalpha1org-lab.github.io/Local-Ai-/
 
 ---
 
