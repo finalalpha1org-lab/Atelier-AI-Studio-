@@ -1,4 +1,4 @@
-const CACHE_NAME = "local-ai-v7-shell";
+const CACHE_NAME = "local-ai-v7.1-shell";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
