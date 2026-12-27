@@ -1370,14 +1370,18 @@ let skillRenderToken = 0;
       const batch = filtered.slice(idx, idx + 200);
       idx += 200;
       skillGrid.insertAdjacentHTML("beforeend", batch.map(skillCardHtml).join(""));
-      if (idx < filtered.length) requestAnimationFrame(appendMore);
+      if (idx < filtered.length) requestAnimationFrame(appendMore); // 👈 මේ පේළිය ඇතුළටත් දාන්න
     }
     if (idx < filtered.length) requestAnimationFrame(appendMore);
   }
+if (idx < filtered.length) requestAnimationFrame(appendMore);
+  }
+  autoSkillBtn.addEventListener("click", () => {
     autoSkillEnabled = !autoSkillEnabled;
     autoSkillBtn.textContent = autoSkillEnabled ? "🧠 Auto-Skill: ON" : "🧠 Auto-Skill: OFF";
     autoSkillBtn.className = autoSkillEnabled ? "active-toggle" : "secondary";
   });
+    
   skillSearchInput.addEventListener("input", renderSkillGrid);
   skillCatFilter.addEventListener("change", renderSkillGrid);
   toggleAddSkillBtn.addEventListener("click", () => customSkillBox.classList.toggle("open"));
