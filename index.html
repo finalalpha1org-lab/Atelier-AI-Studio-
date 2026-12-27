@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Local AI Studio v5 (On-Device LLM &amp; Diffusion)</title>
+  <title>Local AI Studio v6</title>
   <style>
     :root {
       --bg: #0b0f19; --panel: #131a2a; --border: #24304a;
@@ -17,135 +17,151 @@
       margin: 0; padding: 0; height: 100%;
       background: var(--bg); color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 12px;
       overscroll-behavior: none;
     }
     .app {
       display: flex; flex-direction: column; height: 100dvh;
-      max-width: 980px; margin: 0 auto;
+      max-width: 1140px; margin: 0 auto;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
     header {
       background: var(--panel); border-bottom: 1px solid var(--border);
-      padding: 10px 12px; display: flex; flex-direction: column; gap: 8px;
+      padding: 7px 10px; display: flex; flex-direction: column; gap: 6px;
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .brand { font-weight: 700; font-size: 15px; display: flex; align-items: center; gap: 6px; }
+    .brand { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; }
     .pill {
-      font-size: 11px; padding: 3px 8px; border-radius: 999px;
+      font-size: 10px; padding: 2px 6px; border-radius: 999px;
       background: #1c2740; color: var(--muted); border: 1px solid var(--border);
     }
     .pill.ok { color: #6ee7b7; border-color: #065f46; background: #064e3b66; }
     .pill.err { color: #fca5a5; border-color: #7f1d1d; background: #7f1d1d66; }
-    .main-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
     .tab-btn {
-      padding: 8px; font-size: 14px; font-weight: 700; border-radius: 10px;
+      padding: 5px 8px; font-size: 12px; font-weight: 700; border-radius: 8px;
       background: #0e1422; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
     }
     .tab-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
     .panel-section { display: none; flex: 1; flex-direction: column; min-height: 0; }
     .panel-section.active { display: flex; }
     .sub-controls {
-      padding: 8px 12px; background: #101625; border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 8px;
+      padding: 6px 10px; background: #101625; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 6px;
     }
-    .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
     select, button, textarea, input, a.btn-link {
-      font-size: 16px; border-radius: 10px; border: 1px solid var(--border);
+      font-size: 12px; border-radius: 8px; border: 1px solid var(--border);
       background: #0e1422; color: var(--text); text-decoration: none;
     }
-    select, input[type="number"] { padding: 8px 10px; font-size: 13px; }
-    select { flex: 1; min-width: 190px; }
+    select, input[type="number"] { padding: 6px 8px; }
+    select { flex: 1; min-width: 150px; }
     button, a.btn-link {
-      padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 13px;
+      padding: 6px 10px; cursor: pointer; font-weight: 600; font-size: 11.5px;
       background: var(--accent); border-color: transparent; color: #fff;
-      white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+      white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.secondary, a.btn-link.secondary { background: #1c253b; border: 1px solid var(--border); color: var(--text); }
     button.danger { background: var(--danger); }
     .file-pick-label {
-      flex: 1; padding: 9px 12px; border-radius: 10px; background: #059669;
-      color: #fff; font-weight: 700; font-size: 13px; text-align: center; cursor: pointer;
+      flex: 1; padding: 6px 10px; border-radius: 8px; background: #059669;
+      color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; cursor: pointer;
     }
     .file-pick-label.disabled { opacity: 0.45; pointer-events: none; }
-    .mode-row { display: flex; gap: 6px; overflow-x: auto; }
+    .mode-row { display: flex; gap: 5px; overflow-x: auto; }
     .mode-btn {
-      font-size: 12px; padding: 5px 10px; border-radius: 8px;
+      font-size: 11px; padding: 4px 8px; border-radius: 7px;
       background: #101726; border: 1px solid var(--border); color: var(--muted);
     }
     .mode-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
     .progress-wrap {
-      display: none; flex-direction: column; gap: 4px; padding: 8px 12px;
+      display: none; flex-direction: column; gap: 3px; padding: 6px 10px;
       background: #0f1626; border-bottom: 1px solid var(--border);
     }
-    .progress-bar { width: 100%; height: 7px; background: #1d2842; border-radius: 999px; overflow: hidden; }
+    .progress-bar { width: 100%; height: 5px; background: #1d2842; border-radius: 999px; overflow: hidden; }
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.2s; }
-    .progress-text { font-size: 12px; color: var(--muted); word-break: break-word; }
+    .progress-text { font-size: 11px; color: var(--muted); word-break: break-word; }
     .chat {
-      flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 10px;
+      flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;
       -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: 94%; padding: 10px 13px; border-radius: 14px; line-height: 1.5;
-      font-size: 15px; word-wrap: break-word;
+      max-width: 94%; padding: 8px 10px; border-radius: 10px; line-height: 1.42;
+      font-size: 12.5px; word-wrap: break-word;
     }
-    .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 4px; }
+    .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 3px; }
     .msg.ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); width: 100%; }
     .msg.system-note {
       align-self: center; background: #161f33; border: 1px dashed var(--border);
-      color: var(--muted); font-size: 13px; text-align: left; width: 100%;
+      color: var(--muted); font-size: 11px; text-align: left; width: 100%;
     }
-    .code-box { margin: 8px 0; border: 1px solid #2b3a5c; border-radius: 10px; overflow: hidden; background: #070b14; }
+    .code-box { margin: 6px 0; border: 1px solid #2b3a5c; border-radius: 8px; overflow: hidden; background: #070b14; }
     .code-head {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 6px 10px; background: #121a2d; font-size: 12px; color: var(--muted);
+      padding: 4px 8px; background: #121a2d; font-size: 10.5px; color: var(--muted);
     }
-    .code-actions { display: flex; gap: 6px; }
-    .code-actions button { padding: 3px 8px; font-size: 11px; border-radius: 6px; }
-    pre { margin: 0; padding: 10px; overflow-x: auto; font-size: 13px; font-family: ui-monospace, Menlo, monospace; color: #dbeafe; }
+    .code-actions { display: flex; gap: 4px; }
+    .code-actions button { padding: 2px 6px; font-size: 10px; border-radius: 5px; }
+    pre { margin: 0; padding: 8px; overflow-x: auto; font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #dbeafe; }
     .composer {
       background: var(--panel); border-top: 1px solid var(--border);
-      padding: 10px 12px; display: flex; gap: 8px; align-items: flex-end;
+      padding: 7px 10px; display: flex; gap: 6px; align-items: flex-end;
     }
-    textarea { flex: 1; resize: none; min-height: 44px; max-height: 130px; padding: 10px 12px; line-height: 1.4; }
-    .stats { font-size: 11px; color: var(--muted); margin-top: 6px; }
+    textarea { flex: 1; resize: none; min-height: 36px; max-height: 110px; padding: 7px 10px; line-height: 1.35; font-size: 12.5px; }
+    .stats { font-size: 10px; color: var(--muted); margin-top: 4px; }
+
+    /* Large Image Canvas & Zoomable Preview */
     .img-area {
-      flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; align-items: center;
+      flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center;
     }
     .info-box {
       width: 100%; background: #161f33; border: 1px solid var(--border); color: var(--muted);
-      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.5;
+      padding: 7px 10px; border-radius: 8px; font-size: 11px; line-height: 1.4;
     }
     .img-preview {
-      width: 100%; max-width: 512px; aspect-ratio: 1 / 1; background: #070b14;
-      border: 1px dashed var(--border); border-radius: 12px; display: flex;
-      align-items: center; justify-content: center; overflow: hidden; color: var(--muted); font-size: 13px;
+      width: 100%; max-width: 820px; min-height: 320px; flex: 1;
+      aspect-ratio: 1 / 1; background: #070b14;
+      border: 1px dashed var(--border); border-radius: 10px; display: flex;
+      align-items: center; justify-content: center; overflow: hidden;
+      color: var(--muted); font-size: 11.5px; position: relative; cursor: zoom-in;
     }
+    .img-preview.wide { aspect-ratio: 16 / 9; }
     .img-preview img { width: 100%; height: 100%; object-fit: contain; display: none; }
+    .img-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+
+    /* Modals */
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.88);
-      z-index: 99; flex-direction: column; padding: 12px;
-      padding-top: calc(12px + env(safe-area-inset-top));
+      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      z-index: 99; flex-direction: column; padding: 8px;
+      padding-top: calc(8px + env(safe-area-inset-top));
     }
     .modal.open { display: flex; }
     .modal-bar {
-      display: flex; justify-content: space-between; align-items: center;
-      background: var(--panel); padding: 8px 12px; border-radius: 10px 10px 0 0; border: 1px solid var(--border);
+      display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
+      background: var(--panel); padding: 6px 10px; border-radius: 8px 8px 0 0; border: 1px solid var(--border);
+      font-size: 12px;
     }
-    iframe#previewFrame { flex: 1; width: 100%; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 10px 10px; }
+    iframe#previewFrame { flex: 1; width: 100%; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; }
+    .zoom-viewport {
+      flex: 1; width: 100%; overflow: auto; background: #05070d; border: 1px solid var(--border);
+      border-top: none; border-radius: 0 0 8px 8px; display: flex; align-items: center; justify-content: center;
+      padding: 8px;
+    }
+    .zoom-viewport img { max-width: 100%; max-height: 100%; object-fit: contain; transition: width 0.15s ease; }
   </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚡ Local AI Studio v5 <span class="pill">No API • 100% On-Device</span></div>
+      <div class="brand">⚡ Local AI Studio v6 <span class="pill">No API • On-Device</span></div>
       <div id="gpuStatus" class="pill">Checking WebGPU...</div>
     </div>
     <div class="main-tabs">
       <button class="tab-btn active" data-tab="chatTab">💬 Chat &amp; Code AI</button>
-      <button class="tab-btn" data-tab="imageTab">🎨 Image AI </button>
+      <button class="tab-btn" data-tab="imageTab">🎨 Image AI (Up to 8K)</button>
     </div>
   </header>
 
@@ -154,7 +170,7 @@
     <div class="sub-controls">
       <div class="row">
         <label for="localFileInput" id="filePickLabel" class="file-pick-label">
-          📂 Open Local .gguf File from Storage (Offline)
+          📂 Open Local .gguf File (Offline)
         </label>
         <input type="file" id="localFileInput" style="display:none;" />
         <button id="clearBtn" class="secondary">Clear</button>
@@ -173,13 +189,13 @@
               SmolLM2 360M (Q4_0 • 230 MB • iPhone Safest)
             </option>
             <option value="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf">
-              Qwen 3 0.6B (Q4_K_M • 397 MB • Smart Reasoning)
+              Qwen 3 0.6B (Q4_K_M • 397 MB • Smart Tiny)
             </option>
             <option value="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q3_K_S.gguf">
-              Qwen 3.5 0.8B (Q3_K_S • ~410 MB • Ultra Compressed)
+              Qwen 3.5 0.8B (Q3_K_S • ~410 MB • Compressed)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q3_k_m.gguf">
-              Qwen 2.5 Coder 0.5B (Q3_K_M • ~420 MB • Mobile Coding)
+              Qwen 2.5 Coder 0.5B (Q3_K_M • ~420 MB • Mobile Code)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf">
               Qwen 2.5 0.5B (Q4_K_M • 491 MB • Chat)
@@ -188,7 +204,7 @@
 
           <optgroup label="⚡ High-RAM Phone / Android / Tablet (660MB – 1.12GB GGUF)">
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-IQ3_M.gguf">
-              Llama 3.2 1B (IQ3_M • 660 MB • Compressed 3-bit)
+              Llama 3.2 1B (IQ3_M • 660 MB • 3-bit Compressed)
             </option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf">
               Llama 3.2 1B (Q4_K_M • 808 MB • Balanced)
@@ -197,7 +213,7 @@
               Gemma 3 1B (Q4_K_M • 806 MB • Google Tiny)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf">
-              Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Strong Coding)
+              Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Strong Code)
             </option>
           </optgroup>
 
@@ -219,7 +235,7 @@
             </option>
           </optgroup>
 
-          <optgroup label="🚀 PC / Mac High-VRAM 7B (WebGPU In-Browser + GGUF Download)">
+          <optgroup label="🚀 PC / Mac High-VRAM 7B (WebGPU In-Browser + GGUF)">
             <option value="webllm:Qwen2.5-3B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf">
               Qwen 2.5 3B (WebGPU • ~2.4 GB VRAM • PC)
             </option>
@@ -242,19 +258,19 @@
       </div>
 
       <div class="row">
-        <select id="backendSelect" style="min-width:140px;">
-          <option value="cpu" selected>GGUF Engine: CPU Safe (low ram)</option>
-          <option value="auto">GGUF Engine: Auto WebGPU + CPU</option>
+        <select id="backendSelect" style="min-width:135px;">
+          <option value="cpu" selected>Engine: CPU Safe ( Low RAM)</option>
+          <option value="auto">Engine: Auto WebGPU + CPU</option>
         </select>
         <select id="ctxSelect" style="min-width:110px;">
-          <option value="1024" selected>Context: 1024 (Mobile Safe)</option>
-          <option value="2048">Context: 2048 (Balanced)</option>
-          <option value="4096">Context: 4096 (PC Only)</option>
+          <option value="1024" selected>Ctx: 1024 (Mobile)</option>
+          <option value="2048">Ctx: 2048</option>
+          <option value="4096">Ctx: 4096 (PC)</option>
         </select>
       </div>
 
       <div class="mode-row">
-        <button class="mode-btn active" data-mode="chat">💬 General Chat</button>
+        <button class="mode-btn active" data-mode="chat">💬 Chat</button>
         <button class="mode-btn" data-mode="code">💻 Web / Code Dev</button>
         <button class="mode-btn" data-mode="translate">🔄 Code Translator</button>
       </div>
@@ -267,10 +283,7 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b>How to use Local AI Studio v5:</b><br/>
-        • <b>Save Once, Run Forever Offline:</b> Pick a compressed model above, click <b>⬇ Save .gguf</b> to save the single file to your device, then tap <b>📂 Open Local .gguf File</b> anytime without using mobile data.<br/>
-        • <b>Run Directly in Browser:</b> Tap <b>☁️ Load Online</b> to download &amp; cache inside your browser.<br/>
-        • <b>Device Guide:</b> Mobile Safari works reliably with <b>135M–600M</b> models. PC/Mac with 8GB–16GB+ RAM can run <b>3B–7B</b> models (use the WebGPU 7B options for live 7B browser chat).
+        <b>Quick Guide:</b> Select a model and click <b>⬇ Save .gguf</b> once to store it locally, then open it anytime via <b>📂 Open Local .gguf File</b> without internet. Or tap <b>☁️ Load Online</b> to run directly in browser. (PC users can run <b>3B–7B WebGPU</b> models.)
       </div>
     </main>
 
@@ -281,18 +294,27 @@
     </div>
   </section>
 
-  <!-- TAB 2: IMAGE AI (COMPRESSED STABLE DIFFUSION + JANUS) -->
+  <!-- TAB 2: IMAGE AI (COMPRESSED STABLE DIFFUSION + JANUS + UP TO 8K) -->
   <section id="imageTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
         <select id="imgModelSelect">
-          <option value="sdxs" selected>Stable Diffusion XS DreamShaper (FP16 Compressed • ~880 MB • 1-Step Fast)</option>
-          <option value="janus">DeepSeek Janus-Pro 1B (ONNX WebGPU • ~2.2 GB • High Detail)</option>
+          <option value="sdxs" selected>SDXS-512 DreamShaper (FP16 Compressed • ~880 MB • 1-Step)</option>
+          <option value="janus">DeepSeek Janus-Pro 1B (ONNX WebGPU • ~2.2 GB)</option>
         </select>
-        <input id="seedInput" type="number" placeholder="Seed (-1 = Random)" value="-1" style="width:130px;" />
+        <select id="resSelect" style="flex:0 0 auto; min-width:170px;">
+          <option value="512x512">512×512 (Native 1:1)</option>
+          <option value="1024x1024" selected>1024×1024 (1K HD • 1:1)</option>
+          <option value="2048x2048">2048×2048 (2K • 1:1)</option>
+          <option value="4096x4096">4096×4096 (4K UHD • 1:1)</option>
+          <option value="3840x2160">3840×2160 (4K UHD • 16:9)</option>
+          <option value="7680x4320">7680×4320 (8K UHD • 16:9 • PC)</option>
+          <option value="7680x7680">7680×7680 (8K • 1:1 • PC)</option>
+        </select>
+        <input id="seedInput" type="number" placeholder="Seed (-1)" value="-1" style="width:92px;" title="Seed (-1 = Random)" />
       </div>
       <div class="row">
-        <button id="loadImgBtn">Load / Prepare Image Model</button>
+        <button id="loadImgBtn">Load Image Model</button>
         <button id="unloadImgBtn" class="secondary" disabled>Unload</button>
         <button id="purgeImgBtn" class="secondary">Clear Cache</button>
       </div>
@@ -305,18 +327,20 @@
 
     <div class="img-area">
       <div class="info-box">
-        <b>Compressed Stable Diffusion (SDXS-512):</b> Runs 100% locally via WebGPU (~880 MB total: Text Encoder 246 MB + UNet 632 MB + Tiny VAE 2.5 MB). Components are loaded sequentially and released after use to minimize RAM usage, and cached in your browser so you don't re-download them.<br/>
-        <i>Note: Requires WebGPU. Best on PC/Mac or high-RAM devices (iPhone Safari enforces a strict ~2GB per-tab memory limit).</i>
+        <b>Pipeline:</b> Generates native 512×512 (SDXS) or 384×384 (Janus) on WebGPU, then runs a crisp <b>Detail Sharpen + Progressive Upscaler</b> up to <b>4K / 8K (7680×4320)</b>. Tap the image to zoom in full-screen. <i>(8K export requires a PC/Mac with sufficient RAM; mobile Safari may limit canvases above 4K.)</i>
       </div>
-      <div class="img-preview">
-        <span id="imgPlaceholder">Generated image will appear here (512×512)</span>
+      <div class="img-preview" id="imgPreviewBox" title="Tap for Fullscreen Zoom Preview">
+        <span id="imgPlaceholder">Image preview area (supports up to 8K zoom &amp; export)</span>
         <img id="genImg" alt="Generated AI Image" />
       </div>
-      <button id="downloadImgBtn" class="secondary" style="display:none;">⬇ Download PNG</button>
+      <div class="img-actions">
+        <button id="fullscreenImgBtn" class="secondary" style="display:none;">🔍 Fullscreen Zoom Preview</button>
+        <button id="downloadImgBtn" style="display:none;">⬇ Download PNG</button>
+      </div>
     </div>
 
     <div class="composer">
-      <textarea id="imgPrompt" rows="1" placeholder="Enter image prompt in English (e.g. cyberpunk neon city at night, 8k)..." disabled></textarea>
+      <textarea id="imgPrompt" rows="1" placeholder="Enter image prompt in English (e.g. futuristic neon cyberpunk city, ultra detailed)..." disabled></textarea>
       <button id="genImgBtn" disabled>Generate</button>
     </div>
   </section>
@@ -325,10 +349,26 @@
 <!-- Live HTML Preview Modal -->
 <div id="previewModal" class="modal">
   <div class="modal-bar">
-    <span style="font-size:14px; font-weight:600;">🌐 Live Web Preview (Offline Sandbox)</span>
+    <span style="font-weight:600;">🌐 Live Web Preview (Offline Sandbox)</span>
     <button id="closePreview" class="secondary" style="padding:4px 10px;">Close</button>
   </div>
   <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+</div>
+
+<!-- Fullscreen Zoomable Image Modal -->
+<div id="imgZoomModal" class="modal">
+  <div class="modal-bar">
+    <span id="zoomInfo" style="font-weight:600;">🖼 Fullscreen Preview</span>
+    <div style="display:flex; gap:5px; align-items:center;">
+      <button class="secondary zoom-btn" data-zoom="fit">Fit</button>
+      <button class="secondary zoom-btn" data-zoom="1">100%</button>
+      <button class="secondary zoom-btn" data-zoom="2">200%</button>
+      <button id="closeZoomModal" class="danger">Close</button>
+    </div>
+  </div>
+  <div class="zoom-viewport">
+    <img id="zoomImgEl" alt="Zoomed Preview" />
+  </div>
 </div>
 
 <script type="module">
@@ -366,6 +406,7 @@
   const closePreview = document.getElementById("closePreview");
 
   const imgModelSelect = document.getElementById("imgModelSelect");
+  const resSelect = document.getElementById("resSelect");
   const seedInput = document.getElementById("seedInput");
   const loadImgBtn = document.getElementById("loadImgBtn");
   const unloadImgBtn = document.getElementById("unloadImgBtn");
@@ -375,9 +416,15 @@
   const imgProgressText = document.getElementById("imgProgressText");
   const imgPromptEl = document.getElementById("imgPrompt");
   const genImgBtn = document.getElementById("genImgBtn");
+  const imgPreviewBox = document.getElementById("imgPreviewBox");
   const genImg = document.getElementById("genImg");
   const imgPlaceholder = document.getElementById("imgPlaceholder");
+  const fullscreenImgBtn = document.getElementById("fullscreenImgBtn");
   const downloadImgBtn = document.getElementById("downloadImgBtn");
+  const imgZoomModal = document.getElementById("imgZoomModal");
+  const zoomInfo = document.getElementById("zoomInfo");
+  const zoomImgEl = document.getElementById("zoomImgEl");
+  const closeZoomModal = document.getElementById("closeZoomModal");
 
   const SYSTEM_PROMPTS = {
     chat: "You are a helpful, concise, accurate local AI assistant.",
@@ -389,7 +436,7 @@
   let wllama = null;
   let webllmEngine = null;
   let webllmModule = null;
-  let activeChatEngine = null; // "wllama" | "webllm"
+  let activeChatEngine = null;
   let hasWebGPU = false;
   let hasF16 = false;
   let isGenerating = false;
@@ -397,15 +444,16 @@
   let history = [];
   let timerHandle = null;
 
-  // Image state
-  let activeImgEngine = null; // "sdxs" | "janus"
+  let activeImgEngine = null;
   let sdReady = false;
   let sdTokenizer = null;
   let ortModule = null;
   let tfModule = null;
   let janusProcessor = null;
   let janusModel = null;
+  let lastRawCanvas = null;
   let lastImgUrl = null;
+  let lastImgSizeLabel = "";
 
   const SD_CACHE_NAME = "sdxs-onnx-cache-v1";
   const SDXS_URLS = {
@@ -421,6 +469,18 @@
   }
   modelSelect.addEventListener("change", syncDownloadLink);
   syncDownloadLink();
+
+  function updatePreviewAspect() {
+    const [w, h] = resSelect.value.split("x").map(Number);
+    imgPreviewBox.classList.toggle("wide", w > h);
+  }
+  resSelect.addEventListener("change", async () => {
+    updatePreviewAspect();
+    if (lastRawCanvas) {
+      await exportAndDisplayFromRaw(lastRawCanvas, "Re-scaling");
+    }
+  });
+  updatePreviewAspect();
 
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
@@ -469,10 +529,7 @@
   }
 
   async function unloadChatModels() {
-    if (wllama) {
-      await wllama.exit().catch(() => {});
-      wllama = null;
-    }
+    if (wllama) { await wllama.exit().catch(() => {}); wllama = null; }
     if (webllmEngine && typeof webllmEngine.unload === "function") {
       await webllmEngine.unload().catch(() => {});
       webllmEngine = null;
@@ -509,18 +566,13 @@
         if (!hasWebGPU) throw new Error("WebGPU is required for 7B WebGPU desktop models.");
         statusMsg = "Loading WebLLM WebGPU runtime...";
         progressText.textContent = statusMsg;
-        if (!webllmModule) {
-          webllmModule = await import("https://esm.run/@mlc-ai/web-llm");
-        }
+        if (!webllmModule) webllmModule = await import("https://esm.run/@mlc-ai/web-llm");
         let targetId = payload.replace(/^webllm:/, "");
         if (!hasF16) {
           const f32Id = targetId.replace("-q4f16_1-MLC", "-q4f32_1-MLC");
-          if (webllmModule.prebuiltAppConfig.model_list.some(m => m.model_id === f32Id)) {
-            targetId = f32Id;
-          }
+          if (webllmModule.prebuiltAppConfig.model_list.some(m => m.model_id === f32Id)) targetId = f32Id;
         }
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
-        const chatOpts = isIOS ? { context_window_size: 2048 } : undefined;
         webllmEngine = await webllmModule.CreateMLCEngine(
           targetId,
           {
@@ -528,22 +580,16 @@
               const pct = Math.max(2, Math.round((p.progress || 0) * 100));
               progressFill.style.width = pct + "%";
               statusMsg = p.text || `Loading ${pct}%`;
-              const sec = Math.floor((Date.now() - startMs) / 1000);
-              progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+              progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
             }
           },
-          chatOpts
+          isIOS ? { context_window_size: 2048 } : undefined
         );
         activeChatEngine = "webllm";
       } else {
         const n_ctx = parseInt(ctxSelect.value, 10) || 1024;
         const useAutoGpu = backendSelect.value === "auto" && hasWebGPU;
-        const params = {
-          n_ctx,
-          n_gpu_layers: useAutoGpu ? 9999 : 0,
-          cache_ram_mib: 128,
-          jinja: true
-        };
+        const params = { n_ctx, n_gpu_layers: useAutoGpu ? 9999 : 0, cache_ram_mib: 128, jinja: true };
 
         statusMsg = "Initializing llama.cpp WASM engine...";
         progressText.textContent = statusMsg;
@@ -566,16 +612,14 @@
               } else {
                 statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
               }
-              const sec = Math.floor((Date.now() - startMs) / 1000);
-              progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+              progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
             }
           });
         }
         activeChatEngine = "wllama";
       }
 
-      clearInterval(timerHandle);
-      timerHandle = null;
+      clearInterval(timerHandle); timerHandle = null;
       history = [];
       progressFill.style.width = "100%";
       progressText.textContent = `✅ Ready: ${displayName}`;
@@ -584,12 +628,11 @@
       sendBtn.disabled = false;
       addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Ready for local inference.`);
     } catch (err) {
-      clearInterval(timerHandle);
-      timerHandle = null;
+      clearInterval(timerHandle); timerHandle = null;
       console.error(err);
       const msg = `${err?.name || "Error"}: ${err?.message || String(err)}`;
       progressText.textContent = "❌ " + msg;
-      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}<br/>Tip: Models larger than ~2GB in WASM exceed browser 32-bit tab memory limits. For 7B in-browser on PC, use the <b>WebGPU</b> options, or click <b>⬇ Save .gguf</b> for desktop apps.`);
+      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}<br/>Tip: Models >2GB in WASM exceed browser 32-bit tab memory limits. For 7B in-browser on PC, pick the <b>WebGPU</b> options, or click <b>⬇ Save .gguf</b> for desktop apps.`);
       await unloadChatModels();
     } finally {
       setBusyLoading(false);
@@ -599,10 +642,7 @@
   localFileInput.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".gguf")) {
-      alert("Please select a valid .gguf model file.");
-      return;
-    }
+    if (!file.name.toLowerCase().endsWith(".gguf")) return alert("Please select a valid .gguf file.");
     await loadChatModel("file", file, `${file.name} (${(file.size/1e6).toFixed(0)} MB)`);
     localFileInput.value = "";
   });
@@ -610,24 +650,19 @@
   loadOnlineBtn.addEventListener("click", async () => {
     const val = modelSelect.value;
     const label = modelSelect.options[modelSelect.selectedIndex].text.trim();
-    const sourceType = val.startsWith("webllm:") ? "webllm" : "url";
-    await loadChatModel(sourceType, val, label);
+    await loadChatModel(val.startsWith("webllm:") ? "webllm" : "url", val, label);
   });
 
   clearBtn.addEventListener("click", async () => {
-    history = [];
-    chatEl.innerHTML = "";
-    if (webllmEngine && typeof webllmEngine.resetChat === "function") {
-      await webllmEngine.resetChat().catch(() => {});
-    }
+    history = []; chatEl.innerHTML = "";
+    if (webllmEngine && typeof webllmEngine.resetChat === "function") await webllmEngine.resetChat().catch(() => {});
     addNote("🧹 Chat history cleared.");
   });
 
   async function sendMessage() {
     const text = promptEl.value.trim();
     if (!text || !activeChatEngine || isGenerating) return;
-    promptEl.value = "";
-    promptEl.style.height = "auto";
+    promptEl.value = ""; promptEl.style.height = "auto";
     addUserMsg(text);
 
     history.push({ role: "user", content: text });
@@ -638,15 +673,11 @@
     const contentDiv = aiBox.querySelector(".ai-body");
     const statsDiv = aiBox.querySelector(".stats");
 
-    isGenerating = true;
-    abortCtrl = new AbortController();
-    sendBtn.style.display = "none";
-    stopBtn.style.display = "inline-block";
+    isGenerating = true; abortCtrl = new AbortController();
+    sendBtn.style.display = "none"; stopBtn.style.display = "inline-block";
 
     const t0 = performance.now();
-    let tokenCount = 0;
-    let fullText = "";
-    let thinkText = "";
+    let tokenCount = 0, fullText = "", thinkText = "";
 
     try {
       const temp = currentMode === "chat" ? 0.7 : 0.25;
@@ -656,41 +687,29 @@
 
       for await (const chunk of stream) {
         if (abortCtrl.signal.aborted) {
-          if (activeChatEngine === "webllm" && typeof webllmEngine.interruptGenerate === "function") {
-            webllmEngine.interruptGenerate();
-          }
+          if (activeChatEngine === "webllm" && typeof webllmEngine.interruptGenerate === "function") webllmEngine.interruptGenerate();
           break;
         }
         const delta = chunk.choices?.[0]?.delta;
         if (delta?.reasoning_content) {
-          thinkText += delta.reasoning_content;
-          tokenCount++;
-          if (!fullText) {
-            contentDiv.innerHTML = `<span style="color:var(--muted); font-size:13px;">💭 Thinking... (${thinkText.length} chars)</span>`;
-          }
+          thinkText += delta.reasoning_content; tokenCount++;
+          if (!fullText) contentDiv.innerHTML = `<span style="color:var(--muted); font-size:11px;">💭 Thinking... (${thinkText.length} chars)</span>`;
         }
         if (delta?.content) {
-          fullText += delta.content;
-          tokenCount++;
+          fullText += delta.content; tokenCount++;
           contentDiv.innerHTML = renderMarkdown(fullText);
           chatEl.scrollTop = chatEl.scrollHeight;
         }
       }
-      if (!fullText && thinkText) {
-        fullText = thinkText;
-        contentDiv.innerHTML = renderMarkdown(fullText);
-      }
+      if (!fullText && thinkText) { fullText = thinkText; contentDiv.innerHTML = renderMarkdown(fullText); }
       history.push({ role: "assistant", content: fullText });
       const sec = Math.max((performance.now() - t0) / 1000, 0.1);
       statsDiv.textContent = `${tokenCount} tokens • ${(tokenCount / sec).toFixed(1)} tok/s`;
     } catch (err) {
-      if (!abortCtrl?.signal?.aborted) {
-        contentDiv.textContent = "⚠️ Error: " + err.message;
-      }
+      if (!abortCtrl?.signal?.aborted) contentDiv.textContent = "⚠️ Error: " + err.message;
     } finally {
       isGenerating = false;
-      sendBtn.style.display = "inline-block";
-      stopBtn.style.display = "none";
+      sendBtn.style.display = "inline-block"; stopBtn.style.display = "none";
       attachCodeButtons(contentDiv);
       chatEl.scrollTop = chatEl.scrollHeight;
     }
@@ -700,10 +719,10 @@
   stopBtn.addEventListener("click", () => { if (abortCtrl) abortCtrl.abort(); });
   promptEl.addEventListener("input", () => {
     promptEl.style.height = "auto";
-    promptEl.style.height = Math.min(promptEl.scrollHeight, 130) + "px";
+    promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
   });
 
-  // Helper: fetch & cache large ONNX buffers with progress
+  // Fetch & Cache ONNX bytes
   async function fetchCachedBytes(url, label) {
     let cache = null;
     try {
@@ -730,33 +749,23 @@
       if (total > 0) {
         const pct = Math.round((loaded / total) * 100);
         imgProgressFill.style.width = pct + "%";
-        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)} MB / ${(total/1e6).toFixed(1)} MB)`;
+        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)} / ${(total/1e6).toFixed(1)} MB)`;
       } else {
         imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
       }
     }
-
     const combined = new Uint8Array(loaded);
     let offset = 0;
-    for (const c of chunks) {
-      combined.set(c, offset);
-      offset += c.byteLength;
-    }
-
+    for (const c of chunks) { combined.set(c, offset); offset += c.byteLength; }
     if (cache) {
-      try {
-        await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } }));
-      } catch {}
+      try { await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } })); } catch {}
     }
     return combined;
   }
 
-  // LOAD IMAGE MODEL
+  // Load Image Model
   loadImgBtn.addEventListener("click", async () => {
-    if (!hasWebGPU) {
-      alert("WebGPU is required for browser-based image generation.");
-      return;
-    }
+    if (!hasWebGPU) return alert("WebGPU is required for browser-based image generation.");
     const choice = imgModelSelect.value;
     loadImgBtn.disabled = true;
     imgProgressWrap.style.display = "flex";
@@ -777,18 +786,15 @@
           ortModule = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.webgpu.min.mjs");
           ortModule.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
         }
-        imgProgressText.textContent = "Loading CLIP ViT-L/14 tokenizer...";
+        imgProgressText.textContent = "Loading CLIP tokenizer...";
         sdTokenizer = await tfModule.AutoTokenizer.from_pretrained("Xenova/clip-vit-large-patch14");
-
-        // Pre-download & cache all 3 ONNX weights sequentially
         await fetchCachedBytes(SDXS_URLS.te, "SDXS Text Encoder (246 MB)");
         await fetchCachedBytes(SDXS_URLS.unet, "SDXS UNet (632 MB)");
         await fetchCachedBytes(SDXS_URLS.vae, "SDXS Tiny VAE (2.5 MB)");
 
-        sdReady = true;
-        activeImgEngine = "sdxs";
+        sdReady = true; activeImgEngine = "sdxs";
         imgProgressFill.style.width = "100%";
-        imgProgressText.textContent = "✅ Compressed Stable Diffusion (SDXS-512) Ready & Cached!";
+        imgProgressText.textContent = "✅ SDXS-512 Ready & Cached!";
       } else {
         const { AutoProcessor, MultiModalityCausalLM } = tfModule;
         const modelId = "onnx-community/Janus-Pro-1B-ONNX";
@@ -800,12 +806,11 @@
             for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
             const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
             imgProgressFill.style.width = pct + "%";
-            imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)} MB / ${(t/1e6).toFixed(0)} MB)`;
+            imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}/${(t/1e6).toFixed(0)} MB)`;
           } else if (p.status === "initiate") {
             imgProgressText.textContent = `Fetching ${p.file}...`;
           }
         };
-
         janusProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
         janusModel = await MultiModalityCausalLM.from_pretrained(modelId, {
           dtype: hasF16 ? {
@@ -821,15 +826,11 @@
           },
           progress_callback: onProg
         });
-
         activeImgEngine = "janus";
         imgProgressFill.style.width = "100%";
         imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
       }
-
-      imgPromptEl.disabled = false;
-      genImgBtn.disabled = false;
-      unloadImgBtn.disabled = false;
+      imgPromptEl.disabled = false; genImgBtn.disabled = false; unloadImgBtn.disabled = false;
     } catch (err) {
       console.error(err);
       imgProgressText.textContent = "❌ Error: " + err.message;
@@ -838,17 +839,14 @@
   });
 
   unloadImgBtn.addEventListener("click", async () => {
-    await unloadImageModels();
-    loadImgBtn.disabled = false;
-    imgProgressText.textContent = "Image model unloaded from RAM.";
+    await unloadImageModels(); loadImgBtn.disabled = false;
+    imgProgressText.textContent = "Image model unloaded.";
   });
 
   purgeImgBtn.addEventListener("click", async () => {
-    await unloadImageModels();
-    loadImgBtn.disabled = false;
+    await unloadImageModels(); loadImgBtn.disabled = false;
     try { await caches.delete(SD_CACHE_NAME); } catch {}
-    imgProgressWrap.style.display = "flex";
-    imgProgressFill.style.width = "0%";
+    imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "0%";
     imgProgressText.textContent = "🧹 Local SDXS model cache cleared.";
   });
 
@@ -860,7 +858,6 @@
       return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
-
   function makeGaussianLatents(len, seedVal) {
     const rng = seedVal >= 0 ? mulberry32(seedVal >>> 0) : Math.random;
     const out = new Float32Array(len);
@@ -868,65 +865,161 @@
       let u1 = rng(); if (u1 < 1e-7) u1 = 1e-7;
       const u2 = rng();
       const mag = Math.sqrt(-2.0 * Math.log(u1));
-      const z0 = mag * Math.cos(2.0 * Math.PI * u2);
-      const z1 = mag * Math.sin(2.0 * Math.PI * u2);
-      out[i] = z0;
-      if (i + 1 < len) out[i + 1] = z1;
+      out[i] = mag * Math.cos(2.0 * Math.PI * u2);
+      if (i + 1 < len) out[i + 1] = mag * Math.sin(2.0 * Math.PI * u2);
     }
     return out;
   }
 
-  // GENERATE IMAGE
+  // Detail Sharpen (3x3 convolution) + Progressive Upscaler up to 8K (7680x4320 / 7680x7680)
+  function sharpenCanvas3x3(canvas) {
+    const w = canvas.width, h = canvas.height;
+    const ctx = canvas.getContext("2d");
+    const src = ctx.getImageData(0, 0, w, h);
+    const dst = ctx.createImageData(w, h);
+    const s = src.data, d = dst.data;
+    const k = 0.14;
+    for (let y = 0; y < h; y++) {
+      const ym = y > 0 ? y - 1 : 0, yp = y < h - 1 ? y + 1 : h - 1;
+      for (let x = 0; x < w; x++) {
+        const xm = x > 0 ? x - 1 : 0, xp = x < w - 1 ? x + 1 : w - 1;
+        const i = (y * w + x) * 4;
+        const iU = (ym * w + x) * 4, iD = (yp * w + x) * 4;
+        const iL = (y * w + xm) * 4, iR = (y * w + xp) * 4;
+        for (let c = 0; c < 3; c++) {
+          const val = s[i + c] * (1 + 4 * k) - k * (s[iU + c] + s[iD + c] + s[iL + c] + s[iR + c]);
+          d[i + c] = val < 0 ? 0 : val > 255 ? 255 : val;
+        }
+        d[i + 3] = 255;
+      }
+    }
+    ctx.putImageData(dst, 0, 0);
+  }
+
+  async function upscaleAndExportBlob(rawCanvas, targetW, targetH) {
+    if (targetW === rawCanvas.width && targetH === rawCanvas.height) {
+      return new Promise((res, rej) => rawCanvas.toBlob(b => b ? res(b) : rej(new Error("PNG export failed")), "image/png"));
+    }
+
+    // Step A: Sharpen at <= 1024x1024 for crisp edges with tiny memory overhead
+    const baseSide = Math.min(1024, Math.max(targetW, targetH));
+    let cur = document.createElement("canvas");
+    cur.width = baseSide;
+    cur.height = baseSide;
+    const curCtx = cur.getContext("2d");
+    if (!curCtx) throw new Error("Canvas context unavailable");
+    curCtx.imageSmoothingEnabled = true;
+    curCtx.imageSmoothingQuality = "high";
+    curCtx.drawImage(rawCanvas, 0, 0, baseSide, baseSide);
+    sharpenCanvas3x3(cur);
+
+    // Step B: Progressive 2x scaling steps
+    const maxDim = Math.max(targetW, targetH);
+    while (cur.width * 2 < maxDim) {
+      const next = document.createElement("canvas");
+      next.width = cur.width * 2;
+      next.height = cur.height * 2;
+      const nCtx = next.getContext("2d");
+      if (!nCtx) throw new Error("Device RAM limit reached during upscaling");
+      nCtx.imageSmoothingEnabled = true;
+      nCtx.imageSmoothingQuality = "high";
+      nCtx.drawImage(cur, 0, 0, next.width, next.height);
+      cur.width = 0; cur.height = 0;
+      cur = next;
+    }
+
+    // Step C: Final target resolution with aspect-preserving center crop
+    const out = document.createElement("canvas");
+    out.width = targetW;
+    out.height = targetH;
+    const oCtx = out.getContext("2d");
+    if (!oCtx) throw new Error("Target resolution exceeds device canvas memory limit");
+    oCtx.imageSmoothingEnabled = true;
+    oCtx.imageSmoothingQuality = "high";
+
+    const srcRatio = cur.width / cur.height;
+    const dstRatio = targetW / targetH;
+    let sx = 0, sy = 0, sw = cur.width, sh = cur.height;
+    if (dstRatio > srcRatio) {
+      sh = cur.width / dstRatio; sy = (cur.height - sh) / 2;
+    } else if (dstRatio < srcRatio) {
+      sw = cur.height * dstRatio; sx = (cur.width - sw) / 2;
+    }
+    oCtx.drawImage(cur, sx, sy, sw, sh, 0, 0, targetW, targetH);
+    cur.width = 0; cur.height = 0;
+
+    const blob = await new Promise((res, rej) =>
+      out.toBlob(b => b ? res(b) : rej(new Error("PNG export exceeded browser memory (try 4K/2K)")), "image/png")
+    );
+    out.width = 0; out.height = 0;
+    return blob;
+  }
+
+  async function exportAndDisplayFromRaw(rawCanvas, statusPrefix) {
+    const [targetW, targetH] = resSelect.value.split("x").map(Number);
+    imgProgressWrap.style.display = "flex";
+    imgProgressFill.style.width = "88%";
+    imgProgressText.textContent = `${statusPrefix} to ${targetW}×${targetH}...`;
+
+    try {
+      const blob = await upscaleAndExportBlob(rawCanvas, targetW, targetH);
+      if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
+      lastImgUrl = URL.createObjectURL(blob);
+      lastImgSizeLabel = `${targetW}×${targetH} (${(blob.size/1e6).toFixed(2)} MB PNG)`;
+
+      genImg.src = lastImgUrl;
+      genImg.style.display = "block";
+      imgPlaceholder.style.display = "none";
+      fullscreenImgBtn.style.display = "inline-flex";
+      downloadImgBtn.style.display = "inline-flex";
+      downloadImgBtn.textContent = `⬇ Download ${targetW}×${targetH} PNG`;
+      imgProgressFill.style.width = "100%";
+      imgProgressText.textContent = `✅ Ready: ${lastImgSizeLabel}`;
+    } catch (err) {
+      imgProgressText.textContent = `⚠️ ${err.message}`;
+    }
+  }
+
+  // Generate Image
   genImgBtn.addEventListener("click", async () => {
     const promptText = imgPromptEl.value.trim();
     if (!promptText || !activeImgEngine) return;
-
     genImgBtn.disabled = true;
     imgProgressWrap.style.display = "flex";
     imgProgressFill.style.width = "5%";
     const t0 = performance.now();
 
     try {
-      let blob;
+      const rawCanvas = document.createElement("canvas");
       if (activeImgEngine === "sdxs" && sdReady) {
         const ort = ortModule;
         const seed = parseInt(seedInput.value, 10);
 
-        // Step 1: Text Encoder (load -> run -> release)
-        imgProgressText.textContent = "1/3 Encoding text prompt (CLIP)...";
+        imgProgressText.textContent = "1/4 Encoding prompt (CLIP)...";
         const tokOut = await sdTokenizer(promptText, { padding: "max_length", max_length: 77, truncation: true });
         const rawIds = Array.from(tokOut.input_ids.data, Number);
-        const ids64 = new BigInt64Array(77);
-        const ids32 = new Int32Array(77);
+        const ids64 = new BigInt64Array(77), ids32 = new Int32Array(77);
         for (let i = 0; i < 77; i++) {
           const id = i < rawIds.length ? rawIds[i] : 49407;
-          ids64[i] = BigInt(id);
-          ids32[i] = id;
+          ids64[i] = BigInt(id); ids32[i] = id;
         }
 
         const teBuf = await fetchCachedBytes(SDXS_URLS.te, "Text Encoder");
         const teSess = await ort.InferenceSession.create(teBuf, { executionProviders: ["webgpu"] });
         let teOut;
-        try {
-          teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int64", ids64, [1, 77]) });
-        } catch {
-          teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int32", ids32, [1, 77]) });
-        }
+        try { teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int64", ids64, [1, 77]) }); }
+        catch { teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int32", ids32, [1, 77]) }); }
         const hiddenData = new Float32Array(teOut[teSess.outputNames[0]].data);
         await teSess.release();
 
-        // Step 2: UNet 1-Step Denoise (load -> run -> release)
-        imgProgressFill.style.width = "40%";
-        imgProgressText.textContent = "2/3 Running Stable Diffusion UNet (WebGPU)...";
+        imgProgressFill.style.width = "35%";
+        imgProgressText.textContent = "2/4 Running UNet Diffusion (WebGPU)...";
         const sigma = 14.614646911621094;
         const latentLen = 1 * 4 * 64 * 64;
         const x = makeGaussianLatents(latentLen, Number.isNaN(seed) ? -1 : seed);
         const sampleData = new Float32Array(latentLen);
         const scaleIn = 1.0 / Math.sqrt(sigma * sigma + 1.0);
-        for (let i = 0; i < latentLen; i++) {
-          x[i] *= sigma;
-          sampleData[i] = x[i] * scaleIn;
-        }
+        for (let i = 0; i < latentLen; i++) { x[i] *= sigma; sampleData[i] = x[i] * scaleIn; }
 
         const unetBuf = await fetchCachedBytes(SDXS_URLS.unet, "UNet");
         const unetSess = await ort.InferenceSession.create(unetBuf, { executionProviders: ["webgpu"] });
@@ -934,52 +1027,35 @@
         const condTensor = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
         let unetOut;
         try {
-          unetOut = await unetSess.run({
-            sample: sampleTensor,
-            timestep: new ort.Tensor("float32", new Float32Array([999]), [1]),
-            encoder_hidden_states: condTensor
-          });
+          unetOut = await unetSess.run({ sample: sampleTensor, timestep: new ort.Tensor("float32", new Float32Array([999]), [1]), encoder_hidden_states: condTensor });
         } catch {
-          unetOut = await unetSess.run({
-            sample: sampleTensor,
-            timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]),
-            encoder_hidden_states: condTensor
-          });
+          unetOut = await unetSess.run({ sample: sampleTensor, timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]), encoder_hidden_states: condTensor });
         }
         const eps = unetOut[unetSess.outputNames[0]].data;
         const latents = new Float32Array(latentLen);
         for (let i = 0; i < latentLen; i++) latents[i] = x[i] - sigma * eps[i];
         await unetSess.release();
 
-        // Step 3: Tiny VAE Decoder (load -> run -> release)
-        imgProgressFill.style.width = "80%";
-        imgProgressText.textContent = "3/3 Decoding 512×512 image (TAESD VAE)...";
+        imgProgressFill.style.width = "70%";
+        imgProgressText.textContent = "3/4 Decoding 512×512 image (VAE)...";
         const vaeBuf = await fetchCachedBytes(SDXS_URLS.vae, "VAE Decoder");
         const vaeSess = await ort.InferenceSession.create(vaeBuf, { executionProviders: ["webgpu"] });
-        const vaeOut = await vaeSess.run({
-          [vaeSess.inputNames[0]]: new ort.Tensor("float32", latents, [1, 4, 64, 64])
-        });
+        const vaeOut = await vaeSess.run({ [vaeSess.inputNames[0]]: new ort.Tensor("float32", latents, [1, 4, 64, 64]) });
         const rgb = vaeOut[vaeSess.outputNames[0]].data;
         await vaeSess.release();
 
-        const canvas = document.createElement("canvas");
-        canvas.width = 512;
-        canvas.height = 512;
-        const ctx = canvas.getContext("2d");
+        rawCanvas.width = 512; rawCanvas.height = 512;
+        const ctx = rawCanvas.getContext("2d");
         const imgData = ctx.createImageData(512, 512);
         const stride = 512 * 512;
         for (let i = 0; i < stride; i++) {
-          const r = Math.min(255, Math.max(0, Math.round((rgb[i] * 0.5 + 0.5) * 255)));
-          const g = Math.min(255, Math.max(0, Math.round((rgb[stride + i] * 0.5 + 0.5) * 255)));
-          const b = Math.min(255, Math.max(0, Math.round((rgb[2 * stride + i] * 0.5 + 0.5) * 255)));
           const idx = i * 4;
-          imgData.data[idx] = r;
-          imgData.data[idx + 1] = g;
-          imgData.data[idx + 2] = b;
+          imgData.data[idx] = Math.min(255, Math.max(0, Math.round((rgb[i] * 0.5 + 0.5) * 255)));
+          imgData.data[idx + 1] = Math.min(255, Math.max(0, Math.round((rgb[stride + i] * 0.5 + 0.5) * 255)));
+          imgData.data[idx + 2] = Math.min(255, Math.max(0, Math.round((rgb[2 * stride + i] * 0.5 + 0.5) * 255)));
           imgData.data[idx + 3] = 255;
         }
         ctx.putImageData(imgData, 0, 0);
-        blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
       } else {
         const { BaseStreamer } = tfModule;
         const numTokens = janusProcessor.num_image_tokens;
@@ -988,9 +1064,9 @@
           put() {
             if (count === null) { count = 0; return; }
             count++;
-            const pct = Math.round((count / numTokens) * 100);
+            const pct = Math.round((count / numTokens) * 80);
             imgProgressFill.style.width = pct + "%";
-            imgProgressText.textContent = `🎨 Generating image: ${pct}% (${count}/${numTokens})`;
+            imgProgressText.textContent = `🎨 Generating tokens: ${count}/${numTokens}`;
           }
           end() {}
         }
@@ -998,30 +1074,59 @@
         const outputs = await janusModel.generate_images({
           ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer()
         });
-        blob = await outputs[0].toBlob();
+        const jBlob = await outputs[0].toBlob();
+        const bmp = await createImageBitmap(jBlob);
+        rawCanvas.width = bmp.width; rawCanvas.height = bmp.height;
+        rawCanvas.getContext("2d").drawImage(bmp, 0, 0);
+        bmp.close();
       }
 
-      if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
-      lastImgUrl = URL.createObjectURL(blob);
-      genImg.src = lastImgUrl;
-      genImg.style.display = "block";
-      imgPlaceholder.style.display = "none";
-      downloadImgBtn.style.display = "inline-block";
-      imgProgressFill.style.width = "100%";
-      imgProgressText.textContent = `✅ Generated locally in ${((performance.now() - t0)/1000).toFixed(1)}s!`;
+      lastRawCanvas = rawCanvas;
+      await exportAndDisplayFromRaw(rawCanvas, "4/4 Upscaling & sharpening");
+      imgProgressText.textContent = `✅ ${lastImgSizeLabel} in ${((performance.now() - t0)/1000).toFixed(1)}s`;
     } catch (err) {
       console.error(err);
-      imgProgressText.textContent = "❌ Generation Error: " + err.message;
+      imgProgressText.textContent = "❌ Error: " + err.message;
     } finally {
       genImgBtn.disabled = false;
     }
+  });
+
+  // Fullscreen Zoom Preview Modal
+  function openZoomPreview() {
+    if (!lastImgUrl) return;
+    zoomImgEl.src = lastImgUrl;
+    zoomImgEl.style.width = "";
+    zoomImgEl.style.maxWidth = "100%";
+    zoomImgEl.style.maxHeight = "100%";
+    zoomInfo.textContent = `🖼 ${lastImgSizeLabel}`;
+    imgZoomModal.classList.add("open");
+  }
+  imgPreviewBox.addEventListener("click", openZoomPreview);
+  fullscreenImgBtn.addEventListener("click", openZoomPreview);
+  closeZoomModal.addEventListener("click", () => { imgZoomModal.classList.remove("open"); });
+
+  document.querySelectorAll(".zoom-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const z = btn.dataset.zoom;
+      if (z === "fit") {
+        zoomImgEl.style.width = "";
+        zoomImgEl.style.maxWidth = "100%";
+        zoomImgEl.style.maxHeight = "100%";
+      } else {
+        const scale = Number(z);
+        zoomImgEl.style.maxWidth = "none";
+        zoomImgEl.style.maxHeight = "none";
+        zoomImgEl.style.width = (zoomImgEl.naturalWidth * scale) + "px";
+      }
+    });
   });
 
   downloadImgBtn.addEventListener("click", () => {
     if (!lastImgUrl) return;
     const a = document.createElement("a");
     a.href = lastImgUrl;
-    a.download = "local-ai-image.png";
+    a.download = `local-ai-${resSelect.value}.png`;
     a.click();
   });
 
