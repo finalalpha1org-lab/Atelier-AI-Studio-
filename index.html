@@ -1,3 +1,4 @@
+``html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -5,135 +6,239 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Local AI Studio v6</title>
+  <title>Atelier AI v7 — Modern Vintage Local Studio</title>
   <style>
     :root {
-      --bg: #0b0f19; --panel: #131a2a; --border: #24304a;
-      --text: #e8eefc; --muted: #93a4c8; --accent: #3b82f6;
-      --danger: #ef4444; --ok: #10b981;
+      --bg: #120f0c;
+      --panel: #1b1612;
+      --panel-2: #231d17;
+      --border: #3d3124;
+      --brass: #d4a359;
+      --brass-dim: #9d7337;
+      --text: #efe6d5;
+      --muted: #a89982;
+      --sage: #5c9c78;
+      --crimson: #c75446;
+      --ink: #0d0b09;
     }
     * { box-sizing: border-box; }
     html, body {
       margin: 0; padding: 0; height: 100%;
-      background: var(--bg); color: var(--text);
+      background:
+        radial-gradient(circle at top center, rgba(212, 163, 89, 0.06), transparent 55%),
+        var(--bg);
+      color: var(--text);
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
       font-size: 12px;
       overscroll-behavior: none;
     }
+    .serif { font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
+
     .app {
       display: flex; flex-direction: column; height: 100dvh;
-      max-width: 1140px; margin: 0 auto;
+      max-width: 1160px; margin: 0 auto;
+      border-left: 1px solid #261f17; border-right: 1px solid #261f17;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
+
+    /* Header */
     header {
-      background: var(--panel); border-bottom: 1px solid var(--border);
-      padding: 7px 10px; display: flex; flex-direction: column; gap: 6px;
+      background: linear-gradient(180deg, #211b15, #18130f);
+      border-bottom: 1px solid var(--border);
+      box-shadow: inset 0 -1px 0 rgba(212, 163, 89, 0.14);
+      padding: 6px 10px; display: flex; flex-direction: column; gap: 5px;
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
-    .brand { font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 5px; }
+    .brand {
+      font-family: Georgia, "Palatino Linotype", serif;
+      font-weight: 700; font-size: 14px; letter-spacing: 0.4px;
+      color: var(--brass); display: flex; align-items: center; gap: 6px;
+    }
     .pill {
-      font-size: 10px; padding: 2px 6px; border-radius: 999px;
-      background: #1c2740; color: var(--muted); border: 1px solid var(--border);
+      font-size: 9.5px; padding: 2px 6px; border-radius: 4px;
+      background: var(--panel-2); color: var(--muted);
+      border: 1px solid var(--border); font-family: ui-monospace, monospace;
     }
-    .pill.ok { color: #6ee7b7; border-color: #065f46; background: #064e3b66; }
-    .pill.err { color: #fca5a5; border-color: #7f1d1d; background: #7f1d1d66; }
-    .main-tabs { display: grid; grid-template-columns: 1fr 1fr; gap: 5px; }
+    .pill.ok { color: #9de0b7; border-color: #355f47; background: #172a1f; }
+    .pill.err { color: #f2a299; border-color: #6b2b24; background: #2c1512; }
+
+    .main-tabs { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; }
     .tab-btn {
-      padding: 5px 8px; font-size: 12px; font-weight: 700; border-radius: 8px;
-      background: #0e1422; border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      padding: 5px 6px; font-size: 11px; font-weight: 700; border-radius: 6px;
+      background: var(--ink); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
+      letter-spacing: 0.2px;
     }
-    .tab-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
+    .tab-btn.active {
+      background: linear-gradient(180deg, #33271a, #241c13);
+      border-color: var(--brass); color: var(--brass);
+      box-shadow: inset 0 1px 0 rgba(212,163,89,0.22);
+    }
+
     .panel-section { display: none; flex: 1; flex-direction: column; min-height: 0; }
     .panel-section.active { display: flex; }
+
     .sub-controls {
-      padding: 6px 10px; background: #101625; border-bottom: 1px solid var(--border);
-      display: flex; flex-direction: column; gap: 6px;
+      padding: 6px 10px; background: #16120e; border-bottom: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 5px;
     }
-    .row { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; }
+    .row { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+
     select, button, textarea, input, a.btn-link {
-      font-size: 12px; border-radius: 8px; border: 1px solid var(--border);
-      background: #0e1422; color: var(--text); text-decoration: none;
+      font-size: 11.5px; border-radius: 6px; border: 1px solid var(--border);
+      background: var(--ink); color: var(--text); text-decoration: none;
     }
-    select, input[type="number"] { padding: 6px 8px; }
-    select { flex: 1; min-width: 150px; }
+    select, input[type="number"], input[type="text"] { padding: 5px 8px; }
+    select { flex: 1; min-width: 140px; }
     button, a.btn-link {
-      padding: 6px 10px; cursor: pointer; font-weight: 600; font-size: 11.5px;
-      background: var(--accent); border-color: transparent; color: #fff;
+      padding: 5px 9px; cursor: pointer; font-weight: 600; font-size: 11px;
+      background: linear-gradient(180deg, #c9964c, #a47530);
+      border: 1px solid #e0b776; color: #16110c;
       white-space: nowrap; display: inline-flex; align-items: center; justify-content: center; gap: 4px;
     }
-    button:disabled { opacity: 0.45; cursor: not-allowed; }
-    button.secondary, a.btn-link.secondary { background: #1c253b; border: 1px solid var(--border); color: var(--text); }
-    button.danger { background: var(--danger); }
+    button:disabled { opacity: 0.4; cursor: not-allowed; }
+    button.secondary, a.btn-link.secondary {
+      background: var(--panel-2); border: 1px solid var(--border); color: var(--text);
+    }
+    button.sage { background: #2c5b41; border-color: #4f8f6b; color: #e8f7ee; }
+    button.danger { background: #7f2920; border-color: #c75446; color: #fde8e6; }
+    button.active-toggle {
+      background: #33271a; border-color: var(--brass); color: var(--brass);
+    }
+
     .file-pick-label {
-      flex: 1; padding: 6px 10px; border-radius: 8px; background: #059669;
-      color: #fff; font-weight: 700; font-size: 11.5px; text-align: center; cursor: pointer;
+      flex: 1; padding: 5px 9px; border-radius: 6px;
+      background: #234733; border: 1px solid #4c8c68;
+      color: #e9f7ef; font-weight: 700; font-size: 11px; text-align: center; cursor: pointer;
     }
     .file-pick-label.disabled { opacity: 0.45; pointer-events: none; }
-    .mode-row { display: flex; gap: 5px; overflow-x: auto; }
-    .mode-btn {
-      font-size: 11px; padding: 4px 8px; border-radius: 7px;
-      background: #101726; border: 1px solid var(--border); color: var(--muted);
+
+    /* Active Skill Strip */
+    .skill-strip {
+      display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0;
     }
-    .mode-btn.active { background: #1e3a8a; border-color: var(--accent); color: #fff; }
+    .skill-chip {
+      font-size: 10px; padding: 2px 7px; border-radius: 999px;
+      background: #2a2117; border: 1px solid var(--brass-dim); color: var(--brass);
+      display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
+    }
+    .skill-chip button {
+      padding: 0 3px; font-size: 9px; background: transparent; border: none; color: var(--muted);
+    }
+
     .progress-wrap {
-      display: none; flex-direction: column; gap: 3px; padding: 6px 10px;
-      background: #0f1626; border-bottom: 1px solid var(--border);
+      display: none; flex-direction: column; gap: 3px; padding: 5px 10px;
+      background: #14100c; border-bottom: 1px solid var(--border);
     }
-    .progress-bar { width: 100%; height: 5px; background: #1d2842; border-radius: 999px; overflow: hidden; }
-    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #3b82f6, #10b981); transition: width 0.2s; }
-    .progress-text { font-size: 11px; color: var(--muted); word-break: break-word; }
+    .progress-bar { width: 100%; height: 5px; background: #2a221a; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass-dim), var(--brass)); transition: width 0.2s; }
+    .progress-text { font-size: 10.5px; color: var(--muted); word-break: break-word; font-family: ui-monospace, monospace; }
+
+    /* Chat */
     .chat {
       flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;
       -webkit-overflow-scrolling: touch;
     }
     .msg {
-      max-width: 94%; padding: 8px 10px; border-radius: 10px; line-height: 1.42;
-      font-size: 12.5px; word-wrap: break-word;
+      max-width: 95%; padding: 8px 10px; border-radius: 8px; line-height: 1.44;
+      font-size: 12px; word-wrap: break-word;
     }
-    .msg.user { align-self: flex-end; background: #1d4ed8; color: #fff; border-bottom-right-radius: 3px; }
-    .msg.ai { align-self: flex-start; background: var(--panel); border: 1px solid var(--border); width: 100%; }
+    .msg.user {
+      align-self: flex-end; background: #2d2318; border: 1px solid var(--brass-dim);
+      color: var(--text); border-bottom-right-radius: 2px;
+    }
+    .msg.ai {
+      align-self: flex-start; background: var(--panel); border: 1px solid var(--border);
+      box-shadow: inset 2px 0 0 var(--brass-dim); width: 100%;
+    }
     .msg.system-note {
-      align-self: center; background: #161f33; border: 1px dashed var(--border);
+      align-self: center; background: #191510; border: 1px dashed var(--border);
       color: var(--muted); font-size: 11px; text-align: left; width: 100%;
     }
-    .code-box { margin: 6px 0; border: 1px solid #2b3a5c; border-radius: 8px; overflow: hidden; background: #070b14; }
+    .skill-badge-inline {
+      display: inline-block; font-size: 9.5px; color: var(--brass);
+      border: 1px solid #4d3b25; background: #241c13; padding: 1px 6px;
+      border-radius: 4px; margin-bottom: 5px; font-family: ui-monospace, monospace;
+    }
+
+    .code-box { margin: 6px 0; border: 1px solid var(--border); border-radius: 6px; overflow: hidden; background: var(--ink); }
     .code-head {
       display: flex; justify-content: space-between; align-items: center;
-      padding: 4px 8px; background: #121a2d; font-size: 10.5px; color: var(--muted);
+      padding: 4px 8px; background: #211b14; font-size: 10px; color: var(--brass);
+      font-family: ui-monospace, monospace;
     }
     .code-actions { display: flex; gap: 4px; }
-    .code-actions button { padding: 2px 6px; font-size: 10px; border-radius: 5px; }
-    pre { margin: 0; padding: 8px; overflow-x: auto; font-size: 11px; font-family: ui-monospace, Menlo, monospace; color: #dbeafe; }
-    .composer {
-      background: var(--panel); border-top: 1px solid var(--border);
-      padding: 7px 10px; display: flex; gap: 6px; align-items: flex-end;
-    }
-    textarea { flex: 1; resize: none; min-height: 36px; max-height: 110px; padding: 7px 10px; line-height: 1.35; font-size: 12.5px; }
-    .stats { font-size: 10px; color: var(--muted); margin-top: 4px; }
+    .code-actions button { padding: 2px 6px; font-size: 9.5px; border-radius: 4px; }
+    pre { margin: 0; padding: 8px; overflow-x: auto; font-size: 10.5px; font-family: ui-monospace, Menlo, monospace; color: #eadbc2; }
+    .stats { font-size: 9.5px; color: var(--muted); margin-top: 4px; font-family: ui-monospace, monospace; }
 
-    /* Large Image Canvas & Zoomable Preview */
-    .img-area {
-      flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center;
+    /* Attachment Preview Tray */
+    .attach-tray {
+      display: none; flex-direction: column; gap: 5px; padding: 6px 10px;
+      background: #17130e; border-top: 1px solid var(--border); max-height: 170px; overflow-y: auto;
     }
+    .attach-tray.open { display: flex; }
+    .attach-card {
+      display: flex; gap: 8px; align-items: flex-start; padding: 6px;
+      background: var(--panel); border: 1px solid var(--border); border-radius: 6px; font-size: 11px;
+    }
+    .attach-thumb {
+      width: 52px; height: 52px; object-fit: cover; border-radius: 4px;
+      border: 1px solid var(--border); flex-shrink: 0; background: #000;
+    }
+    .filmstrip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
+    .filmstrip img { width: 54px; height: 34px; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
+
+    /* Composer */
+    .composer-wrap {
+      background: var(--panel); border-top: 1px solid var(--border);
+      padding: 6px 8px; display: flex; flex-direction: column; gap: 5px;
+    }
+    .composer-tools { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
+    .composer { display: flex; gap: 5px; align-items: flex-end; }
+    textarea {
+      flex: 1; resize: none; min-height: 36px; max-height: 110px;
+      padding: 7px 9px; line-height: 1.35; font-size: 12px;
+    }
+
+    /* Skills Directory Tab */
+    .skills-wrap { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
+    .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
+    .skill-card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
+      padding: 8px; display: flex; flex-direction: column; gap: 4px;
+    }
+    .skill-card.pinned { border-color: var(--brass); box-shadow: inset 0 0 0 1px rgba(212,163,89,0.25); }
+    .skill-title { font-weight: 700; font-size: 11.5px; color: var(--brass); }
+    .skill-cat { font-size: 9.5px; color: var(--muted); font-family: ui-monospace, monospace; }
+    .skill-desc { font-size: 10.5px; color: var(--text); opacity: 0.88; line-height: 1.35; }
+    .custom-skill-box {
+      background: var(--panel); border: 1px dashed var(--brass-dim); border-radius: 8px;
+      padding: 8px; display: none; flex-direction: column; gap: 6px;
+    }
+    .custom-skill-box.open { display: flex; }
+
+    /* Image AI Tab */
+    .img-area { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
     .info-box {
-      width: 100%; background: #161f33; border: 1px solid var(--border); color: var(--muted);
-      padding: 7px 10px; border-radius: 8px; font-size: 11px; line-height: 1.4;
+      width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--muted);
+      padding: 7px 10px; border-radius: 6px; font-size: 11px; line-height: 1.4;
     }
     .img-preview {
-      width: 100%; max-width: 820px; min-height: 320px; flex: 1;
-      aspect-ratio: 1 / 1; background: #070b14;
-      border: 1px dashed var(--border); border-radius: 10px; display: flex;
+      width: 100%; max-width: 820px; min-height: 300px; flex: 1;
+      aspect-ratio: 1 / 1; background: var(--ink);
+      border: 1px dashed var(--border); border-radius: 8px; display: flex;
       align-items: center; justify-content: center; overflow: hidden;
-      color: var(--muted); font-size: 11.5px; position: relative; cursor: zoom-in;
+      color: var(--muted); font-size: 11px; cursor: zoom-in;
     }
     .img-preview.wide { aspect-ratio: 16 / 9; }
     .img-preview img { width: 100%; height: 100%; object-fit: contain; display: none; }
-    .img-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; align-items: center; }
+    .img-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 
     /* Modals */
     .modal {
-      display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.92);
+      display: none; position: fixed; inset: 0; background: rgba(10, 8, 6, 0.94);
       z-index: 99; flex-direction: column; padding: 8px;
       padding-top: calc(8px + env(safe-area-inset-top));
     }
@@ -141,52 +246,52 @@
     .modal-bar {
       display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap;
       background: var(--panel); padding: 6px 10px; border-radius: 8px 8px 0 0; border: 1px solid var(--border);
-      font-size: 12px;
+      font-size: 11.5px; color: var(--brass);
     }
     iframe#previewFrame { flex: 1; width: 100%; background: #fff; border: 1px solid var(--border); border-top: none; border-radius: 0 0 8px 8px; }
     .zoom-viewport {
-      flex: 1; width: 100%; overflow: auto; background: #05070d; border: 1px solid var(--border);
-      border-top: none; border-radius: 0 0 8px 8px; display: flex; align-items: center; justify-content: center;
-      padding: 8px;
+      flex: 1; width: 100%; overflow: auto; background: var(--ink); border: 1px solid var(--border);
+      border-top: none; border-radius: 0 0 8px 8px; display: flex; align-items: center; justify-content: center; padding: 8px;
     }
-    .zoom-viewport img { max-width: 100%; max-height: 100%; object-fit: contain; transition: width 0.15s ease; }
+    .zoom-viewport img { max-width: 100%; max-height: 100%; object-fit: contain; }
   </style>
 </head>
 <body>
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚡ Local AI Studio v6 <span class="pill">No API • On-Device</span></div>
-      <div id="gpuStatus" class="pill">Checking WebGPU...</div>
+      <div class="brand">⚜ Atelier AI <span class="pill">v7 • Modern Vintage • Zero API</span></div>
+      <div id="gpuStatus" class="pill">Checking Engine...</div>
     </div>
     <div class="main-tabs">
-      <button class="tab-btn active" data-tab="chatTab">💬 Chat &amp; Code AI</button>
-      <button class="tab-btn" data-tab="imageTab">🎨 Image AI (Up to 8K)</button>
+      <button class="tab-btn active" data-tab="chatTab">💬 Studio Chat &amp; Files</button>
+      <button class="tab-btn" data-tab="skillsTab">📜 Skills (<span id="skillCountBadge">1224+</span>)</button>
+      <button class="tab-btn" data-tab="imageTab">🎨 Image AI (8K)</button>
     </div>
   </header>
 
-  <!-- TAB 1: CHAT & CODE -->
+  <!-- TAB 1: STUDIO CHAT, CODE, VOICE & MULTIMODAL FILES -->
   <section id="chatTab" class="panel-section active">
     <div class="sub-controls">
       <div class="row">
         <label for="localFileInput" id="filePickLabel" class="file-pick-label">
-          📂 Open Local .gguf File (Offline)
+          📂 Open Local .gguf Model (Offline)
         </label>
         <input type="file" id="localFileInput" style="display:none;" />
-        <button id="clearBtn" class="secondary">Clear</button>
+        <button id="clearBtn" class="secondary">Clear Chat</button>
       </div>
 
       <div class="row">
         <select id="modelSelect">
-          <optgroup label="📱 Mobile Safe (110MB – 491MB GGUF)">
+          <optgroup label="📱 Mobile / iPhone Safe (110MB – 491MB GGUF)">
             <option value="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf">
               SmolLM2 135M (Q4_K_M • 110 MB • Ultra Fast)
             </option>
             <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-IQ4_XS.gguf">
-              SmolLM2 360M (IQ4_XS • ~210 MB • Tiny Compressed)
+              SmolLM2 360M (IQ4_XS • ~210 MB • Tiny)
             </option>
             <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_0.gguf" selected>
-              SmolLM2 360M (Q4_0 • 230 MB • Mobile Safest)
+              SmolLM2 360M (Q4_0 • 230 MB • iPhone Safest)
             </option>
             <option value="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf">
               Qwen 3 0.6B (Q4_K_M • 397 MB • Smart Tiny)
@@ -204,52 +309,52 @@
 
           <optgroup label="⚡ High-RAM Phone / Android / Tablet (660MB – 1.12GB GGUF)">
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-IQ3_M.gguf">
-              Llama 3.2 1B (IQ3_M • 660 MB • 3-bit Compressed)
+              Llama 3.2 1B (IQ3_M • 660 MB • 3-bit)
             </option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf">
               Llama 3.2 1B (Q4_K_M • 808 MB • Balanced)
             </option>
             <option value="https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf">
-              Gemma 3 1B (Q4_K_M • 806 MB • Google Tiny)
+              Gemma 3 1B (Q4_K_M • 806 MB • Google)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf">
-              Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Strong Code)
+              Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Code)
             </option>
           </optgroup>
 
-          <optgroup label="💻 PC / Mac Desktop (1.5GB – 2.5GB Compressed GGUF)">
+          <optgroup label="💻 PC / Mac Desktop (1.5GB – 2.5GB GGUF)">
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q3_k_m.gguf">
-              Qwen 2.5 Coder 3B (Q3_K_M • 1.59 GB • PC Coding)
+              Qwen 2.5 Coder 3B (Q3_K_M • 1.59 GB • PC)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q4_k_m.gguf">
-              Qwen 2.5 Coder 3B (Q4_K_M • 1.93 GB • PC Coding)
+              Qwen 2.5 Coder 3B (Q4_K_M • 1.93 GB • PC)
             </option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ3_M.gguf">
-              Llama 3.2 3B (IQ3_M • 1.60 GB • PC Compressed)
+              Llama 3.2 3B (IQ3_M • 1.60 GB • PC)
             </option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf">
-              Llama 3.2 3B (Q4_K_M • 2.02 GB • PC Balanced)
+              Llama 3.2 3B (Q4_K_M • 2.02 GB • PC)
             </option>
             <option value="https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf">
-              Gemma 3 4B (Q4_K_M • ~2.5 GB • PC Desktop)
+              Gemma 3 4B (Q4_K_M • ~2.5 GB • PC)
             </option>
           </optgroup>
 
-          <optgroup label="🚀 PC / Mac High-VRAM 7B (WebGPU In-Browser + GGUF)">
+          <optgroup label="🚀 PC High-VRAM 7B (WebGPU In-Browser + GGUF)">
             <option value="webllm:Qwen2.5-3B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf">
-              Qwen 2.5 3B (WebGPU • ~2.4 GB VRAM • PC)
+              Qwen 2.5 3B (WebGPU • ~2.4 GB • PC)
             </option>
             <option value="webllm:Qwen2.5-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf">
-              Qwen 2.5 7B (WebGPU • ~5.0 GB VRAM • PC Full 7B)
+              Qwen 2.5 7B (WebGPU • ~5.0 GB • PC Full 7B)
             </option>
             <option value="webllm:Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf">
-              Qwen 2.5 Coder 7B (WebGPU • ~5.0 GB VRAM • PC 7B Code)
+              Qwen 2.5 Coder 7B (WebGPU • ~5.0 GB • PC 7B Code)
             </option>
             <option value="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ3_M.gguf">
-              Qwen 2.5 7B (IQ3_M • 3.57 GB .gguf • Save/Local PC)
+              Qwen 2.5 7B (IQ3_M • 3.57 GB .gguf • Download)
             </option>
             <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q3_k_m.gguf">
-              Qwen 2.5 Coder 7B (Q3_K_M • 3.81 GB .gguf • Save/Local PC)
+              Qwen 2.5 Coder 7B (Q3_K_M • 3.81 GB .gguf • Download)
             </option>
           </optgroup>
         </select>
@@ -258,22 +363,19 @@
       </div>
 
       <div class="row">
-        <select id="backendSelect" style="min-width:135px;">
-          <option value="cpu" selected>Engine: CPU Safe ( Low RAM)</option>
-          <option value="auto">Engine: Auto WebGPU + CPU</option>
+        <select id="backendSelect" style="min-width:125px;">
+          <option value="cpu" selected>Engine: CPU Safe (iOS)</option>
+          <option value="auto">Engine: Auto WebGPU+CPU</option>
         </select>
-        <select id="ctxSelect" style="min-width:110px;">
+        <select id="ctxSelect" style="min-width:105px;">
           <option value="1024" selected>Ctx: 1024 (Mobile)</option>
           <option value="2048">Ctx: 2048</option>
           <option value="4096">Ctx: 4096 (PC)</option>
         </select>
+        <button id="autoSkillBtn" class="active-toggle" title="Automatically pick matching skill from 1224+ catalog">🧠 Auto-Skill: ON</button>
       </div>
 
-      <div class="mode-row">
-        <button class="mode-btn active" data-mode="chat">💬 Chat</button>
-        <button class="mode-btn" data-mode="code">💻 Web / Code Dev</button>
-        <button class="mode-btn" data-mode="translate">🔄 Code Translator</button>
-      </div>
+      <div id="activeSkillsStrip" class="skill-strip"></div>
     </div>
 
     <div id="progressWrap" class="progress-wrap">
@@ -283,18 +385,69 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b>Quick Guide:</b> Select a model and click <b>⬇ Save .gguf</b> once to store it locally, then open it anytime via <b>📂 Open Local .gguf File</b> without internet. Or tap <b>☁️ Load Online</b> to run directly in browser. (PC users can run <b>3B–7B WebGPU</b> models.)<b> This are all local models and data never leave your device <b> This models are all Ai models..Result can be inaccurate </b>
+        <b class="serif" style="color:var(--brass);">Welcome to Atelier AI v7 (Modern Vintage Local Studio)</b><br/>
+        • <b>1,224+ Skills + Auto-Router:</b> Go to the <b>📜 Skills</b> tab to browse, pin, or create custom skills (UI/UX, Web/Software Dev, Bug Hunter, Music Composer with live audio synth, Q&amp;A, etc.).<br/>
+        • <b>Voice Typing:</b> Tap <b>🎙️ Voice</b> (browser dictation) or <b>🎙️ Whisper</b> (100% offline local STT).<br/>
+        • <b>Universal File Reader:</b> Tap <b>📎 Attach Any File</b> to analyze Code, PDF, Word (.docx), Excel (.xlsx), Images (OCR + optional SmolVLM Vision), Audio/Songs (BPM, Pitch &amp; Whisper Transcript), or Videos (Keyframes &amp; Audio).
       </div>
     </main>
 
-    <div class="composer">
-      <textarea id="prompt" rows="1" placeholder="Load a model first to start chatting..." disabled></textarea>
-      <button id="sendBtn" disabled>Send</button>
-      <button id="stopBtn" class="danger" style="display:none;">Stop</button>
+    <!-- Attached File Tray -->
+    <div id="attachTray" class="attach-tray"></div>
+
+    <div class="composer-wrap">
+      <div class="composer-tools">
+        <label for="anyFileInput" class="secondary" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--panel-2); cursor:pointer; font-size:10.5px;">
+          📎 Attach Any File
+        </label>
+        <input type="file" id="anyFileInput" style="display:none;" />
+        <button id="voiceWebBtn" class="secondary" title="Instant Browser Dictation">🎙️ Voice</button>
+        <button id="voiceWhisperBtn" class="secondary" title="100% Offline Local Whisper Mic">🎙️ Whisper</button>
+        <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
+        <span id="voiceStatus" style="font-size:10px; color:var(--muted);"></span>
+      </div>
+      <div class="composer">
+        <textarea id="prompt" rows="1" placeholder="Load a model first, or attach a file / dictate..." disabled></textarea>
+        <button id="sendBtn" disabled>Send</button>
+        <button id="stopBtn" class="danger" style="display:none;">Stop</button>
+      </div>
     </div>
   </section>
 
-  <!-- TAB 2: IMAGE AI (COMPRESSED STABLE DIFFUSION + JANUS + UP TO 8K) -->
+  <!-- TAB 2: 1224+ SKILLS CATALOG & CUSTOM BUILDER -->
+  <section id="skillsTab" class="panel-section">
+    <div class="sub-controls">
+      <div class="row">
+        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (e.g. UI/UX, bug, music, composer, rust, python, sql)..." style="flex:1; min-width:160px;" />
+        <select id="skillCatFilter" style="flex:0 0 auto; min-width:140px;"></select>
+      </div>
+      <div class="row">
+        <button id="toggleAddSkillBtn">+ Create Custom Skill</button>
+        <button id="exportSkillsBtn" class="secondary">⬇ Export JSON</button>
+        <label for="importSkillsInput" class="secondary" style="padding:5px 9px; border-radius:6px; border:1px solid var(--border); background:var(--panel-2); cursor:pointer; font-size:11px;">⬆ Import JSON</label>
+        <input type="file" id="importSkillsInput" accept=".json" style="display:none;" />
+      </div>
+      <div id="customSkillBox" class="custom-skill-box">
+        <b style="color:var(--brass);">Create New Custom Skill</b>
+        <div class="row">
+          <input id="csName" type="text" placeholder="Skill Name (e.g. Vintage Brand Strategist)" style="flex:1;" />
+          <input id="csCat" type="text" placeholder="Category (e.g. Design)" style="width:130px;" />
+        </div>
+        <input id="csKeywords" type="text" placeholder="Trigger keywords (comma-separated: brand, logo, palette)" />
+        <textarea id="csPrompt" rows="2" placeholder="Exact instructions the AI must read and follow when this skill is active..."></textarea>
+        <div class="row">
+          <button id="saveCustomSkillBtn" class="sage">Save &amp; Pin Skill</button>
+          <button id="cancelCustomSkillBtn" class="secondary">Cancel</button>
+        </div>
+      </div>
+    </div>
+    <div class="skills-wrap">
+      <div id="skillsSummary" style="font-size:10.5px; color:var(--muted);"></div>
+      <div id="skillGrid" class="skill-grid"></div>
+    </div>
+  </section>
+
+  <!-- TAB 3: IMAGE AI (SDXS + JANUS + UP TO 8K) -->
   <section id="imageTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
@@ -302,16 +455,16 @@
           <option value="sdxs" selected>SDXS-512 DreamShaper (FP16 Compressed • ~880 MB • 1-Step)</option>
           <option value="janus">DeepSeek Janus-Pro 1B (ONNX WebGPU • ~2.2 GB)</option>
         </select>
-        <select id="resSelect" style="flex:0 0 auto; min-width:170px;">
+        <select id="resSelect" style="flex:0 0 auto; min-width:160px;">
           <option value="512x512">512×512 (Native 1:1)</option>
-          <option value="1024x1024" selected>1024×1024 (1K HD • 1:1)</option>
-          <option value="2048x2048">2048×2048 (2K • 1:1)</option>
-          <option value="4096x4096">4096×4096 (4K UHD • 1:1)</option>
-          <option value="3840x2160">3840×2160 (4K UHD • 16:9)</option>
-          <option value="7680x4320">7680×4320 (8K UHD • 16:9 • PC)</option>
-          <option value="7680x7680">7680×7680 (8K • 1:1 • PC)</option>
+          <option value="1024x1024" selected>1024×1024 (1K HD)</option>
+          <option value="2048x2048">2048×2048 (2K)</option>
+          <option value="4096x4096">4096×4096 (4K UHD)</option>
+          <option value="3840x2160">3840×2160 (4K 16:9)</option>
+          <option value="7680x4320">7680×4320 (8K 16:9 • PC)</option>
+          <option value="7680x7680">7680×7680 (8K 1:1 • PC)</option>
         </select>
-        <input id="seedInput" type="number" placeholder="Seed (-1)" value="-1" style="width:92px;" title="Seed (-1 = Random)" />
+        <input id="seedInput" type="number" placeholder="Seed (-1)" value="-1" style="width:86px;" />
       </div>
       <div class="row">
         <button id="loadImgBtn">Load Image Model</button>
@@ -327,21 +480,23 @@
 
     <div class="img-area">
       <div class="info-box">
-        <b>Pipeline:</b> Generates native 512×512 (SDXS) or 384×384 (Janus) on WebGPU, then runs a crisp <b>Detail Sharpen + Progressive Upscaler</b> up to <b>4K / 8K (7680×4320)</b>. Tap the image to zoom in full-screen. <i>(8K export requires a PC/Mac with sufficient RAM; mobile Safari may limit canvases above 4K.)</i>
+        <b>Pipeline:</b> Generates native 512×512 (SDXS) or 384×384 (Janus) locally via WebGPU, then applies <b>3×3 Detail Sharpen + Progressive Upscaling</b> up to <b>4K / 8K</b>. Tap image for Fullscreen Zoom Preview.
       </div>
-      <div class="img-preview" id="imgPreviewBox" title="Tap for Fullscreen Zoom Preview">
-        <span id="imgPlaceholder">Image preview area (supports up to 8K zoom &amp; export)</span>
+      <div class="img-preview" id="imgPreviewBox">
+        <span id="imgPlaceholder">Image canvas preview (supports 4K / 8K zoom &amp; PNG export)</span>
         <img id="genImg" alt="Generated AI Image" />
       </div>
       <div class="img-actions">
-        <button id="fullscreenImgBtn" class="secondary" style="display:none;">🔍 Fullscreen Zoom Preview</button>
+        <button id="fullscreenImgBtn" class="secondary" style="display:none;">🔍 Fullscreen Zoom</button>
         <button id="downloadImgBtn" style="display:none;">⬇ Download PNG</button>
       </div>
     </div>
 
-    <div class="composer">
-      <textarea id="imgPrompt" rows="1" placeholder="Enter image prompt in English (e.g. futuristic neon cyberpunk city, ultra detailed)..." disabled></textarea>
-      <button id="genImgBtn" disabled>Generate</button>
+    <div class="composer-wrap">
+      <div class="composer">
+        <textarea id="imgPrompt" rows="1" placeholder="Enter image prompt in English (e.g. vintage brass astrolabe on oak desk, warm sunlight)..." disabled></textarea>
+        <button id="genImgBtn" disabled>Generate</button>
+      </div>
     </div>
   </section>
 </div>
@@ -349,8 +504,8 @@
 <!-- Live HTML Preview Modal -->
 <div id="previewModal" class="modal">
   <div class="modal-bar">
-    <span style="font-weight:600;">🌐 Live Web Preview (Offline Sandbox)</span>
-    <button id="closePreview" class="secondary" style="padding:4px 10px;">Close</button>
+    <span class="serif" style="font-weight:700;">🌐 Live Code Sandbox Preview</span>
+    <button id="closePreview" class="danger">Close</button>
   </div>
   <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
 </div>
@@ -358,8 +513,8 @@
 <!-- Fullscreen Zoomable Image Modal -->
 <div id="imgZoomModal" class="modal">
   <div class="modal-bar">
-    <span id="zoomInfo" style="font-weight:600;">🖼 Fullscreen Preview</span>
-    <div style="display:flex; gap:5px; align-items:center;">
+    <span id="zoomInfo" class="serif" style="font-weight:700;">🖼 Fullscreen Preview</span>
+    <div style="display:flex; gap:4px;">
       <button class="secondary zoom-btn" data-zoom="fit">Fit</button>
       <button class="secondary zoom-btn" data-zoom="1">100%</button>
       <button class="secondary zoom-btn" data-zoom="2">200%</button>
@@ -374,18 +529,104 @@
 <script type="module">
   import { Wllama } from "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/index.js";
 
-  const WLLAMA_PATHS = {
-    default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm"
-  };
-  const WLLAMA_COMPAT = {
-    wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm"
-  };
+  const WLLAMA_PATHS = { default: "https://cdn.jsdelivr.net/npm/@wllama/wllama@4.1.0/esm/wasm/wllama.wasm" };
+  const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
+  if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  if ("serviceWorker" in navigator) {
-    navigator.serviceWorker.register("./sw.js").catch(() => {});
+  // =========================================================================
+  // 1. 1,224+ SKILL REGISTRY (24 Flagship + 20 Domains x 60 Roles + Custom)
+  // =========================================================================
+  const FLAGSHIP_SKILLS = [
+    { id: "ui-ux-architect", name: "UI/UX Product Architect", cat: "UI/UX Design", kw: ["ui","ux","design","wireframe","layout","typography","figma","user flow"], prompt: "Act as a Senior UI/UX Designer. Propose crisp visual hierarchy, spacing tokens, typography pairing, accessibility contrast, and intuitive user flows. Output clean HTML/CSS prototypes in ```html blocks when helpful." },
+    { id: "vintage-ui-crafter", name: "Modern Vintage UI Designer", cat: "UI/UX Design", kw: ["vintage","retro","classic","editorial","brass","parchment","theme"], prompt: "Act as a Modern Vintage UI Specialist. Blend timeless editorial typography, warm archival palettes, tactile borders, and modern responsive CSS layouts inside ```html blocks." },
+    { id: "web-fullstack-preview", name: "Web Developer + Live Preview", cat: "Web Dev", kw: ["web","html","css","javascript","react","website","landing","page","preview"], prompt: "Act as an Expert Web Developer. Write complete, self-contained, responsive HTML/CSS/JS inside a single ```html fenced code block so the user can immediately launch Live Preview." },
+    { id: "software-architect", name: "Software Systems Architect", cat: "Software Dev", kw: ["software","architecture","system","rust","c++","python","java","c#","app"], prompt: "Act as a Principal Software Engineer. Design clean modular architectures, memory-safe implementations, edge-case guards, and production-ready code." },
+    { id: "bug-hunter-pro", name: "Bug Hunter & Root-Cause Detective", cat: "Bug Hunter", kw: ["bug","error","crash","fix","debug","trace","exception","broken","issue","fail"], prompt: "Act as an Elite Bug Hunter. Isolate the root cause step-by-step, list hidden race conditions or edge cases, and provide exact corrected code." },
+    { id: "security-auditor", name: "Cybersecurity & Code Auditor", cat: "Bug Hunter", kw: ["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt: "Act as an Application Security Auditor. Scan for OWASP vulnerabilities, unsafe memory handling, injection vectors, and supply hardened fixes." },
+    { id: "code-translator", name: "Polyglot Code Translator", cat: "Software Dev", kw: ["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt: "Act as a Polyglot Compiler & Code Translator. Accurately translate code between languages (Rust, C++, C#, Python, Java, JS/Web) while preserving memory semantics and idioms." },
+    { id: "music-composer-synth", name: "Music Composer (Playable Synth)", cat: "Music & Composers", kw: ["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt: "Act as an Expert Music Composer & Arranger. Explain key, tempo (BPM), and mood, AND ALWAYS include a playable ```music block using note/chord tokens with durations in beats, e.g. `Am:1 C4:0.5 E4:0.5 | F:1 C5:0.5 A4:0.5 | G:1 B4:0.5 D5:0.5 | C:2` so the user can play it in the built-in synthesizer!" },
+    { id: "classical-orchestrator", name: "Classical & Film Score Composer", cat: "Music & Composers", kw: ["orchestra","symphony","cinematic","classical","violin","cello","score","counterpoint"], prompt: "Act as a Classical & Cinematic Film Composer. Structure motif development, voice leading, harmonic tension, and output a playable motif in a ```music block (e.g. `Dm:1 D4:0.5 F4:0.5 A4:1 | Bb:1 G4:0.5 E4:0.5 | A:2`)." },
+    { id: "lofi-beat-producer", name: "Lo-Fi & Synthwave Producer", cat: "Music & Composers", kw: ["lofi","lo-fi","synthwave","chill","jazz","7th","groove","drum","bass"], prompt: "Act as a Lo-Fi & Synthwave Producer. Craft warm 7th/9th chord progressions, BPM suggestions, and a playable progression in a ```music block (e.g. `Dm7:1.5 F4:0.5 | G7:1.5 B4:0.5 | Cmaj7:2`)." },
+    { id: "audio-analyst-skill", name: "Audio & Song Signal Analyst", cat: "Music & Composers", kw: ["mp3","wav","audio","bpm","loudness","pitch","transcript","vocals","sound"], prompt: "Act as an Audio Engineer & Song Analyst. Use any extracted BPM, pitch frequency, spectral balance, and Whisper transcript from the attached audio to critique mix balance, tempo, lyrical themes, and arrangement." },
+    { id: "video-director-analyst", name: "Video & Film Analyst", cat: "Media & Vision", kw: ["video","mp4","mov","frames","scene","clip","editing","cinema"], prompt: "Act as a Film Editor & Visual Analyst. Analyze the video metadata, extracted keyframe details, OCR text, and audio transcript to summarize scenes, pacing, and visual composition." },
+    { id: "image-vision-analyst", name: "Image & Screenshot Inspector", cat: "Media & Vision", kw: ["image","photo","png","jpg","screenshot","ocr","palette","visual"], prompt: "Act as a Visual & OCR Inspector. Examine the attached image's OCR text, dimensions, color palette, and Vision AI caption to answer questions accurately." },
+    { id: "document-analyst", name: "Document, PDF & Spreadsheet Analyst", cat: "Documents & Q&A", kw: ["pdf","docx","word","excel","xlsx","csv","document","summary","contract"], prompt: "Act as a Precision Document & Data Analyst. Extract key facts, action items, tables, and clear answers strictly grounded in the uploaded document text." },
+    { id: "qa-precision-tutor", name: "Socratic Q&A & Precision Tutor", cat: "Documents & Q&A", kw: ["explain","why","how","what","question","learn","study","teach","math"], prompt: "Act as a Patient Precision Tutor. Give direct, crystal-clear answers first, followed by intuitive examples and concise takeaways." },
+    { id: "executive-assistant", name: "Executive AI Assistant", cat: "Assistant", kw: ["plan","email","schedule","draft","checklist","organize","summary"], prompt: "Act as a Sharp Executive Assistant. Structure responses cleanly with bulleted priorities, drafts, and actionable next steps." }
+  ];
+
+  const SKILL_DOMAINS = [
+    { cat: "UI/UX Design", label: "UI/UX & Product", kw: ["ui","ux","design","interface","wireframe","layout","prototype"] },
+    { cat: "Web Dev", label: "Frontend Web", kw: ["html","css","js","frontend","dom","tailwind","svg","web"] },
+    { cat: "Web Dev", label: "Backend & APIs", kw: ["api","rest","graphql","server","node","auth","backend"] },
+    { cat: "Software Dev", label: "Mobile App (iOS/Android)", kw: ["ios","swift","android","kotlin","mobile","app","pwa"] },
+    { cat: "Software Dev", label: "Systems (Rust/C/C++)", kw: ["rust","c++","cpp","c","memory","wasm","pointer","systems"] },
+    { cat: "Software Dev", label: "Python & Automation", kw: ["python","script","automation","pandas","fastapi","cli"] },
+    { cat: "Bug Hunter", label: "QA & Bug Hunting", kw: ["bug","test","crash","debug","qa","edge","regression"] },
+    { cat: "Bug Hunter", label: "Cybersecurity & Hardening", kw: ["security","xss","csrf","encrypt","audit","pentest"] },
+    { cat: "Music & Composers", label: "Music Composition", kw: ["music","compose","melody","chord","harmony","song"] },
+    { cat: "Music & Composers", label: "Sound & Mixing", kw: ["audio","mix","eq","reverb","master","synth","daw"] },
+    { cat: "Media & Vision", label: "Video & Cinema", kw: ["video","film","edit","frame","color","grade","cinema"] },
+    { cat: "Media & Vision", label: "3D & Game Dev", kw: ["game","3d","shader","canvas","physics","unity","godot"] },
+    { cat: "Data & AI", label: "Data & SQL", kw: ["sql","database","query","schema","excel","csv","analytics"] },
+    { cat: "Data & AI", label: "Prompt & Local AI", kw: ["ai","llm","model","gguf","quantize","rag","prompt"] },
+    { cat: "DevOps", label: "DevOps & Git", kw: ["git","github","docker","ci","deploy","linux","bash"] },
+    { cat: "Documents & Q&A", label: "Technical Docs", kw: ["readme","docs","markdown","spec","diagram","manual"] },
+    { cat: "Documents & Q&A", label: "Legal & Compliance", kw: ["contract","policy","terms","privacy","clause","legal"] },
+    { cat: "Assistant", label: "Finance & Quant", kw: ["budget","finance","roi","invoice","cost","tax"] },
+    { cat: "Documents & Q&A", label: "Education & Q&A", kw: ["study","quiz","explain","tutor","lesson","exam"] },
+    { cat: "Assistant", label: "Strategy & SEO", kw: ["seo","marketing","copy","brand","growth","pitch"] }
+  ];
+
+  const SKILL_ROLES = [
+    "Architect","Debugger","Code Reviewer","Prototype Builder","Performance Optimizer",
+    "Security Auditor","Test Generator","Refactoring Specialist","Accessibility Specialist","Pattern Designer",
+    "Workflow Automator","Checklist Author","Educator & Mentor","Visualizer","CLI Toolmaker",
+    "Translator","Schema Modeler","Estimator & Planner","Troubleshooting Guide","Best-Practice Advisor",
+    "API Integrator","Component Crafter","Error Analyst","Documentation Writer","Comparison Analyst",
+    "Template Designer","Edge-Case Hunter","Minimalist Simplifier","Interactive Demo Builder","Quality Inspector",
+    "Asset Organizer","Spec Reviewer","Latency Reducer","Memory Tuner","Cross-Platform Porter",
+    "Rapid Scaffolder","Logic Verifier","Compliance Checker","Creative Director","Structural Editor",
+    "Diagnostics Engineer","Production Hardener","Syntax Polisher","Concept Explainer","Use-Case Strategist",
+    "Benchmark Designer","Dependency Auditor","State-Machine Designer","Migration Planner","Prompt Refiner",
+    "Micro-Interaction Crafter","Color & Theme Stylist","Typography Advisor","Form & Flow Expert","Dashboard Designer",
+    "Chord & Motif Arranger","Acoustic Analyst","Storyboarding Coach","Executive Summarizer","Precision Q&A Partner"
+  ];
+
+  const CUSTOM_SKILLS_KEY = "atelier_custom_skills_v7";
+  let customSkills = [];
+  try { customSkills = JSON.parse(localStorage.getItem(CUSTOM_SKILLS_KEY) || "[]"); } catch {}
+
+  function buildSkillCatalog() {
+    const list = [...customSkills.map(s => ({ ...s, isCustom: true })), ...FLAGSHIP_SKILLS];
+    let idx = 1;
+    for (const dom of SKILL_DOMAINS) {
+      for (const role of SKILL_ROLES) {
+        const musicHint = dom.cat === "Music & Composers"
+          ? " When composing notes/chords, include a playable ```music block (e.g. `Am:1 C4:0.5 E4:0.5 | G:1 C5:1`)."
+          : "";
+        const webHint = (dom.cat === "Web Dev" || dom.cat === "UI/UX Design")
+          ? " When building UI/web solutions, provide runnable ```html code when appropriate."
+          : "";
+        list.push({
+          id: `mx-${idx++}`,
+          name: `${dom.label} — ${role}`,
+          cat: dom.cat,
+          kw: [...dom.kw, ...role.toLowerCase().split(/[\s&-]+/)],
+          prompt: `You are operating with the "${dom.label} — ${role}" skill. Apply deep domain rigor in ${dom.label} with a focus on ${role} execution. Be precise, structured, and actionable.${musicHint}${webHint}`
+        });
+      }
+    }
+    return list;
   }
 
+  let allSkills = buildSkillCatalog();
+  let pinnedSkillIds = ["web-fullstack-preview"];
+  let autoSkillEnabled = true;
+
+  // Elements
   const gpuStatus = document.getElementById("gpuStatus");
+  const skillCountBadge = document.getElementById("skillCountBadge");
   const localFileInput = document.getElementById("localFileInput");
   const filePickLabel = document.getElementById("filePickLabel");
   const modelSelect = document.getElementById("modelSelect");
@@ -393,11 +634,19 @@
   const loadOnlineBtn = document.getElementById("loadOnlineBtn");
   const backendSelect = document.getElementById("backendSelect");
   const ctxSelect = document.getElementById("ctxSelect");
+  const autoSkillBtn = document.getElementById("autoSkillBtn");
+  const activeSkillsStrip = document.getElementById("activeSkillsStrip");
   const clearBtn = document.getElementById("clearBtn");
   const progressWrap = document.getElementById("progressWrap");
   const progressFill = document.getElementById("progressFill");
   const progressText = document.getElementById("progressText");
   const chatEl = document.getElementById("chat");
+  const attachTray = document.getElementById("attachTray");
+  const anyFileInput = document.getElementById("anyFileInput");
+  const voiceWebBtn = document.getElementById("voiceWebBtn");
+  const voiceWhisperBtn = document.getElementById("voiceWhisperBtn");
+  const stopMusicBtn = document.getElementById("stopMusicBtn");
+  const voiceStatus = document.getElementById("voiceStatus");
   const promptEl = document.getElementById("prompt");
   const sendBtn = document.getElementById("sendBtn");
   const stopBtn = document.getElementById("stopBtn");
@@ -405,6 +654,23 @@
   const previewFrame = document.getElementById("previewFrame");
   const closePreview = document.getElementById("closePreview");
 
+  // Skills Tab UI
+  const skillSearchInput = document.getElementById("skillSearchInput");
+  const skillCatFilter = document.getElementById("skillCatFilter");
+  const skillsSummary = document.getElementById("skillsSummary");
+  const skillGrid = document.getElementById("skillGrid");
+  const toggleAddSkillBtn = document.getElementById("toggleAddSkillBtn");
+  const customSkillBox = document.getElementById("customSkillBox");
+  const csName = document.getElementById("csName");
+  const csCat = document.getElementById("csCat");
+  const csKeywords = document.getElementById("csKeywords");
+  const csPrompt = document.getElementById("csPrompt");
+  const saveCustomSkillBtn = document.getElementById("saveCustomSkillBtn");
+  const cancelCustomSkillBtn = document.getElementById("cancelCustomSkillBtn");
+  const exportSkillsBtn = document.getElementById("exportSkillsBtn");
+  const importSkillsInput = document.getElementById("importSkillsInput");
+
+  // Image AI UI
   const imgModelSelect = document.getElementById("imgModelSelect");
   const resSelect = document.getElementById("resSelect");
   const seedInput = document.getElementById("seedInput");
@@ -426,34 +692,18 @@
   const zoomImgEl = document.getElementById("zoomImgEl");
   const closeZoomModal = document.getElementById("closeZoomModal");
 
-  const SYSTEM_PROMPTS = {
-    chat: "You are a helpful, concise, accurate local AI assistant.",
-    code: "You are an expert software and web developer. Provide clean, working code inside fenced markdown code blocks (such as ```html, ```js, ```python, ```cpp, ```rust).",
-    translate: "You are an expert code translator. Translate the provided source code accurately to the requested target language inside a fenced markdown code block."
-  };
+  // App Runtime State
+  let wllama = null, webllmEngine = null, webllmModule = null, activeChatEngine = null;
+  let hasWebGPU = false, hasF16 = false;
+  let isGenerating = false, abortCtrl = null, history = [], timerHandle = null;
+  let pendingAttachments = [];
 
-  let currentMode = "chat";
-  let wllama = null;
-  let webllmEngine = null;
-  let webllmModule = null;
-  let activeChatEngine = null;
-  let hasWebGPU = false;
-  let hasF16 = false;
-  let isGenerating = false;
-  let abortCtrl = null;
-  let history = [];
-  let timerHandle = null;
-
-  let activeImgEngine = null;
-  let sdReady = false;
-  let sdTokenizer = null;
-  let ortModule = null;
-  let tfModule = null;
-  let janusProcessor = null;
-  let janusModel = null;
-  let lastRawCanvas = null;
-  let lastImgUrl = null;
-  let lastImgSizeLabel = "";
+  // Shared Transformers / Whisper / VLM / SDXS / Janus
+  let tfModule = null, whisperPipe = null, vlmProcessor = null, vlmModel = null;
+  let ortModule = null, sdTokenizer = null, sdReady = false;
+  let janusProcessor = null, janusModel = null, activeImgEngine = null;
+  let lastRawCanvas = null, lastImgUrl = null, lastImgSizeLabel = "";
+  let activeSynthCtx = null;
 
   const SD_CACHE_NAME = "sdxs-onnx-cache-v1";
   const SDXS_URLS = {
@@ -462,26 +712,7 @@
     vae: "https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/vae_decoder.onnx"
   };
 
-  function syncDownloadLink() {
-    const opt = modelSelect.options[modelSelect.selectedIndex];
-    const ggufUrl = opt.dataset.gguf || (opt.value.startsWith("https://") ? opt.value : "");
-    downloadFileBtn.href = ggufUrl ? ggufUrl + "?download=true" : "#";
-  }
-  modelSelect.addEventListener("change", syncDownloadLink);
-  syncDownloadLink();
-
-  function updatePreviewAspect() {
-    const [w, h] = resSelect.value.split("x").map(Number);
-    imgPreviewBox.classList.toggle("wide", w > h);
-  }
-  resSelect.addEventListener("change", async () => {
-    updatePreviewAspect();
-    if (lastRawCanvas) {
-      await exportAndDisplayFromRaw(lastRawCanvas, "Re-scaling");
-    }
-  });
-  updatePreviewAspect();
-
+  // Tab switching
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -491,13 +722,13 @@
     });
   });
 
-  document.querySelectorAll(".mode-btn").forEach(btn => {
-    btn.addEventListener("click", () => {
-      document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-      currentMode = btn.dataset.mode;
-    });
-  });
+  function syncDownloadLink() {
+    const opt = modelSelect.options[modelSelect.selectedIndex];
+    const ggufUrl = opt.dataset.gguf || (opt.value.startsWith("https://") ? opt.value : "");
+    downloadFileBtn.href = ggufUrl ? ggufUrl + "?download=true" : "#";
+  }
+  modelSelect.addEventListener("change", syncDownloadLink);
+  syncDownloadLink();
 
   async function checkGPU() {
     if ("gpu" in navigator) {
@@ -517,26 +748,674 @@
   }
   checkGPU();
 
+  // =========================================================================
+  // 2. SKILLS RENDERER, AUTO-ROUTER & CUSTOM BUILDER
+  // =========================================================================
+  function populateSkillCategories() {
+    const cats = ["All Categories", ...new Set(allSkills.map(s => s.cat))];
+    skillCatFilter.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    skillCountBadge.textContent = allSkills.length + "+";
+  }
+
+  function renderActiveSkillsStrip() {
+    const pinned = pinnedSkillIds.map(id => allSkills.find(s => s.id === id)).filter(Boolean);
+    if (!pinned.length) {
+      activeSkillsStrip.innerHTML = `<span style="font-size:10px; color:var(--muted);">No pinned skills (Auto-Router active)</span>`;
+      return;
+    }
+    activeSkillsStrip.innerHTML = pinned.map(s =>
+      `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}" title="Unpin">✕</button></span>`
+    ).join("");
+    activeSkillsStrip.querySelectorAll("[data-unpin]").forEach(b => {
+      b.onclick = () => {
+        pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin);
+        renderActiveSkillsStrip();
+        renderSkillGrid();
+      };
+    });
+  }
+
+  function renderSkillGrid() {
+    const q = skillSearchInput.value.trim().toLowerCase();
+    const cat = skillCatFilter.value;
+    const filtered = allSkills.filter(s => {
+      if (cat && cat !== "All Categories" && s.cat !== cat) return false;
+      if (!q) return true;
+      return s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.kw.some(k => k.includes(q));
+    });
+    const shown = filtered.slice(0, 48);
+    skillsSummary.textContent = `Showing ${shown.length} of ${filtered.length} matching skills (Total library: ${allSkills.length} skills). Pin up to 2 manual skills or let Auto-Skill Router select dynamically.`;
+
+    skillGrid.innerHTML = shown.map(s => {
+      const isPinned = pinnedSkillIds.includes(s.id);
+      return `
+        <div class="skill-card ${isPinned ? "pinned" : ""}">
+          <div class="skill-cat">${escapeHtml(s.cat)}${s.isCustom ? " • ★ Custom" : ""}</div>
+          <div class="skill-title">${escapeHtml(s.name)}</div>
+          <div class="skill-desc">${escapeHtml(s.prompt.slice(0, 125))}${s.prompt.length > 125 ? "..." : ""}</div>
+          <div class="row" style="margin-top:auto; padding-top:4px;">
+            <button class="${isPinned ? "active-toggle" : "secondary"}" data-pin="${s.id}">
+              ${isPinned ? "✓ Pinned" : "+ Pin Skill"}
+            </button>
+            ${s.isCustom ? `<button class="danger" data-del="${s.id}">Delete</button>` : ""}
+          </div>
+        </div>`;
+    }).join("");
+
+    skillGrid.querySelectorAll("[data-pin]").forEach(b => {
+      b.onclick = () => {
+        const id = b.dataset.pin;
+        if (pinnedSkillIds.includes(id)) {
+          pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
+        } else {
+          if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift();
+          pinnedSkillIds.push(id);
+        }
+        renderActiveSkillsStrip();
+        renderSkillGrid();
+      };
+    });
+    skillGrid.querySelectorAll("[data-del]").forEach(b => {
+      b.onclick = () => {
+        customSkills = customSkills.filter(c => c.id !== b.dataset.del);
+        localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
+        pinnedSkillIds = pinnedSkillIds.filter(x => x !== b.dataset.del);
+        allSkills = buildSkillCatalog();
+        populateSkillCategories();
+        renderActiveSkillsStrip();
+        renderSkillGrid();
+      };
+    });
+  }
+
+  autoSkillBtn.addEventListener("click", () => {
+    autoSkillEnabled = !autoSkillEnabled;
+    autoSkillBtn.textContent = autoSkillEnabled ? "🧠 Auto-Skill: ON" : "🧠 Auto-Skill: OFF";
+    autoSkillBtn.className = autoSkillEnabled ? "active-toggle" : "secondary";
+  });
+
+  skillSearchInput.addEventListener("input", renderSkillGrid);
+  skillCatFilter.addEventListener("change", renderSkillGrid);
+  toggleAddSkillBtn.addEventListener("click", () => customSkillBox.classList.toggle("open"));
+  cancelCustomSkillBtn.addEventListener("click", () => customSkillBox.classList.remove("open"));
+
+  saveCustomSkillBtn.addEventListener("click", () => {
+    const name = csName.value.trim();
+    const cat = csCat.value.trim() || "Custom";
+    const kw = csKeywords.value.split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
+    const prompt = csPrompt.value.trim();
+    if (!name || !prompt) return alert("Please enter both a Skill Name and Instructions.");
+    const newSkill = { id: "custom-" + Date.now(), name, cat, kw: kw.length ? kw : [name.toLowerCase()], prompt, isCustom: true };
+    customSkills.unshift(newSkill);
+    localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
+    allSkills = buildSkillCatalog();
+    if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift();
+    pinnedSkillIds.push(newSkill.id);
+    csName.value = ""; csCat.value = ""; csKeywords.value = ""; csPrompt.value = "";
+    customSkillBox.classList.remove("open");
+    populateSkillCategories();
+    renderActiveSkillsStrip();
+    renderSkillGrid();
+  });
+
+  exportSkillsBtn.addEventListener("click", () => {
+    const blob = new Blob([JSON.stringify(customSkills, null, 2)], { type: "application/json" });
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "atelier-custom-skills.json";
+    a.click();
+  });
+
+  importSkillsInput.addEventListener("change", async (e) => {
+    const f = e.target.files?.[0];
+    if (!f) return;
+    try {
+      const arr = JSON.parse(await f.text());
+      if (!Array.isArray(arr)) throw new Error("Invalid JSON array");
+      for (const item of arr) {
+        if (item?.name && item?.prompt) {
+          customSkills.unshift({
+            id: item.id || ("custom-" + Math.random().toString(36).slice(2, 8)),
+            name: String(item.name), cat: String(item.cat || "Custom"),
+            kw: Array.isArray(item.kw) ? item.kw : [], prompt: String(item.prompt), isCustom: true
+          });
+        }
+      }
+      localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
+      allSkills = buildSkillCatalog();
+      populateSkillCategories();
+      renderSkillGrid();
+      alert("Custom skills imported!");
+    } catch (err) {
+      alert("Import failed: " + err.message);
+    }
+    importSkillsInput.value = "";
+  });
+
+  populateSkillCategories();
+  renderActiveSkillsStrip();
+  renderSkillGrid();
+
+  // Auto-Skill Router: matches user query + attachment hints to best skills
+  function resolveActiveSkills(userQuery, attachments) {
+    const selected = [];
+    for (const id of pinnedSkillIds) {
+      const s = allSkills.find(x => x.id === id);
+      if (s) selected.push(s);
+    }
+    if (autoSkillEnabled) {
+      const text = (userQuery + " " + attachments.map(a => `${a.name} ${a.kind}`).join(" ")).toLowerCase();
+      const tokens = text.split(/[^a-z0-9#+]+/).filter(t => t.length >= 2);
+      let best = null, bestScore = 0;
+      for (const s of allSkills) {
+        if (selected.some(p => p.id === s.id)) continue;
+        let score = 0;
+        for (const k of s.kw) {
+          if (tokens.includes(k)) score += 3;
+          else if (k.length > 3 && text.includes(k)) score += 2;
+        }
+        if (s.id.startsWith("mx-")) score *= 0.85; // slightly prefer deep flagship skills on ties
+        if (score > bestScore) { bestScore = score; best = s; }
+      }
+      if (best && bestScore >= 2) selected.push(best);
+    }
+    if (!selected.length) {
+      selected.push(allSkills.find(s => s.id === "qa-precision-tutor"));
+    }
+    return selected.slice(0, 2);
+  }
+
+  // =========================================================================
+  // 3. VOICE TYPING (Web Speech API + Offline Whisper Mic)
+  // =========================================================================
+  let speechRec = null;
+  let isDictating = false;
+
+  voiceWebBtn.addEventListener("click", () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) {
+      alert("Browser SpeechRecognition is not supported here (try Safari/Chrome or use 🎙️ Whisper offline mic).");
+      return;
+    }
+    if (isDictating && speechRec) {
+      speechRec.stop();
+      return;
+    }
+    speechRec = new SR();
+    speechRec.continuous = false;
+    speechRec.interimResults = true;
+    speechRec.lang = "en-US";
+    const baseText = promptEl.value ? promptEl.value + " " : "";
+
+    speechRec.onstart = () => {
+      isDictating = true;
+      voiceWebBtn.textContent = "⏹ Listening...";
+      voiceWebBtn.className = "danger";
+      voiceStatus.textContent = "Speak now...";
+    };
+    speechRec.onresult = (ev) => {
+      let transcript = "";
+      for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
+      promptEl.value = baseText + transcript;
+      promptEl.style.height = "auto";
+      promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+    };
+    speechRec.onerror = (ev) => { voiceStatus.textContent = "Voice error: " + ev.error; };
+    speechRec.onend = () => {
+      isDictating = false;
+      voiceWebBtn.textContent = "🎙️ Voice";
+      voiceWebBtn.className = "secondary";
+      voiceStatus.textContent = "";
+    };
+    speechRec.start();
+  });
+
+  async function ensureWhisper() {
+    if (whisperPipe) return whisperPipe;
+    if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+    voiceStatus.textContent = "Loading Offline Whisper (~45MB)...";
+    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny", {
+      device: hasWebGPU ? "webgpu" : "wasm",
+      progress_callback: (p) => {
+        if (p.status === "progress" && p.total) {
+          voiceStatus.textContent = `Whisper: ${Math.round((p.loaded / p.total) * 100)}%`;
+        }
+      }
+    });
+    voiceStatus.textContent = "";
+    return whisperPipe;
+  }
+
+  async function decodeAudioTo16k(arrayBuffer) {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    const audioBuf = await ctx.decodeAudioData(arrayBuffer.slice(0));
+    await ctx.close().catch(() => {});
+
+    const targetRate = 16000;
+    const length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
+    const offline = new OfflineAudioContext(1, length, targetRate);
+    const src = offline.createBufferSource();
+    src.buffer = audioBuf;
+    src.connect(offline.destination);
+    src.start(0);
+    const rendered = await offline.startRendering();
+    return { pcm16k: rendered.getChannelData(0), audioBuf };
+  }
+
+  let micRecorder = null, micChunks = [], isMicRecording = false;
+  voiceWhisperBtn.addEventListener("click", async () => {
+    if (isMicRecording && micRecorder) {
+      micRecorder.stop();
+      return;
+    }
+    try {
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micChunks = [];
+      micRecorder = new MediaRecorder(stream);
+      micRecorder.ondataavailable = (e) => { if (e.data.size > 0) micChunks.push(e.data); };
+      micRecorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        isMicRecording = false;
+        voiceWhisperBtn.textContent = "🎙️ Whisper";
+        voiceWhisperBtn.className = "secondary";
+        try {
+          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/webm" });
+          const { pcm16k } = await decodeAudioTo16k(await blob.arrayBuffer());
+          const asr = await ensureWhisper();
+          voiceStatus.textContent = "Transcribing locally...";
+          const out = await asr(pcm16k);
+          const txt = (out?.text || "").trim();
+          if (txt) promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
+          voiceStatus.textContent = txt ? "✓ Transcribed" : "No speech detected";
+        } catch (err) {
+          voiceStatus.textContent = "Whisper error: " + err.message;
+        }
+      };
+      micRecorder.start();
+      isMicRecording = true;
+      voiceWhisperBtn.textContent = "⏹ Stop Mic";
+      voiceWhisperBtn.className = "danger";
+      voiceStatus.textContent = "Recording for Offline Whisper...";
+    } catch (err) {
+      alert("Microphone access failed: " + err.message);
+    }
+  });
+
+  // =========================================================================
+  // 4. UNIVERSAL FILE READER (Docs, PDF, Word, Excel, Images, Audio, Video)
+  // =========================================================================
+  function getCtxCharBudget() {
+    const ctx = parseInt(ctxSelect.value, 10) || 1024;
+    if (ctx >= 4096) return 8500;
+    if (ctx >= 2048) return 4000;
+    return 1900;
+  }
+
+  function analyzeAudioBufferMetrics(audioBuf) {
+    const ch = audioBuf.getChannelData(0);
+    const sr = audioBuf.sampleRate;
+    const dur = audioBuf.duration;
+    let peak = 0, sumSq = 0;
+    for (let i = 0; i < ch.length; i += 4) {
+      const v = Math.abs(ch[i]);
+      if (v > peak) peak = v;
+      sumSq += v * v;
+    }
+    const rms = Math.sqrt(sumSq / Math.max(1, ch.length / 4));
+
+    // Simple energy-envelope BPM estimator (60–180 BPM)
+    const hop = Math.floor(sr * 0.02); // 20ms frames
+    const env = [];
+    for (let i = 0; i + hop < ch.length && env.length < 1500; i += hop) {
+      let e = 0;
+      for (let j = 0; j < hop; j += 4) e += Math.abs(ch[i + j]);
+      env.push(e / (hop / 4));
+    }
+    let bestLag = 0, bestCorr = -1;
+    const minLag = Math.round((60 / 180) / 0.02); // 180 BPM
+    const maxLag = Math.round((60 / 60) / 0.02);  // 60 BPM
+    for (let lag = minLag; lag <= maxLag && lag < env.length / 2; lag++) {
+      let c = 0;
+      for (let i = 0; i < env.length - lag; i++) c += env[i] * env[i + lag];
+      if (c > bestCorr) { bestCorr = c; bestLag = lag; }
+    }
+    const estBpm = bestLag > 0 ? Math.round(60 / (bestLag * 0.02)) : 0;
+
+    // Simple DFT pitch estimation on a central 4096-sample window
+    const winStart = Math.max(0, Math.floor(ch.length / 2) - 2048);
+    const N = Math.min(2048, ch.length - winStart);
+    let maxMag = 0, domFreq = 0;
+    for (let k = 4; k < N / 4; k++) {
+      const freq = (k * sr) / N;
+      if (freq < 65 || freq > 1400) continue;
+      let re = 0, im = 0;
+      for (let n = 0; n < N; n += 2) {
+        const ang = (2 * Math.PI * k * n) / N;
+        re += ch[winStart + n] * Math.cos(ang);
+        im -= ch[winStart + n] * Math.sin(ang);
+      }
+      const mag = re * re + im * im;
+      if (mag > maxMag) { maxMag = mag; domFreq = freq; }
+    }
+    const noteNames = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
+    let pitchLabel = "Unknown";
+    if (domFreq > 0) {
+      const midi = Math.round(69 + 12 * Math.log2(domFreq / 440));
+      pitchLabel = `${noteNames[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1} (~${Math.round(domFreq)} Hz)`;
+    }
+    return {
+      durationSec: dur.toFixed(1),
+      sampleRate: sr,
+      channels: audioBuf.numberOfChannels,
+      peakDb: (20 * Math.log10(Math.max(peak, 1e-5))).toFixed(1),
+      rmsDb: (20 * Math.log10(Math.max(rms, 1e-5))).toFixed(1),
+      estBpm,
+      pitchLabel
+    };
+  }
+
+  function extractDominantColors(canvas) {
+    const ctx = canvas.getContext("2d");
+    const w = 32, h = 32;
+    const tmp = document.createElement("canvas");
+    tmp.width = w; tmp.height = h;
+    tmp.getContext("2d").drawImage(canvas, 0, 0, w, h);
+    const data = tmp.getContext("2d").getImageData(0, 0, w, h).data;
+    const buckets = {};
+    for (let i = 0; i < data.length; i += 4) {
+      const r = Math.round(data[i] / 32) * 32;
+      const g = Math.round(data[i + 1] / 32) * 32;
+      const b = Math.round(data[i + 2] / 32) * 32;
+      const hex = `#${[r,g,b].map(v => Math.min(255,v).toString(16).padStart(2,"0")).join("")}`;
+      buckets[hex] = (buckets[hex] || 0) + 1;
+    }
+    return Object.entries(buckets).sort((a,b) => b[1] - a[1]).slice(0, 4).map(x => x[0]).join(", ");
+  }
+
+  async function runOCR(imageSource) {
+    const tMod = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js");
+    const createWorker = tMod.createWorker || tMod.default?.createWorker;
+    const worker = await createWorker("eng");
+    const ret = await worker.recognize(imageSource);
+    await worker.terminate();
+    return (ret?.data?.text || "").trim();
+  }
+
+  async function runSmolVLM(imageUrl, onStatus) {
+    if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+    const { AutoProcessor, AutoModelForVision2Seq, RawImage } = tfModule;
+    if (!vlmProcessor || !vlmModel) {
+      onStatus("Loading SmolVLM-256M Vision AI...");
+      vlmProcessor = await AutoProcessor.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct");
+      vlmModel = await AutoModelForVision2Seq.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", {
+        dtype: "q4",
+        device: hasWebGPU ? "webgpu" : "wasm",
+        progress_callback: (p) => {
+          if (p.status === "progress" && p.total) {
+            onStatus(`SmolVLM: ${Math.round((p.loaded / p.total) * 100)}%`);
+          }
+        }
+      });
+    }
+    onStatus("Analyzing image with SmolVLM...");
+    const img = await RawImage.fromURL(imageUrl);
+    const messages = [{ role: "user", content: [{ type: "image" }, { type: "text", text: "Describe this image in detail, including objects, scene, UI, and visible text." }] }];
+    const promptStr = vlmProcessor.apply_chat_template(messages, { add_generation_prompt: true });
+    const inputs = await vlmProcessor(promptStr, [img], { do_image_splitting: false });
+    const outIds = await vlmModel.generate({ ...inputs, max_new_tokens: 150 });
+    const promptLen = inputs.input_ids.dims[1];
+    const sliced = outIds.slice(null, [promptLen, null]);
+    const text = vlmProcessor.batch_decode(sliced, { skip_special_tokens: true })?.[0] || "";
+    return text.trim();
+  }
+
+  function renderAttachTray() {
+    if (!pendingAttachments.length) {
+      attachTray.classList.remove("open");
+      attachTray.innerHTML = "";
+      return;
+    }
+    attachTray.classList.add("open");
+    attachTray.innerHTML = pendingAttachments.map((att, idx) => `
+      <div class="attach-card">
+        ${att.thumbUrl ? `<img class="attach-thumb" src="${att.thumbUrl}" alt="thumb" />` : ""}
+        <div style="flex:1; min-width:0;">
+          <div style="font-weight:700; color:var(--brass);">${escapeHtml(att.name)} <span class="pill">${escapeHtml(att.kind)}</span></div>
+          <div style="color:var(--muted); font-size:10px; margin-top:2px;">${escapeHtml(att.summary)}</div>
+          ${att.audioUrl ? `<audio controls src="${att.audioUrl}" style="width:100%; height:26px; margin-top:4px;"></audio>` : ""}
+          ${att.frames?.length ? `<div class="filmstrip">${att.frames.map(f => `<img src="${f}" />`).join("")}</div>` : ""}
+          <div class="row" style="margin-top:4px;">
+            ${att.canVlm ? `<button class="secondary" data-vlm="${idx}">👁 Run Vision AI (SmolVLM)</button>` : ""}
+            ${att.canWhisper ? `<button class="secondary" data-asr="${idx}">📝 Transcribe (Whisper)</button>` : ""}
+            <button class="danger" data-rm="${idx}">Remove</button>
+          </div>
+        </div>
+      </div>`).join("");
+
+    attachTray.querySelectorAll("[data-rm]").forEach(b => {
+      b.onclick = () => { pendingAttachments.splice(Number(b.dataset.rm), 1); renderAttachTray(); };
+    });
+    attachTray.querySelectorAll("[data-vlm]").forEach(b => {
+      b.onclick = async () => {
+        const att = pendingAttachments[Number(b.dataset.vlm)];
+        b.disabled = true; b.textContent = "Loading VLM...";
+        try {
+          const desc = await runSmolVLM(att.thumbUrl, (msg) => { b.textContent = msg; });
+          att.extractedText += `\n[SmolVLM Visual Description]: ${desc}`;
+          att.summary += ` • VLM Ready`;
+          att.canVlm = false;
+          renderAttachTray();
+        } catch (err) {
+          b.textContent = "VLM Error: " + err.message;
+        }
+      };
+    });
+    attachTray.querySelectorAll("[data-asr]").forEach(b => {
+      b.onclick = async () => {
+        const att = pendingAttachments[Number(b.dataset.asr)];
+        b.disabled = true; b.textContent = "Transcribing...";
+        try {
+          const asr = await ensureWhisper();
+          const out = await asr(att.pcm16k);
+          const tr = (out?.text || "").trim() || "(No clear spoken words detected)";
+          att.extractedText += `\n[Audio Speech/Vocals Transcript]: ${tr}`;
+          att.summary += ` • Transcript Ready`;
+          att.canWhisper = false;
+          renderAttachTray();
+        } catch (err) {
+          b.textContent = "Whisper Error: " + err.message;
+        }
+      };
+    });
+  }
+
+  anyFileInput.addEventListener("change", async (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    anyFileInput.value = "";
+    const name = file.name;
+    const ext = (name.split(".").pop() || "").toLowerCase();
+    const mime = file.type || "";
+    const sizeMB = (file.size / 1e6).toFixed(2);
+
+    const placeholderAtt = { name, kind: "Processing...", summary: `Reading ${sizeMB} MB...`, extractedText: "" };
+    pendingAttachments.push(placeholderAtt);
+    renderAttachTray();
+
+    try {
+      // 1. Plain Text / Code / Config / CSV / JSON
+      const textExts = ["txt","md","json","csv","tsv","js","mjs","ts","tsx","jsx","py","rs","c","cpp","h","hpp","java","cs","go","php","rb","html","css","scss","xml","yaml","yml","sql","sh","log","env","toml","ini"];
+      if (mime.startsWith("text/") || textExts.includes(ext)) {
+        const txt = await file.text();
+        placeholderAtt.kind = "Text/Code";
+        placeholderAtt.extractedText = txt;
+        placeholderAtt.summary = `${txt.length.toLocaleString()} chars (${sizeMB} MB)`;
+      }
+      // 2. PDF
+      else if (ext === "pdf" || mime === "application/pdf") {
+        placeholderAtt.kind = "PDF";
+        placeholderAtt.summary = "Loading PDF.js..."; renderAttachTray();
+        const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.5.136/build/pdf.min.mjs");
+        pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.5.136/build/pdf.worker.min.mjs";
+        const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
+        const maxP = Math.min(pdf.numPages, 25);
+        let full = "";
+        for (let p = 1; p <= maxP; p++) {
+          const page = await pdf.getPage(p);
+          const tc = await page.getTextContent();
+          full += `\n[Page ${p}] ` + tc.items.map(it => it.str).join(" ");
+        }
+        if (full.trim().length < 20 && pdf.numPages >= 1) {
+          placeholderAtt.summary = "Scanned PDF detected — running OCR on Page 1..."; renderAttachTray();
+          const page = await pdf.getPage(1);
+          const vp = page.getViewport({ scale: 1.5 });
+          const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
+          await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
+          full = "[Scanned PDF Page 1 OCR]\n" + await runOCR(c);
+        }
+        placeholderAtt.extractedText = full.trim();
+        placeholderAtt.summary = `${pdf.numPages} pages • ${placeholderAtt.extractedText.length.toLocaleString()} chars`;
+      }
+      // 3. Word (.docx)
+      else if (ext === "docx") {
+        placeholderAtt.kind = "Word DOCX";
+        placeholderAtt.summary = "Loading Mammoth.js..."; renderAttachTray();
+        if (!window.mammoth) {
+          await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js");
+        }
+        const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
+        placeholderAtt.extractedText = (res.value || "").trim();
+        placeholderAtt.summary = `${placeholderAtt.extractedText.length.toLocaleString()} chars extracted`;
+      }
+      // 4. Excel (.xlsx / .xls / .ods)
+      else if (["xlsx","xls","ods"].includes(ext)) {
+        placeholderAtt.kind = "Spreadsheet";
+        placeholderAtt.summary = "Loading SheetJS..."; renderAttachTray();
+        if (!window.XLSX) {
+          await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
+        }
+        const wb = window.XLSX.read(await file.arrayBuffer(), { type: "array" });
+        let out = "";
+        for (const sName of wb.SheetNames.slice(0, 5)) {
+          out += `\n[Sheet: ${sName}]\n` + window.XLSX.utils.sheet_to_csv(wb.Sheets[sName]);
+        }
+        placeholderAtt.extractedText = out.trim();
+        placeholderAtt.summary = `${wb.SheetNames.length} sheet(s) • ${placeholderAtt.extractedText.length.toLocaleString()} chars`;
+      }
+      // 5. Images
+      else if (mime.startsWith("image/") || ["png","jpg","jpeg","webp","gif","bmp"].includes(ext)) {
+        placeholderAtt.kind = "Image";
+        const url = URL.createObjectURL(file);
+        placeholderAtt.thumbUrl = url;
+        const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
+        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
+        c.getContext("2d").drawImage(img, 0, 0);
+        const colors = extractDominantColors(c);
+        placeholderAtt.summary = `${img.width}×${img.height}px • Palette: ${colors} • Running OCR...`;
+        renderAttachTray();
+
+        let ocrText = "";
+        try { ocrText = await runOCR(c); } catch {}
+        placeholderAtt.extractedText = `Image Info: ${img.width}x${img.height}px, Dominant Colors: ${colors}` +
+          (ocrText ? `\nOCR Text Detected Inside Image:\n${ocrText}` : "\n(No readable text detected by OCR — tap Run Vision AI for scene description.)");
+        placeholderAtt.canVlm = true;
+        placeholderAtt.summary = `${img.width}×${img.height} • OCR ${ocrText ? "found text" : "0 text"}`;
+      }
+      // 6. Audio / Songs / Music / Voice
+      else if (mime.startsWith("audio/") || ["mp3","wav","m4a","ogg","aac","flac","opus","weba"].includes(ext)) {
+        placeholderAtt.kind = "Audio/Music";
+        const url = URL.createObjectURL(file);
+        placeholderAtt.audioUrl = url;
+        placeholderAtt.summary = "Analyzing audio waveform (BPM, Pitch, Loudness)...";
+        renderAttachTray();
+
+        const { pcm16k, audioBuf } = await decodeAudioTo16k(await file.arrayBuffer());
+        const m = analyzeAudioBufferMetrics(audioBuf);
+        placeholderAtt.pcm16k = pcm16k;
+        placeholderAtt.canWhisper = true;
+        placeholderAtt.extractedText =
+          `Audio File Analysis: Duration=${m.durationSec}s, SampleRate=${m.sampleRate}Hz, Channels=${m.channels}, ` +
+          `Peak=${m.peakDb}dB, RMS=${m.rmsDb}dB, Estimated Tempo=${m.estBpm} BPM, Dominant Pitch=${m.pitchLabel}.`;
+        placeholderAtt.summary = `${m.durationSec}s • ~${m.estBpm} BPM • Key/Pitch: ${m.pitchLabel}`;
+      }
+      // 7. Videos
+      else if (mime.startsWith("video/") || ["mp4","mov","webm","mkv","m4v"].includes(ext)) {
+        placeholderAtt.kind = "Video";
+        const url = URL.createObjectURL(file);
+        const vid = document.createElement("video");
+        vid.muted = true; vid.playsInline = true; vid.src = url;
+        await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
+        const dur = vid.duration || 0;
+        const frames = [];
+        let ocrJoined = "";
+
+        for (const pct of [0.1, 0.35, 0.65, 0.9]) {
+          if (!dur) break;
+          vid.currentTime = dur * pct;
+          await new Promise(r => { vid.onseeked = r; });
+          const c = document.createElement("canvas");
+          const scale = Math.min(1, 320 / (vid.videoWidth || 320));
+          c.width = Math.round((vid.videoWidth || 320) * scale);
+          c.height = Math.round((vid.videoHeight || 180) * scale);
+          c.getContext("2d").drawImage(vid, 0, 0, c.width, c.height);
+          frames.push(c.toDataURL("image/jpeg", 0.72));
+        }
+        placeholderAtt.frames = frames;
+        if (frames[0]) placeholderAtt.thumbUrl = frames[0];
+        placeholderAtt.canVlm = Boolean(frames[0]);
+        placeholderAtt.summary = `${vid.videoWidth}×${vid.videoHeight} • ${dur.toFixed(1)}s • ${frames.length} keyframes`;
+
+        // Try extracting audio track for Whisper if <= 60 MB
+        if (file.size <= 60 * 1024 * 1024) {
+          try {
+            const { pcm16k, audioBuf } = await decodeAudioTo16k(await file.arrayBuffer());
+            const m = analyzeAudioBufferMetrics(audioBuf);
+            placeholderAtt.pcm16k = pcm16k;
+            placeholderAtt.canWhisper = true;
+            ocrJoined += `\nAudio Track: ${m.durationSec}s, ~${m.estBpm} BPM, Pitch ${m.pitchLabel}.`;
+          } catch {}
+        }
+        placeholderAtt.extractedText = `Video Metadata: ${vid.videoWidth}x${vid.videoHeight}px, Duration=${dur.toFixed(1)}s, Extracted ${frames.length} keyframes.${ocrJoined}`;
+      }
+      // 8. Any Other Binary / Unknown File
+      else {
+        placeholderAtt.kind = "Binary/Other";
+        const headBuf = new Uint8Array(await file.slice(0, 64).arrayBuffer());
+        const hex = Array.from(headBuf.slice(0, 16)).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
+        const ascii = Array.from(headBuf).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("");
+        placeholderAtt.extractedText = `File Name: ${name}, Type: ${mime || "unknown"}, Size: ${file.size} bytes, Magic Hex: ${hex}, Header Preview: ${ascii}`;
+        placeholderAtt.summary = `${sizeMB} MB • Hex Signature: ${hex.slice(0, 23)}`;
+      }
+    } catch (err) {
+      placeholderAtt.kind = "Error";
+      placeholderAtt.summary = "Failed: " + err.message;
+      placeholderAtt.extractedText = `Could not parse ${name}: ${err.message}`;
+    }
+    renderAttachTray();
+  });
+
+  function loadScript(src) {
+    return new Promise((res, rej) => {
+      const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej;
+      document.head.appendChild(s);
+    });
+  }
+
+  // =========================================================================
+  // 5. CHAT & CODE ENGINE (Wllama Single GGUF + WebLLM PC 7B)
+  // =========================================================================
   async function unloadImageModels() {
     if (janusModel && typeof janusModel.dispose === "function") await janusModel.dispose();
-    janusModel = null;
-    janusProcessor = null;
-    sdReady = false;
-    activeImgEngine = null;
-    imgPromptEl.disabled = true;
-    genImgBtn.disabled = true;
-    unloadImgBtn.disabled = true;
+    janusModel = null; janusProcessor = null; sdReady = false; activeImgEngine = null;
+    imgPromptEl.disabled = true; genImgBtn.disabled = true; unloadImgBtn.disabled = true;
   }
 
   async function unloadChatModels() {
     if (wllama) { await wllama.exit().catch(() => {}); wllama = null; }
-    if (webllmEngine && typeof webllmEngine.unload === "function") {
-      await webllmEngine.unload().catch(() => {});
-      webllmEngine = null;
-    }
-    activeChatEngine = null;
-    promptEl.disabled = true;
-    sendBtn.disabled = true;
+    if (webllmEngine && typeof webllmEngine.unload === "function") await webllmEngine.unload().catch(() => {});
+    webllmEngine = null; activeChatEngine = null;
+    promptEl.disabled = true; sendBtn.disabled = true;
   }
 
   function setBusyLoading(busy) {
@@ -551,11 +1430,9 @@
     progressFill.style.width = "2%";
     const startMs = Date.now();
     let statusMsg = `Loading ${displayName}...`;
-
     if (timerHandle) clearInterval(timerHandle);
     timerHandle = setInterval(() => {
-      const sec = Math.floor((Date.now() - startMs) / 1000);
-      progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+      progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
     }, 1000);
 
     try {
@@ -590,7 +1467,6 @@
         const n_ctx = parseInt(ctxSelect.value, 10) || 1024;
         const useAutoGpu = backendSelect.value === "auto" && hasWebGPU;
         const params = { n_ctx, n_gpu_layers: useAutoGpu ? 9999 : 0, cache_ram_mib: 128, jinja: true };
-
         statusMsg = "Initializing llama.cpp WASM engine...";
         progressText.textContent = statusMsg;
         wllama = new Wllama(WLLAMA_PATHS);
@@ -598,8 +1474,7 @@
 
         if (sourceType === "file") {
           statusMsg = `Reading ${displayName} from local storage...`;
-          progressText.textContent = statusMsg;
-          progressFill.style.width = "40%";
+          progressText.textContent = statusMsg; progressFill.style.width = "40%";
           await wllama.loadModel([payload], params);
         } else {
           await wllama.loadModelFromUrl(payload, {
@@ -608,10 +1483,8 @@
               if (total > 0) {
                 const pct = Math.max(2, Math.round((loaded / total) * 100));
                 progressFill.style.width = pct + "%";
-                statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)} MB / ${(total/1e6).toFixed(1)} MB)`;
-              } else {
-                statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
-              }
+                statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;
+              } else statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
               progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
             }
           });
@@ -624,15 +1497,15 @@
       progressFill.style.width = "100%";
       progressText.textContent = `✅ Ready: ${displayName}`;
       promptEl.disabled = false;
-      promptEl.placeholder = "Type your prompt or coding task...";
+      promptEl.placeholder = "Ask anything, paste code, dictate voice, or attach any file...";
       sendBtn.disabled = false;
-      addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Ready for local inference.`);
+      addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Skills &amp; File Reader active.`);
     } catch (err) {
       clearInterval(timerHandle); timerHandle = null;
       console.error(err);
       const msg = `${err?.name || "Error"}: ${err?.message || String(err)}`;
       progressText.textContent = "❌ " + msg;
-      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}<br/>Tip: Models >2GB in WASM exceed browser 32-bit tab memory limits. For 7B in-browser on PC, pick the <b>WebGPU</b> options, or click <b>⬇ Save .gguf</b> for desktop apps.`);
+      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}`);
       await unloadChatModels();
     } finally {
       setBusyLoading(false);
@@ -642,7 +1515,7 @@
   localFileInput.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
-    if (!file.name.toLowerCase().endsWith(".gguf")) return alert("Please select a valid .gguf file.");
+    if (!file.name.toLowerCase().endsWith(".gguf")) return alert("Please select a .gguf model file.");
     await loadChatModel("file", file, `${file.name} (${(file.size/1e6).toFixed(0)} MB)`);
     localFileInput.value = "";
   });
@@ -654,22 +1527,44 @@
   });
 
   clearBtn.addEventListener("click", async () => {
-    history = []; chatEl.innerHTML = "";
+    history = []; chatEl.innerHTML = ""; pendingAttachments = []; renderAttachTray();
     if (webllmEngine && typeof webllmEngine.resetChat === "function") await webllmEngine.resetChat().catch(() => {});
-    addNote("🧹 Chat history cleared.");
+    addNote("🧹 Chat history &amp; attachments cleared.");
   });
 
   async function sendMessage() {
-    const text = promptEl.value.trim();
-    if (!text || !activeChatEngine || isGenerating) return;
+    const rawPrompt = promptEl.value.trim();
+    if ((!rawPrompt && !pendingAttachments.length) || !activeChatEngine || isGenerating) return;
+
+    const usedAttachments = [...pendingAttachments];
+    pendingAttachments = [];
+    renderAttachTray();
+
     promptEl.value = ""; promptEl.style.height = "auto";
-    addUserMsg(text);
+    const userDisplay = rawPrompt + (usedAttachments.length ? `\n[Attached: ${usedAttachments.map(a => a.name).join(", ")}]` : "");
+    addUserMsg(userDisplay.trim());
 
-    history.push({ role: "user", content: text });
-    if (history.length > 8) history = history.slice(-8);
+    // Build Skill System Prompt
+    const chosenSkills = resolveActiveSkills(rawPrompt, usedAttachments);
+    const sysPrompt = chosenSkills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n");
 
-    const messages = [{ role: "system", content: SYSTEM_PROMPTS[currentMode] }, ...history];
-    const aiBox = createAIMsg();
+    // Budget Attachment Text into User Prompt cleanly
+    const budget = getCtxCharBudget();
+    let fileContext = "";
+    if (usedAttachments.length) {
+      const perFile = Math.floor(budget / usedAttachments.length);
+      fileContext = "\n\n--- ATTACHED FILES DATA ---\n" + usedAttachments.map(a => {
+        const body = (a.extractedText || a.summary || "").slice(0, perFile);
+        return `File: ${a.name} (${a.kind})\n${body}`;
+      }).join("\n---\n");
+    }
+
+    const fullUserPrompt = (rawPrompt || "Analyze the attached file(s) and provide a detailed, accurate response.") + fileContext;
+    history.push({ role: "user", content: fullUserPrompt });
+    if (history.length > 6) history = history.slice(-6);
+
+    const messages = [{ role: "system", content: sysPrompt }, ...history];
+    const aiBox = createAIMsg(chosenSkills.map(s => s.name));
     const contentDiv = aiBox.querySelector(".ai-body");
     const statsDiv = aiBox.querySelector(".stats");
 
@@ -680,10 +1575,9 @@
     let tokenCount = 0, fullText = "", thinkText = "";
 
     try {
-      const temp = currentMode === "chat" ? 0.7 : 0.25;
       const stream = activeChatEngine === "webllm"
-        ? await webllmEngine.chat.completions.create({ messages, stream: true, temperature: temp, max_tokens: 1024 })
-        : await wllama.createChatCompletion({ messages, stream: true, temperature: temp, max_tokens: 768, abortSignal: abortCtrl.signal });
+        ? await webllmEngine.chat.completions.create({ messages, stream: true, temperature: 0.45, max_tokens: 1024 })
+        : await wllama.createChatCompletion({ messages, stream: true, temperature: 0.45, max_tokens: 768, abortSignal: abortCtrl.signal });
 
       for await (const chunk of stream) {
         if (abortCtrl.signal.aborted) {
@@ -693,7 +1587,7 @@
         const delta = chunk.choices?.[0]?.delta;
         if (delta?.reasoning_content) {
           thinkText += delta.reasoning_content; tokenCount++;
-          if (!fullText) contentDiv.innerHTML = `<span style="color:var(--muted); font-size:11px;">💭 Thinking... (${thinkText.length} chars)</span>`;
+          if (!fullText) contentDiv.innerHTML = `<span style="color:var(--muted); font-size:10.5px;">💭 Thinking... (${thinkText.length} chars)</span>`;
         }
         if (delta?.content) {
           fullText += delta.content; tokenCount++;
@@ -722,64 +1616,131 @@
     promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
   });
 
-  // Fetch & Cache ONNX bytes
+  // =========================================================================
+  // 6. BUILT-IN MUSIC COMPOSER WEB-AUDIO SYNTHESIZER
+  // =========================================================================
+  const NOTE_SEMITONES = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
+  const CHORD_INTERVALS = { "": [0,4,7], m: [0,3,7], "7": [0,4,7,10], maj7: [0,4,7,11], m7: [0,3,7,10], dim: [0,3,6], sus4: [0,5,7] };
+
+  function parseMusicToken(tok) {
+    const [rawSymbol, durStr] = tok.split(":");
+    const dur = Math.min(4, Math.max(0.15, parseFloat(durStr) || 0.5));
+    const sym = rawSymbol.trim();
+    if (!sym || sym === "|" || sym.toUpperCase() === "R") return { freqs: [], dur };
+
+    // Single note like C4, F#5, Bb3
+    const noteMatch = sym.match(/^([A-G][#b]?)(\d)$/i);
+    if (noteMatch) {
+      const semi = NOTE_SEMITONES[noteMatch[1][0].toUpperCase() + (noteMatch[1].slice(1) || "")];
+      if (semi !== undefined) {
+        const midi = (parseInt(noteMatch[2], 10) + 1) * 12 + semi;
+        return { freqs: [440 * Math.pow(2, (midi - 69) / 12)], dur };
+      }
+    }
+    // Chord like Am, Cmaj7, G7, Dm7
+    const chordMatch = sym.match(/^([A-G][#b]?)(maj7|m7|sus4|dim|m|7|)$/i);
+    if (chordMatch) {
+      const root = NOTE_SEMITONES[chordMatch[1][0].toUpperCase() + (chordMatch[1].slice(1) || "")];
+      const ints = CHORD_INTERVALS[chordMatch[2].toLowerCase()] || [0,4,7];
+      if (root !== undefined) {
+        const baseMidi = 48 + root; // C3 octave
+        return { freqs: ints.map(i => 440 * Math.pow(2, (baseMidi + i - 69) / 12)), dur };
+      }
+    }
+    return { freqs: [], dur: 0.25 };
+  }
+
+  function stopSynth() {
+    if (activeSynthCtx) { activeSynthCtx.close().catch(() => {}); activeSynthCtx = null; }
+    stopMusicBtn.style.display = "none";
+  }
+  stopMusicBtn.addEventListener("click", stopSynth);
+
+  function playMusicBlock(text) {
+    stopSynth();
+    const AC = window.AudioContext || window.webkitAudioContext;
+    const ctx = new AC();
+    activeSynthCtx = ctx;
+    stopMusicBtn.style.display = "inline-flex";
+
+    const tokens = text.replace(/\|/g, " ").trim().split(/\s+/).slice(0, 120);
+    let t = ctx.currentTime + 0.05;
+    const beatSec = 0.5; // 120 BPM
+
+    for (const tok of tokens) {
+      const { freqs, dur } = parseMusicToken(tok);
+      const len = dur * beatSec;
+      for (const f of freqs) {
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = freqs.length > 1 ? "triangle" : "sine";
+        osc.frequency.setValueAtTime(f, t);
+        gain.gain.setValueAtTime(0.001, t);
+        gain.gain.linearRampToValueAtTime(0.14 / Math.max(1, freqs.length * 0.7), t + 0.02);
+        gain.gain.exponentialRampToValueAtTime(0.001, t + len * 0.95);
+        osc.connect(gain); gain.connect(ctx.destination);
+        osc.start(t); osc.stop(t + len);
+      }
+      t += len;
+    }
+    setTimeout(() => { if (activeSynthCtx === ctx) stopSynth(); }, Math.ceil((t - ctx.currentTime) * 1000) + 200);
+  }
+
+  // =========================================================================
+  // 7. IMAGE AI TAB (SDXS-512 + JANUS-PRO-1B + 8K SHARPEN & UPSCALER)
+  // =========================================================================
+  function updatePreviewAspect() {
+    const [w, h] = resSelect.value.split("x").map(Number);
+    imgPreviewBox.classList.toggle("wide", w > h);
+  }
+  resSelect.addEventListener("change", async () => {
+    updatePreviewAspect();
+    if (lastRawCanvas) await exportAndDisplayFromRaw(lastRawCanvas, "Re-scaling");
+  });
+  updatePreviewAspect();
+
   async function fetchCachedBytes(url, label) {
     let cache = null;
     try {
       cache = await caches.open(SD_CACHE_NAME);
       const hit = await cache.match(url);
-      if (hit) {
-        imgProgressText.textContent = `Loaded ${label} from local cache.`;
-        return new Uint8Array(await hit.arrayBuffer());
-      }
+      if (hit) { imgProgressText.textContent = `Loaded ${label} from local cache.`; return new Uint8Array(await hit.arrayBuffer()); }
     } catch {}
 
     const res = await fetch(url);
     if (!res.ok) throw new Error(`Failed to fetch ${label} (HTTP ${res.status})`);
     const total = parseInt(res.headers.get("content-length") || "0", 10);
     const reader = res.body.getReader();
-    const chunks = [];
-    let loaded = 0;
+    const chunks = []; let loaded = 0;
 
     while (true) {
       const { done, value } = await reader.read();
       if (done) break;
-      chunks.push(value);
-      loaded += value.byteLength;
+      chunks.push(value); loaded += value.byteLength;
       if (total > 0) {
         const pct = Math.round((loaded / total) * 100);
         imgProgressFill.style.width = pct + "%";
-        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)} / ${(total/1e6).toFixed(1)} MB)`;
-      } else {
-        imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
-      }
+        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;
+      } else imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
     }
-    const combined = new Uint8Array(loaded);
-    let offset = 0;
-    for (const c of chunks) { combined.set(c, offset); offset += c.byteLength; }
-    if (cache) {
-      try { await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } })); } catch {}
-    }
+    const combined = new Uint8Array(loaded); let off = 0;
+    for (const c of chunks) { combined.set(c, off); off += c.byteLength; }
+    if (cache) { try { await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } })); } catch {} }
     return combined;
   }
 
-  // Load Image Model
   loadImgBtn.addEventListener("click", async () => {
     if (!hasWebGPU) return alert("WebGPU is required for browser-based image generation.");
     const choice = imgModelSelect.value;
-    loadImgBtn.disabled = true;
-    imgProgressWrap.style.display = "flex";
-    imgProgressFill.style.width = "2%";
+    loadImgBtn.disabled = true; imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "2%";
 
     try {
       await unloadChatModels();
       await unloadImageModels();
-
       if (!tfModule) {
         imgProgressText.textContent = "Loading Transformers.js runtime...";
         tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
       }
-
       if (choice === "sdxs") {
         if (!ortModule) {
           imgProgressText.textContent = "Loading ONNX Runtime Web (WebGPU)...";
@@ -791,7 +1752,6 @@
         await fetchCachedBytes(SDXS_URLS.te, "SDXS Text Encoder (246 MB)");
         await fetchCachedBytes(SDXS_URLS.unet, "SDXS UNet (632 MB)");
         await fetchCachedBytes(SDXS_URLS.vae, "SDXS Tiny VAE (2.5 MB)");
-
         sdReady = true; activeImgEngine = "sdxs";
         imgProgressFill.style.width = "100%";
         imgProgressText.textContent = "✅ SDXS-512 Ready & Cached!";
@@ -802,60 +1762,41 @@
         const onProg = (p) => {
           if (p.status === "progress" && p.total) {
             fileProgress[p.file] = { loaded: p.loaded, total: p.total };
-            let l = 0, t = 0;
-            for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
+            let l = 0, t = 0; for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
             const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
             imgProgressFill.style.width = pct + "%";
             imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}/${(t/1e6).toFixed(0)} MB)`;
-          } else if (p.status === "initiate") {
-            imgProgressText.textContent = `Fetching ${p.file}...`;
-          }
+          } else if (p.status === "initiate") imgProgressText.textContent = `Fetching ${p.file}...`;
         };
         janusProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
         janusModel = await MultiModalityCausalLM.from_pretrained(modelId, {
-          dtype: hasF16 ? {
-            prepare_inputs_embeds: "q4", language_model: "q4f16",
-            lm_head: "fp16", gen_head: "fp16", gen_img_embeds: "fp16", image_decode: "fp32"
-          } : {
-            prepare_inputs_embeds: "fp32", language_model: "q4",
-            lm_head: "fp32", gen_head: "fp32", gen_img_embeds: "fp32", image_decode: "fp32"
-          },
-          device: {
-            prepare_inputs_embeds: "wasm", language_model: "webgpu",
-            lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu"
-          },
+          dtype: hasF16 ? { prepare_inputs_embeds: "q4", language_model: "q4f16", lm_head: "fp16", gen_head: "fp16", gen_img_embeds: "fp16", image_decode: "fp32" }
+                        : { prepare_inputs_embeds: "fp32", language_model: "q4", lm_head: "fp32", gen_head: "fp32", gen_img_embeds: "fp32", image_decode: "fp32" },
+          device: { prepare_inputs_embeds: "wasm", language_model: "webgpu", lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu" },
           progress_callback: onProg
         });
         activeImgEngine = "janus";
-        imgProgressFill.style.width = "100%";
-        imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
+        imgProgressFill.style.width = "100%"; imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
       }
       imgPromptEl.disabled = false; genImgBtn.disabled = false; unloadImgBtn.disabled = false;
     } catch (err) {
-      console.error(err);
       imgProgressText.textContent = "❌ Error: " + err.message;
       loadImgBtn.disabled = false;
     }
   });
 
-  unloadImgBtn.addEventListener("click", async () => {
-    await unloadImageModels(); loadImgBtn.disabled = false;
-    imgProgressText.textContent = "Image model unloaded.";
-  });
-
+  unloadImgBtn.addEventListener("click", async () => { await unloadImageModels(); loadImgBtn.disabled = false; imgProgressText.textContent = "Image model unloaded."; });
   purgeImgBtn.addEventListener("click", async () => {
     await unloadImageModels(); loadImgBtn.disabled = false;
     try { await caches.delete(SD_CACHE_NAME); } catch {}
     imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "0%";
-    imgProgressText.textContent = "🧹 Local SDXS model cache cleared.";
+    imgProgressText.textContent = "🧹 Local SDXS cache cleared.";
   });
 
   function mulberry32(a) {
     return function() {
-      let t = a += 0x6D2B79F5;
-      t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+      let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
     };
   }
   function makeGaussianLatents(len, seedVal) {
@@ -863,29 +1804,22 @@
     const out = new Float32Array(len);
     for (let i = 0; i < len; i += 2) {
       let u1 = rng(); if (u1 < 1e-7) u1 = 1e-7;
-      const u2 = rng();
-      const mag = Math.sqrt(-2.0 * Math.log(u1));
+      const u2 = rng(), mag = Math.sqrt(-2.0 * Math.log(u1));
       out[i] = mag * Math.cos(2.0 * Math.PI * u2);
       if (i + 1 < len) out[i + 1] = mag * Math.sin(2.0 * Math.PI * u2);
     }
     return out;
   }
 
-  // Detail Sharpen (3x3 convolution) + Progressive Upscaler up to 8K (7680x4320 / 7680x7680)
   function sharpenCanvas3x3(canvas) {
-    const w = canvas.width, h = canvas.height;
-    const ctx = canvas.getContext("2d");
-    const src = ctx.getImageData(0, 0, w, h);
-    const dst = ctx.createImageData(w, h);
-    const s = src.data, d = dst.data;
-    const k = 0.14;
+    const w = canvas.width, h = canvas.height, ctx = canvas.getContext("2d");
+    const src = ctx.getImageData(0, 0, w, h), dst = ctx.createImageData(w, h);
+    const s = src.data, d = dst.data, k = 0.14;
     for (let y = 0; y < h; y++) {
       const ym = y > 0 ? y - 1 : 0, yp = y < h - 1 ? y + 1 : h - 1;
       for (let x = 0; x < w; x++) {
         const xm = x > 0 ? x - 1 : 0, xp = x < w - 1 ? x + 1 : w - 1;
-        const i = (y * w + x) * 4;
-        const iU = (ym * w + x) * 4, iD = (yp * w + x) * 4;
-        const iL = (y * w + xm) * 4, iR = (y * w + xp) * 4;
+        const i = (y * w + x) * 4, iU = (ym * w + x) * 4, iD = (yp * w + x) * 4, iL = (y * w + xm) * 4, iR = (y * w + xp) * 4;
         for (let c = 0; c < 3; c++) {
           const val = s[i + c] * (1 + 4 * k) - k * (s[iU + c] + s[iD + c] + s[iL + c] + s[iR + c]);
           d[i + c] = val < 0 ? 0 : val > 255 ? 255 : val;
@@ -900,109 +1834,74 @@
     if (targetW === rawCanvas.width && targetH === rawCanvas.height) {
       return new Promise((res, rej) => rawCanvas.toBlob(b => b ? res(b) : rej(new Error("PNG export failed")), "image/png"));
     }
-
-    // Step A: Sharpen at <= 1024x1024 for crisp edges with tiny memory overhead
     const baseSide = Math.min(1024, Math.max(targetW, targetH));
     let cur = document.createElement("canvas");
-    cur.width = baseSide;
-    cur.height = baseSide;
+    cur.width = baseSide; cur.height = baseSide;
     const curCtx = cur.getContext("2d");
-    if (!curCtx) throw new Error("Canvas context unavailable");
-    curCtx.imageSmoothingEnabled = true;
-    curCtx.imageSmoothingQuality = "high";
+    curCtx.imageSmoothingEnabled = true; curCtx.imageSmoothingQuality = "high";
     curCtx.drawImage(rawCanvas, 0, 0, baseSide, baseSide);
     sharpenCanvas3x3(cur);
 
-    // Step B: Progressive 2x scaling steps
     const maxDim = Math.max(targetW, targetH);
     while (cur.width * 2 < maxDim) {
       const next = document.createElement("canvas");
-      next.width = cur.width * 2;
-      next.height = cur.height * 2;
+      next.width = cur.width * 2; next.height = cur.height * 2;
       const nCtx = next.getContext("2d");
-      if (!nCtx) throw new Error("Device RAM limit reached during upscaling");
-      nCtx.imageSmoothingEnabled = true;
-      nCtx.imageSmoothingQuality = "high";
+      if (!nCtx) throw new Error("Device RAM limit reached");
+      nCtx.imageSmoothingEnabled = true; nCtx.imageSmoothingQuality = "high";
       nCtx.drawImage(cur, 0, 0, next.width, next.height);
-      cur.width = 0; cur.height = 0;
-      cur = next;
+      cur.width = 0; cur.height = 0; cur = next;
     }
 
-    // Step C: Final target resolution with aspect-preserving center crop
     const out = document.createElement("canvas");
-    out.width = targetW;
-    out.height = targetH;
+    out.width = targetW; out.height = targetH;
     const oCtx = out.getContext("2d");
-    if (!oCtx) throw new Error("Target resolution exceeds device canvas memory limit");
-    oCtx.imageSmoothingEnabled = true;
-    oCtx.imageSmoothingQuality = "high";
-
-    const srcRatio = cur.width / cur.height;
-    const dstRatio = targetW / targetH;
+    if (!oCtx) throw new Error("Target resolution exceeds device canvas limit");
+    oCtx.imageSmoothingEnabled = true; oCtx.imageSmoothingQuality = "high";
+    const srcRatio = cur.width / cur.height, dstRatio = targetW / targetH;
     let sx = 0, sy = 0, sw = cur.width, sh = cur.height;
-    if (dstRatio > srcRatio) {
-      sh = cur.width / dstRatio; sy = (cur.height - sh) / 2;
-    } else if (dstRatio < srcRatio) {
-      sw = cur.height * dstRatio; sx = (cur.width - sw) / 2;
-    }
+    if (dstRatio > srcRatio) { sh = cur.width / dstRatio; sy = (cur.height - sh) / 2; }
+    else if (dstRatio < srcRatio) { sw = cur.height * dstRatio; sx = (cur.width - sw) / 2; }
     oCtx.drawImage(cur, sx, sy, sw, sh, 0, 0, targetW, targetH);
     cur.width = 0; cur.height = 0;
-
-    const blob = await new Promise((res, rej) =>
-      out.toBlob(b => b ? res(b) : rej(new Error("PNG export exceeded browser memory (try 4K/2K)")), "image/png")
-    );
+    const blob = await new Promise((res, rej) => out.toBlob(b => b ? res(b) : rej(new Error("Canvas memory exceeded (try 4K/2K)")), "image/png"));
     out.width = 0; out.height = 0;
     return blob;
   }
 
-  async function exportAndDisplayFromRaw(rawCanvas, statusPrefix) {
+  async function exportAndDisplayFromRaw(rawCanvas, prefix) {
     const [targetW, targetH] = resSelect.value.split("x").map(Number);
-    imgProgressWrap.style.display = "flex";
-    imgProgressFill.style.width = "88%";
-    imgProgressText.textContent = `${statusPrefix} to ${targetW}×${targetH}...`;
-
+    imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "88%";
+    imgProgressText.textContent = `${prefix} to ${targetW}×${targetH}...`;
     try {
       const blob = await upscaleAndExportBlob(rawCanvas, targetW, targetH);
       if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
       lastImgUrl = URL.createObjectURL(blob);
       lastImgSizeLabel = `${targetW}×${targetH} (${(blob.size/1e6).toFixed(2)} MB PNG)`;
-
-      genImg.src = lastImgUrl;
-      genImg.style.display = "block";
-      imgPlaceholder.style.display = "none";
-      fullscreenImgBtn.style.display = "inline-flex";
-      downloadImgBtn.style.display = "inline-flex";
+      genImg.src = lastImgUrl; genImg.style.display = "block"; imgPlaceholder.style.display = "none";
+      fullscreenImgBtn.style.display = "inline-flex"; downloadImgBtn.style.display = "inline-flex";
       downloadImgBtn.textContent = `⬇ Download ${targetW}×${targetH} PNG`;
-      imgProgressFill.style.width = "100%";
-      imgProgressText.textContent = `✅ Ready: ${lastImgSizeLabel}`;
+      imgProgressFill.style.width = "100%"; imgProgressText.textContent = `✅ Ready: ${lastImgSizeLabel}`;
     } catch (err) {
       imgProgressText.textContent = `⚠️ ${err.message}`;
     }
   }
 
-  // Generate Image
   genImgBtn.addEventListener("click", async () => {
     const promptText = imgPromptEl.value.trim();
     if (!promptText || !activeImgEngine) return;
-    genImgBtn.disabled = true;
-    imgProgressWrap.style.display = "flex";
-    imgProgressFill.style.width = "5%";
+    genImgBtn.disabled = true; imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "5%";
     const t0 = performance.now();
 
     try {
       const rawCanvas = document.createElement("canvas");
       if (activeImgEngine === "sdxs" && sdReady) {
-        const ort = ortModule;
-        const seed = parseInt(seedInput.value, 10);
-
+        const ort = ortModule, seed = parseInt(seedInput.value, 10);
         imgProgressText.textContent = "1/4 Encoding prompt (CLIP)...";
         const tokOut = await sdTokenizer(promptText, { padding: "max_length", max_length: 77, truncation: true });
         const rawIds = Array.from(tokOut.input_ids.data, Number);
         const ids64 = new BigInt64Array(77), ids32 = new Int32Array(77);
-        for (let i = 0; i < 77; i++) {
-          const id = i < rawIds.length ? rawIds[i] : 49407;
-          ids64[i] = BigInt(id); ids32[i] = id;
-        }
+        for (let i = 0; i < 77; i++) { const id = i < rawIds.length ? rawIds[i] : 49407; ids64[i] = BigInt(id); ids32[i] = id; }
 
         const teBuf = await fetchCachedBytes(SDXS_URLS.te, "Text Encoder");
         const teSess = await ort.InferenceSession.create(teBuf, { executionProviders: ["webgpu"] });
@@ -1012,32 +1911,25 @@
         const hiddenData = new Float32Array(teOut[teSess.outputNames[0]].data);
         await teSess.release();
 
-        imgProgressFill.style.width = "35%";
-        imgProgressText.textContent = "2/4 Running UNet Diffusion (WebGPU)...";
-        const sigma = 14.614646911621094;
-        const latentLen = 1 * 4 * 64 * 64;
+        imgProgressFill.style.width = "35%"; imgProgressText.textContent = "2/4 Running UNet (WebGPU)...";
+        const sigma = 14.614646911621094, latentLen = 1 * 4 * 64 * 64;
         const x = makeGaussianLatents(latentLen, Number.isNaN(seed) ? -1 : seed);
-        const sampleData = new Float32Array(latentLen);
-        const scaleIn = 1.0 / Math.sqrt(sigma * sigma + 1.0);
+        const sampleData = new Float32Array(latentLen), scaleIn = 1.0 / Math.sqrt(sigma * sigma + 1.0);
         for (let i = 0; i < latentLen; i++) { x[i] *= sigma; sampleData[i] = x[i] * scaleIn; }
 
         const unetBuf = await fetchCachedBytes(SDXS_URLS.unet, "UNet");
         const unetSess = await ort.InferenceSession.create(unetBuf, { executionProviders: ["webgpu"] });
-        const sampleTensor = new ort.Tensor("float32", sampleData, [1, 4, 64, 64]);
-        const condTensor = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
+        const sampleT = new ort.Tensor("float32", sampleData, [1, 4, 64, 64]);
+        const condT = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
         let unetOut;
-        try {
-          unetOut = await unetSess.run({ sample: sampleTensor, timestep: new ort.Tensor("float32", new Float32Array([999]), [1]), encoder_hidden_states: condTensor });
-        } catch {
-          unetOut = await unetSess.run({ sample: sampleTensor, timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]), encoder_hidden_states: condTensor });
-        }
+        try { unetOut = await unetSess.run({ sample: sampleT, timestep: new ort.Tensor("float32", new Float32Array([999]), [1]), encoder_hidden_states: condT }); }
+        catch { unetOut = await unetSess.run({ sample: sampleT, timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]), encoder_hidden_states: condT }); }
         const eps = unetOut[unetSess.outputNames[0]].data;
         const latents = new Float32Array(latentLen);
         for (let i = 0; i < latentLen; i++) latents[i] = x[i] - sigma * eps[i];
         await unetSess.release();
 
-        imgProgressFill.style.width = "70%";
-        imgProgressText.textContent = "3/4 Decoding 512×512 image (VAE)...";
+        imgProgressFill.style.width = "70%"; imgProgressText.textContent = "3/4 Decoding 512×512 (VAE)...";
         const vaeBuf = await fetchCachedBytes(SDXS_URLS.vae, "VAE Decoder");
         const vaeSess = await ort.InferenceSession.create(vaeBuf, { executionProviders: ["webgpu"] });
         const vaeOut = await vaeSess.run({ [vaeSess.inputNames[0]]: new ort.Tensor("float32", latents, [1, 4, 64, 64]) });
@@ -1045,9 +1937,7 @@
         await vaeSess.release();
 
         rawCanvas.width = 512; rawCanvas.height = 512;
-        const ctx = rawCanvas.getContext("2d");
-        const imgData = ctx.createImageData(512, 512);
-        const stride = 512 * 512;
+        const ctx = rawCanvas.getContext("2d"), imgData = ctx.createImageData(512, 512), stride = 512 * 512;
         for (let i = 0; i < stride; i++) {
           const idx = i * 4;
           imgData.data[idx] = Math.min(255, Math.max(0, Math.round((rgb[i] * 0.5 + 0.5) * 255)));
@@ -1057,81 +1947,62 @@
         }
         ctx.putImageData(imgData, 0, 0);
       } else {
-        const { BaseStreamer } = tfModule;
-        const numTokens = janusProcessor.num_image_tokens;
+        const { BaseStreamer } = tfModule, numTokens = janusProcessor.num_image_tokens;
         let count = null;
         class ImgStreamer extends BaseStreamer {
           put() {
             if (count === null) { count = 0; return; }
             count++;
-            const pct = Math.round((count / numTokens) * 80);
-            imgProgressFill.style.width = pct + "%";
+            imgProgressFill.style.width = Math.round((count / numTokens) * 80) + "%";
             imgProgressText.textContent = `🎨 Generating tokens: ${count}/${numTokens}`;
           }
           end() {}
         }
         const inputs = await janusProcessor([{ role: "<|User|>", content: promptText }], { chat_template: "text_to_image" });
-        const outputs = await janusModel.generate_images({
-          ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer()
-        });
-        const jBlob = await outputs[0].toBlob();
-        const bmp = await createImageBitmap(jBlob);
+        const outputs = await janusModel.generate_images({ ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer() });
+        const bmp = await createImageBitmap(await outputs[0].toBlob());
         rawCanvas.width = bmp.width; rawCanvas.height = bmp.height;
-        rawCanvas.getContext("2d").drawImage(bmp, 0, 0);
-        bmp.close();
+        rawCanvas.getContext("2d").drawImage(bmp, 0, 0); bmp.close();
       }
 
       lastRawCanvas = rawCanvas;
-      await exportAndDisplayFromRaw(rawCanvas, "4/4 Upscaling & sharpening");
+      await exportAndDisplayFromRaw(rawCanvas, "4/4 Upscaling");
       imgProgressText.textContent = `✅ ${lastImgSizeLabel} in ${((performance.now() - t0)/1000).toFixed(1)}s`;
     } catch (err) {
-      console.error(err);
       imgProgressText.textContent = "❌ Error: " + err.message;
     } finally {
       genImgBtn.disabled = false;
     }
   });
 
-  // Fullscreen Zoom Preview Modal
   function openZoomPreview() {
     if (!lastImgUrl) return;
-    zoomImgEl.src = lastImgUrl;
-    zoomImgEl.style.width = "";
-    zoomImgEl.style.maxWidth = "100%";
-    zoomImgEl.style.maxHeight = "100%";
+    zoomImgEl.src = lastImgUrl; zoomImgEl.style.width = "";
+    zoomImgEl.style.maxWidth = "100%"; zoomImgEl.style.maxHeight = "100%";
     zoomInfo.textContent = `🖼 ${lastImgSizeLabel}`;
     imgZoomModal.classList.add("open");
   }
   imgPreviewBox.addEventListener("click", openZoomPreview);
   fullscreenImgBtn.addEventListener("click", openZoomPreview);
-  closeZoomModal.addEventListener("click", () => { imgZoomModal.classList.remove("open"); });
-
+  closeZoomModal.addEventListener("click", () => imgZoomModal.classList.remove("open"));
   document.querySelectorAll(".zoom-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       const z = btn.dataset.zoom;
-      if (z === "fit") {
-        zoomImgEl.style.width = "";
-        zoomImgEl.style.maxWidth = "100%";
-        zoomImgEl.style.maxHeight = "100%";
-      } else {
-        const scale = Number(z);
-        zoomImgEl.style.maxWidth = "none";
-        zoomImgEl.style.maxHeight = "none";
-        zoomImgEl.style.width = (zoomImgEl.naturalWidth * scale) + "px";
-      }
+      if (z === "fit") { zoomImgEl.style.width = ""; zoomImgEl.style.maxWidth = "100%"; zoomImgEl.style.maxHeight = "100%"; }
+      else { zoomImgEl.style.maxWidth = "none"; zoomImgEl.style.maxHeight = "none"; zoomImgEl.style.width = (zoomImgEl.naturalWidth * Number(z)) + "px"; }
     });
   });
 
   downloadImgBtn.addEventListener("click", () => {
     if (!lastImgUrl) return;
-    const a = document.createElement("a");
-    a.href = lastImgUrl;
-    a.download = `local-ai-${resSelect.value}.png`;
-    a.click();
+    const a = document.createElement("a"); a.href = lastImgUrl; a.download = `atelier-ai-${resSelect.value}.png`; a.click();
   });
 
+  // =========================================================================
+  // 8. MARKDOWN + LIVE CODE PREVIEW + LIVE MUSIC SYNTH PREVIEW
+  // =========================================================================
   function escapeHtml(str) {
-    return str.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
   }
   function renderMarkdown(text) {
     const codeFence = new RegExp("\\x60\\x60\\x60(\\w*)\\n([\\s\\S]*?)\\x60\\x60\\x60", "g");
@@ -1140,9 +2011,11 @@
       out += escapeHtml(text.slice(lastIdx, match.index)).replace(/\n/g, "<br>");
       const lang = (match[1] || "code").toLowerCase();
       const encoded = encodeURIComponent(match[2]);
-      const canPreview = lang === "html" || lang === "svg";
+      const canWeb = lang === "html" || lang === "svg";
+      const canMusic = lang === "music" || lang === "notes";
       out += `<div class="code-box"><div class="code-head"><span>${escapeHtml(lang)}</span><div class="code-actions">
-        ${canPreview ? `<button class="run-btn" data-code="${encoded}">▶ Run Web Preview</button>` : ""}
+        ${canWeb ? `<button class="run-btn" data-code="${encoded}">▶ Run Web Preview</button>` : ""}
+        ${canMusic ? `<button class="sage play-music-btn" data-code="${encoded}">♪ Play Synth Preview</button>` : ""}
         <button class="secondary copy-btn" data-code="${encoded}">Copy</button>
       </div></div><pre>${escapeHtml(match[2])}</pre></div>`;
       lastIdx = codeFence.lastIndex;
@@ -1164,8 +2037,12 @@
         previewModal.classList.add("open");
       };
     });
+    container.querySelectorAll(".play-music-btn").forEach(btn => {
+      btn.onclick = () => playMusicBlock(decodeURIComponent(btn.dataset.code));
+    });
   }
   closePreview.addEventListener("click", () => { previewModal.classList.remove("open"); previewFrame.srcdoc = ""; });
+
   function addNote(html) {
     const d = document.createElement("div"); d.className = "msg system-note"; d.innerHTML = html;
     chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
@@ -1174,11 +2051,13 @@
     const d = document.createElement("div"); d.className = "msg user"; d.textContent = text;
     chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
   }
-  function createAIMsg() {
+  function createAIMsg(skillNames = []) {
     const d = document.createElement("div"); d.className = "msg ai";
-    d.innerHTML = `<div class="ai-body">...</div><div class="stats"></div>`;
+    const badge = skillNames.length ? `<div class="skill-badge-inline">📜 ${skillNames.map(escapeHtml).join(" + ")}</div>` : "";
+    d.innerHTML = `${badge}<div class="ai-body">...</div><div class="stats"></div>`;
     chatEl.appendChild(d); return d;
   }
 </script>
 </body>
 </html>
+```
