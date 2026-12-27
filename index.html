@@ -1,4 +1,3 @@
-``html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -33,27 +32,25 @@
       overscroll-behavior: none;
     }
     .serif { font-family: Georgia, "Palatino Linotype", "Book Antiqua", serif; }
-    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
 
     .app {
       display: flex; flex-direction: column; height: 100dvh;
       max-width: 1160px; margin: 0 auto;
       border-left: 1px solid #261f17; border-right: 1px solid #261f17;
-      padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
 
-    /* Header */
     header {
       background: linear-gradient(180deg, #211b15, #18130f);
       border-bottom: 1px solid var(--border);
       box-shadow: inset 0 -1px 0 rgba(212, 163, 89, 0.14);
-      padding: 6px 10px; display: flex; flex-direction: column; gap: 5px;
+      padding: max(8px, env(safe-area-inset-top)) 10px 6px 10px;
+      display: flex; flex-direction: column; gap: 5px;
     }
     .top-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .brand {
       font-family: Georgia, "Palatino Linotype", serif;
-      font-weight: 700; font-size: 14px; letter-spacing: 0.4px;
+      font-weight: 700; font-size: 13.5px; letter-spacing: 0.3px;
       color: var(--brass); display: flex; align-items: center; gap: 6px;
     }
     .pill {
@@ -68,7 +65,6 @@
     .tab-btn {
       padding: 5px 6px; font-size: 11px; font-weight: 700; border-radius: 6px;
       background: var(--ink); border: 1px solid var(--border); color: var(--muted); cursor: pointer;
-      letter-spacing: 0.2px;
     }
     .tab-btn.active {
       background: linear-gradient(180deg, #33271a, #241c13);
@@ -103,9 +99,7 @@
     }
     button.sage { background: #2c5b41; border-color: #4f8f6b; color: #e8f7ee; }
     button.danger { background: #7f2920; border-color: #c75446; color: #fde8e6; }
-    button.active-toggle {
-      background: #33271a; border-color: var(--brass); color: var(--brass);
-    }
+    button.active-toggle { background: #33271a; border-color: var(--brass); color: var(--brass); }
 
     .file-pick-label {
       flex: 1; padding: 5px 9px; border-radius: 6px;
@@ -114,18 +108,13 @@
     }
     .file-pick-label.disabled { opacity: 0.45; pointer-events: none; }
 
-    /* Active Skill Strip */
-    .skill-strip {
-      display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0;
-    }
+    .skill-strip { display: flex; align-items: center; gap: 5px; overflow-x: auto; padding: 2px 0; }
     .skill-chip {
       font-size: 10px; padding: 2px 7px; border-radius: 999px;
       background: #2a2117; border: 1px solid var(--brass-dim); color: var(--brass);
       display: inline-flex; align-items: center; gap: 4px; white-space: nowrap;
     }
-    .skill-chip button {
-      padding: 0 3px; font-size: 9px; background: transparent; border: none; color: var(--muted);
-    }
+    .skill-chip button { padding: 0 3px; font-size: 9px; background: transparent; border: none; color: var(--muted); }
 
     .progress-wrap {
       display: none; flex-direction: column; gap: 3px; padding: 5px 10px;
@@ -135,7 +124,6 @@
     .progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--brass-dim), var(--brass)); transition: width 0.2s; }
     .progress-text { font-size: 10.5px; color: var(--muted); word-break: break-word; font-family: ui-monospace, monospace; }
 
-    /* Chat */
     .chat {
       flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;
       -webkit-overflow-scrolling: touch;
@@ -173,7 +161,6 @@
     pre { margin: 0; padding: 8px; overflow-x: auto; font-size: 10.5px; font-family: ui-monospace, Menlo, monospace; color: #eadbc2; }
     .stats { font-size: 9.5px; color: var(--muted); margin-top: 4px; font-family: ui-monospace, monospace; }
 
-    /* Attachment Preview Tray */
     .attach-tray {
       display: none; flex-direction: column; gap: 5px; padding: 6px 10px;
       background: #17130e; border-top: 1px solid var(--border); max-height: 170px; overflow-y: auto;
@@ -190,7 +177,6 @@
     .filmstrip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
     .filmstrip img { width: 54px; height: 34px; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
 
-    /* Composer */
     .composer-wrap {
       background: var(--panel); border-top: 1px solid var(--border);
       padding: 6px 8px; display: flex; flex-direction: column; gap: 5px;
@@ -202,7 +188,18 @@
       padding: 7px 9px; line-height: 1.35; font-size: 12px;
     }
 
-    /* Skills Directory Tab */
+    /* Compact AI Warning Disclaimer */
+    .ai-disclaimer {
+      background: #130f0b;
+      border-top: 1px solid #2b2219;
+      color: var(--muted);
+      font-size: 9.5px;
+      text-align: center;
+      padding: 3px 8px;
+      line-height: 1.25;
+      letter-spacing: 0.1px;
+    }
+
     .skills-wrap { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
     .skill-card {
@@ -219,7 +216,6 @@
     }
     .custom-skill-box.open { display: flex; }
 
-    /* Image AI Tab */
     .img-area { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
     .info-box {
       width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--muted);
@@ -236,7 +232,6 @@
     .img-preview img { width: 100%; height: 100%; object-fit: contain; display: none; }
     .img-actions { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; }
 
-    /* Modals */
     .modal {
       display: none; position: fixed; inset: 0; background: rgba(10, 8, 6, 0.94);
       z-index: 99; flex-direction: column; padding: 8px;
@@ -260,7 +255,7 @@
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚜ Atelier AI <span class="pill">v7 • Modern Vintage • Zero API</span></div>
+      <div class="brand">⚜ Atelier AI <span class="pill">v7.1 • Modern Vintage • Zero API</span></div>
       <div id="gpuStatus" class="pill">Checking Engine...</div>
     </div>
     <div class="main-tabs">
@@ -385,14 +380,13 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b class="serif" style="color:var(--brass);">Welcome to Atelier AI v7 (Modern Vintage Local Studio)</b><br/>
-        • <b>1,224+ Skills + Auto-Router:</b> Go to the <b>📜 Skills</b> tab to browse, pin, or create custom skills (UI/UX, Web/Software Dev, Bug Hunter, Music Composer with live audio synth, Q&amp;A, etc.).<br/>
-        • <b>Voice Typing:</b> Tap <b>🎙️ Voice</b> (browser dictation) or <b>🎙️ Whisper</b> (100% offline local STT).<br/>
-        • <b>Universal File Reader:</b> Tap <b>📎 Attach Any File</b> to analyze Code, PDF, Word (.docx), Excel (.xlsx), Images (OCR + optional SmolVLM Vision), Audio/Songs (BPM, Pitch &amp; Whisper Transcript), or Videos (Keyframes &amp; Audio).
+        <b class="serif" style="color:var(--brass);">Welcome to Atelier AI v7.1 (Modern Vintage Local Studio)</b><br/>
+        • <b>1,224+ Skills + Auto-Router:</b> Open the <b>📜 Skills</b> tab to browse, pin, or create custom skills (UI/UX, Web/Software Dev, Bug Hunter, Music Composer with live audio synth, Q&amp;A, etc.).<br/>
+        • <b>Voice Typing:</b> Tap <b>🎙️ Voice</b> or <b>🎙️ Whisper</b> (auto-uses Offline Whisper Mic if browser dictation is restricted on iOS).<br/>
+        • <b>Universal File Reader:</b> Tap <b>📎 Attach Any File</b> for Code, PDF, Word (.docx), Excel (.xlsx), Images (OCR + SmolVLM Vision), Audio/Songs (BPM, Pitch &amp; Whisper Transcript), or Videos (Keyframes &amp; Audio).
       </div>
     </main>
 
-    <!-- Attached File Tray -->
     <div id="attachTray" class="attach-tray"></div>
 
     <div class="composer-wrap">
@@ -401,13 +395,13 @@
           📎 Attach Any File
         </label>
         <input type="file" id="anyFileInput" style="display:none;" />
-        <button id="voiceWebBtn" class="secondary" title="Instant Browser Dictation">🎙️ Voice</button>
+        <button id="voiceWebBtn" class="secondary" title="Smart Voice Dictation (auto-fallback to Offline Whisper)">🎙️ Voice</button>
         <button id="voiceWhisperBtn" class="secondary" title="100% Offline Local Whisper Mic">🎙️ Whisper</button>
         <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
-        <span id="voiceStatus" style="font-size:10px; color:var(--muted);"></span>
+        <span id="voiceStatus" style="font-size:10px; color:var(--brass);"></span>
       </div>
       <div class="composer">
-        <textarea id="prompt" rows="1" placeholder="Load a model first, or attach a file / dictate..." disabled></textarea>
+        <textarea id="prompt" rows="1" placeholder="Type, dictate, or attach any file (load a model above to Send)..."></textarea>
         <button id="sendBtn" disabled>Send</button>
         <button id="stopBtn" class="danger" style="display:none;">Stop</button>
       </div>
@@ -418,7 +412,7 @@
   <section id="skillsTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
-        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (e.g. UI/UX, bug, music, composer, rust, python, sql)..." style="flex:1; min-width:160px;" />
+        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (UI/UX, bug, music, composer, rust, python, sql)..." style="flex:1; min-width:160px;" />
         <select id="skillCatFilter" style="flex:0 0 auto; min-width:140px;"></select>
       </div>
       <div class="row">
@@ -499,6 +493,10 @@
       </div>
     </div>
   </section>
+
+  <footer class="ai-disclaimer">
+    ⚠ Local AI models can make mistakes or produce inaccurate results. Always check &amp; verify important info and code.
+  </footer>
 </div>
 
 <!-- Live HTML Preview Modal -->
@@ -533,17 +531,20 @@
   const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  // =========================================================================
-  // 1. 1,224+ SKILL REGISTRY (24 Flagship + 20 Domains x 60 Roles + Custom)
-  // =========================================================================
+  // 24 Deep Flagship Skills + 1,200 Matrix Skills = 1,224+
   const FLAGSHIP_SKILLS = [
     { id: "ui-ux-architect", name: "UI/UX Product Architect", cat: "UI/UX Design", kw: ["ui","ux","design","wireframe","layout","typography","figma","user flow"], prompt: "Act as a Senior UI/UX Designer. Propose crisp visual hierarchy, spacing tokens, typography pairing, accessibility contrast, and intuitive user flows. Output clean HTML/CSS prototypes in ```html blocks when helpful." },
     { id: "vintage-ui-crafter", name: "Modern Vintage UI Designer", cat: "UI/UX Design", kw: ["vintage","retro","classic","editorial","brass","parchment","theme"], prompt: "Act as a Modern Vintage UI Specialist. Blend timeless editorial typography, warm archival palettes, tactile borders, and modern responsive CSS layouts inside ```html blocks." },
     { id: "web-fullstack-preview", name: "Web Developer + Live Preview", cat: "Web Dev", kw: ["web","html","css","javascript","react","website","landing","page","preview"], prompt: "Act as an Expert Web Developer. Write complete, self-contained, responsive HTML/CSS/JS inside a single ```html fenced code block so the user can immediately launch Live Preview." },
+    { id: "mobile-app-dev", name: "Mobile App Engineer (iOS/Android)", cat: "Software Dev", kw: ["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt: "Act as a Senior Mobile Engineer. Design offline-friendly, memory-constrained mobile architectures across iOS/Swift, Android/Kotlin, and PWAs." },
     { id: "software-architect", name: "Software Systems Architect", cat: "Software Dev", kw: ["software","architecture","system","rust","c++","python","java","c#","app"], prompt: "Act as a Principal Software Engineer. Design clean modular architectures, memory-safe implementations, edge-case guards, and production-ready code." },
     { id: "bug-hunter-pro", name: "Bug Hunter & Root-Cause Detective", cat: "Bug Hunter", kw: ["bug","error","crash","fix","debug","trace","exception","broken","issue","fail"], prompt: "Act as an Elite Bug Hunter. Isolate the root cause step-by-step, list hidden race conditions or edge cases, and provide exact corrected code." },
     { id: "security-auditor", name: "Cybersecurity & Code Auditor", cat: "Bug Hunter", kw: ["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt: "Act as an Application Security Auditor. Scan for OWASP vulnerabilities, unsafe memory handling, injection vectors, and supply hardened fixes." },
+    { id: "api-webhook-debugger", name: "API & Network Debugger", cat: "Bug Hunter", kw: ["api","cors","fetch","http","webhook","timeout","404","500","endpoint"], prompt: "Act as a Network & API Debugger. Diagnose CORS, TLS, payload schemas, HTTP status codes, and retry/backoff patterns clearly." },
     { id: "code-translator", name: "Polyglot Code Translator", cat: "Software Dev", kw: ["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt: "Act as a Polyglot Compiler & Code Translator. Accurately translate code between languages (Rust, C++, C#, Python, Java, JS/Web) while preserving memory semantics and idioms." },
+    { id: "sql-data-architect", name: "Database & SQL Architect", cat: "Data & AI", kw: ["sql","database","postgres","sqlite","schema","query","index","join"], prompt: "Act as a Database Architect. Design normalized schemas, efficient indexes, and safe parameterized SQL queries." },
+    { id: "python-automation", name: "Python Automation & Data Pro", cat: "Software Dev", kw: ["python","script","csv","pandas","scrape","automate","cli"], prompt: "Act as a Senior Python Engineer. Deliver clean, idiomatic Python scripts with clear error handling and minimal dependencies." },
+    { id: "game-canvas-builder", name: "HTML5 Game & Canvas Builder", cat: "Media & Vision", kw: ["game","canvas","sprite","physics","arcade","2d","animation"], prompt: "Act as an Indie Game Developer. Build playable HTML5 Canvas mini-games with smooth requestAnimationFrame loops inside a single ```html block." },
     { id: "music-composer-synth", name: "Music Composer (Playable Synth)", cat: "Music & Composers", kw: ["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt: "Act as an Expert Music Composer & Arranger. Explain key, tempo (BPM), and mood, AND ALWAYS include a playable ```music block using note/chord tokens with durations in beats, e.g. `Am:1 C4:0.5 E4:0.5 | F:1 C5:0.5 A4:0.5 | G:1 B4:0.5 D5:0.5 | C:2` so the user can play it in the built-in synthesizer!" },
     { id: "classical-orchestrator", name: "Classical & Film Score Composer", cat: "Music & Composers", kw: ["orchestra","symphony","cinematic","classical","violin","cello","score","counterpoint"], prompt: "Act as a Classical & Cinematic Film Composer. Structure motif development, voice leading, harmonic tension, and output a playable motif in a ```music block (e.g. `Dm:1 D4:0.5 F4:0.5 A4:1 | Bb:1 G4:0.5 E4:0.5 | A:2`)." },
     { id: "lofi-beat-producer", name: "Lo-Fi & Synthwave Producer", cat: "Music & Composers", kw: ["lofi","lo-fi","synthwave","chill","jazz","7th","groove","drum","bass"], prompt: "Act as a Lo-Fi & Synthwave Producer. Craft warm 7th/9th chord progressions, BPM suggestions, and a playable progression in a ```music block (e.g. `Dm7:1.5 F4:0.5 | G7:1.5 B4:0.5 | Cmaj7:2`)." },
@@ -551,6 +552,9 @@
     { id: "video-director-analyst", name: "Video & Film Analyst", cat: "Media & Vision", kw: ["video","mp4","mov","frames","scene","clip","editing","cinema"], prompt: "Act as a Film Editor & Visual Analyst. Analyze the video metadata, extracted keyframe details, OCR text, and audio transcript to summarize scenes, pacing, and visual composition." },
     { id: "image-vision-analyst", name: "Image & Screenshot Inspector", cat: "Media & Vision", kw: ["image","photo","png","jpg","screenshot","ocr","palette","visual"], prompt: "Act as a Visual & OCR Inspector. Examine the attached image's OCR text, dimensions, color palette, and Vision AI caption to answer questions accurately." },
     { id: "document-analyst", name: "Document, PDF & Spreadsheet Analyst", cat: "Documents & Q&A", kw: ["pdf","docx","word","excel","xlsx","csv","document","summary","contract"], prompt: "Act as a Precision Document & Data Analyst. Extract key facts, action items, tables, and clear answers strictly grounded in the uploaded document text." },
+    { id: "readme-docs-writer", name: "Technical README & Spec Writer", cat: "Documents & Q&A", kw: ["readme","documentation","markdown","guide","manual","wiki"], prompt: "Act as a Developer Advocate & Technical Writer. Produce crisp, well-structured Markdown documentation with setup steps and accurate caveats." },
+    { id: "regex-cli-helper", name: "Regex & Terminal Command Crafter", cat: "DevOps", kw: ["regex","grep","sed","awk","bash","terminal","git","command"], prompt: "Act as a Unix & Regex Specialist. Provide exact commands/patterns, explain each flag safely, and warn before destructive actions." },
+    { id: "prompt-refiner", name: "Prompt & Local AI Optimizer", cat: "Data & AI", kw: ["prompt","llm","gguf","quantize","model","token","context"], prompt: "Act as a Local AI & Prompt Engineer. Craft concise, high-signal prompts optimized for compact quantized LLMs." },
     { id: "qa-precision-tutor", name: "Socratic Q&A & Precision Tutor", cat: "Documents & Q&A", kw: ["explain","why","how","what","question","learn","study","teach","math"], prompt: "Act as a Patient Precision Tutor. Give direct, crystal-clear answers first, followed by intuitive examples and concise takeaways." },
     { id: "executive-assistant", name: "Executive AI Assistant", cat: "Assistant", kw: ["plan","email","schedule","draft","checklist","organize","summary"], prompt: "Act as a Sharp Executive Assistant. Structure responses cleanly with bulleted priorities, drafts, and actionable next steps." }
   ];
@@ -624,7 +628,7 @@
   let pinnedSkillIds = ["web-fullstack-preview"];
   let autoSkillEnabled = true;
 
-  // Elements
+  // UI Elements
   const gpuStatus = document.getElementById("gpuStatus");
   const skillCountBadge = document.getElementById("skillCountBadge");
   const localFileInput = document.getElementById("localFileInput");
@@ -654,7 +658,6 @@
   const previewFrame = document.getElementById("previewFrame");
   const closePreview = document.getElementById("closePreview");
 
-  // Skills Tab UI
   const skillSearchInput = document.getElementById("skillSearchInput");
   const skillCatFilter = document.getElementById("skillCatFilter");
   const skillsSummary = document.getElementById("skillsSummary");
@@ -670,7 +673,6 @@
   const exportSkillsBtn = document.getElementById("exportSkillsBtn");
   const importSkillsInput = document.getElementById("importSkillsInput");
 
-  // Image AI UI
   const imgModelSelect = document.getElementById("imgModelSelect");
   const resSelect = document.getElementById("resSelect");
   const seedInput = document.getElementById("seedInput");
@@ -692,18 +694,15 @@
   const zoomImgEl = document.getElementById("zoomImgEl");
   const closeZoomModal = document.getElementById("closeZoomModal");
 
-  // App Runtime State
   let wllama = null, webllmEngine = null, webllmModule = null, activeChatEngine = null;
   let hasWebGPU = false, hasF16 = false;
   let isGenerating = false, abortCtrl = null, history = [], timerHandle = null;
   let pendingAttachments = [];
-
-  // Shared Transformers / Whisper / VLM / SDXS / Janus
   let tfModule = null, whisperPipe = null, vlmProcessor = null, vlmModel = null;
   let ortModule = null, sdTokenizer = null, sdReady = false;
   let janusProcessor = null, janusModel = null, activeImgEngine = null;
   let lastRawCanvas = null, lastImgUrl = null, lastImgSizeLabel = "";
-  let activeSynthCtx = null;
+  let activeSynthCtx = null, sharedAudioCtx = null;
 
   const SD_CACHE_NAME = "sdxs-onnx-cache-v1";
   const SDXS_URLS = {
@@ -712,7 +711,6 @@
     vae: "https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/vae_decoder.onnx"
   };
 
-  // Tab switching
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -735,11 +733,9 @@
       try {
         const adapter = await navigator.gpu.requestAdapter();
         if (adapter) {
-          hasWebGPU = true;
-          hasF16 = adapter.features.has("shader-f16");
+          hasWebGPU = true; hasF16 = adapter.features.has("shader-f16");
           gpuStatus.textContent = hasF16 ? "WebGPU Ready (f16)" : "WebGPU Ready (f32)";
-          gpuStatus.className = "pill ok";
-          return;
+          gpuStatus.className = "pill ok"; return;
         }
       } catch {}
     }
@@ -748,9 +744,7 @@
   }
   checkGPU();
 
-  // =========================================================================
-  // 2. SKILLS RENDERER, AUTO-ROUTER & CUSTOM BUILDER
-  // =========================================================================
+  // Skills UI
   function populateSkillCategories() {
     const cats = ["All Categories", ...new Set(allSkills.map(s => s.cat))];
     skillCatFilter.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
@@ -767,11 +761,7 @@
       `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}" title="Unpin">✕</button></span>`
     ).join("");
     activeSkillsStrip.querySelectorAll("[data-unpin]").forEach(b => {
-      b.onclick = () => {
-        pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin);
-        renderActiveSkillsStrip();
-        renderSkillGrid();
-      };
+      b.onclick = () => { pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin); renderActiveSkillsStrip(); renderSkillGrid(); };
     });
   }
 
@@ -794,9 +784,7 @@
           <div class="skill-title">${escapeHtml(s.name)}</div>
           <div class="skill-desc">${escapeHtml(s.prompt.slice(0, 125))}${s.prompt.length > 125 ? "..." : ""}</div>
           <div class="row" style="margin-top:auto; padding-top:4px;">
-            <button class="${isPinned ? "active-toggle" : "secondary"}" data-pin="${s.id}">
-              ${isPinned ? "✓ Pinned" : "+ Pin Skill"}
-            </button>
+            <button class="${isPinned ? "active-toggle" : "secondary"}" data-pin="${s.id}">${isPinned ? "✓ Pinned" : "+ Pin Skill"}</button>
             ${s.isCustom ? `<button class="danger" data-del="${s.id}">Delete</button>` : ""}
           </div>
         </div>`;
@@ -805,14 +793,9 @@
     skillGrid.querySelectorAll("[data-pin]").forEach(b => {
       b.onclick = () => {
         const id = b.dataset.pin;
-        if (pinnedSkillIds.includes(id)) {
-          pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
-        } else {
-          if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift();
-          pinnedSkillIds.push(id);
-        }
-        renderActiveSkillsStrip();
-        renderSkillGrid();
+        if (pinnedSkillIds.includes(id)) pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
+        else { if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift(); pinnedSkillIds.push(id); }
+        renderActiveSkillsStrip(); renderSkillGrid();
       };
     });
     skillGrid.querySelectorAll("[data-del]").forEach(b => {
@@ -820,10 +803,7 @@
         customSkills = customSkills.filter(c => c.id !== b.dataset.del);
         localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
         pinnedSkillIds = pinnedSkillIds.filter(x => x !== b.dataset.del);
-        allSkills = buildSkillCatalog();
-        populateSkillCategories();
-        renderActiveSkillsStrip();
-        renderSkillGrid();
+        allSkills = buildSkillCatalog(); populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
       };
     });
   }
@@ -833,76 +813,52 @@
     autoSkillBtn.textContent = autoSkillEnabled ? "🧠 Auto-Skill: ON" : "🧠 Auto-Skill: OFF";
     autoSkillBtn.className = autoSkillEnabled ? "active-toggle" : "secondary";
   });
-
   skillSearchInput.addEventListener("input", renderSkillGrid);
   skillCatFilter.addEventListener("change", renderSkillGrid);
   toggleAddSkillBtn.addEventListener("click", () => customSkillBox.classList.toggle("open"));
   cancelCustomSkillBtn.addEventListener("click", () => customSkillBox.classList.remove("open"));
 
   saveCustomSkillBtn.addEventListener("click", () => {
-    const name = csName.value.trim();
-    const cat = csCat.value.trim() || "Custom";
+    const name = csName.value.trim(), cat = csCat.value.trim() || "Custom";
     const kw = csKeywords.value.split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
     const prompt = csPrompt.value.trim();
     if (!name || !prompt) return alert("Please enter both a Skill Name and Instructions.");
     const newSkill = { id: "custom-" + Date.now(), name, cat, kw: kw.length ? kw : [name.toLowerCase()], prompt, isCustom: true };
-    customSkills.unshift(newSkill);
-    localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
+    customSkills.unshift(newSkill); localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
     allSkills = buildSkillCatalog();
     if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift();
     pinnedSkillIds.push(newSkill.id);
     csName.value = ""; csCat.value = ""; csKeywords.value = ""; csPrompt.value = "";
     customSkillBox.classList.remove("open");
-    populateSkillCategories();
-    renderActiveSkillsStrip();
-    renderSkillGrid();
+    populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
   });
 
   exportSkillsBtn.addEventListener("click", () => {
     const blob = new Blob([JSON.stringify(customSkills, null, 2)], { type: "application/json" });
-    const a = document.createElement("a");
-    a.href = URL.createObjectURL(blob);
-    a.download = "atelier-custom-skills.json";
-    a.click();
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "atelier-custom-skills.json"; a.click();
   });
 
   importSkillsInput.addEventListener("change", async (e) => {
-    const f = e.target.files?.[0];
-    if (!f) return;
+    const f = e.target.files?.[0]; if (!f) return;
     try {
-      const arr = JSON.parse(await f.text());
-      if (!Array.isArray(arr)) throw new Error("Invalid JSON array");
+      const arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) throw new Error("Invalid JSON array");
       for (const item of arr) {
         if (item?.name && item?.prompt) {
-          customSkills.unshift({
-            id: item.id || ("custom-" + Math.random().toString(36).slice(2, 8)),
-            name: String(item.name), cat: String(item.cat || "Custom"),
-            kw: Array.isArray(item.kw) ? item.kw : [], prompt: String(item.prompt), isCustom: true
-          });
+          customSkills.unshift({ id: item.id || ("custom-" + Math.random().toString(36).slice(2, 8)), name: String(item.name), cat: String(item.cat || "Custom"), kw: Array.isArray(item.kw) ? item.kw : [], prompt: String(item.prompt), isCustom: true });
         }
       }
       localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
-      allSkills = buildSkillCatalog();
-      populateSkillCategories();
-      renderSkillGrid();
+      allSkills = buildSkillCatalog(); populateSkillCategories(); renderSkillGrid();
       alert("Custom skills imported!");
-    } catch (err) {
-      alert("Import failed: " + err.message);
-    }
+    } catch (err) { alert("Import failed: " + err.message); }
     importSkillsInput.value = "";
   });
 
-  populateSkillCategories();
-  renderActiveSkillsStrip();
-  renderSkillGrid();
+  populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
 
-  // Auto-Skill Router: matches user query + attachment hints to best skills
   function resolveActiveSkills(userQuery, attachments) {
     const selected = [];
-    for (const id of pinnedSkillIds) {
-      const s = allSkills.find(x => x.id === id);
-      if (s) selected.push(s);
-    }
+    for (const id of pinnedSkillIds) { const s = allSkills.find(x => x.id === id); if (s) selected.push(s); }
     if (autoSkillEnabled) {
       const text = (userQuery + " " + attachments.map(a => `${a.name} ${a.kind}`).join(" ")).toLowerCase();
       const tokens = text.split(/[^a-z0-9#+]+/).filter(t => t.length >= 2);
@@ -914,33 +870,125 @@
           if (tokens.includes(k)) score += 3;
           else if (k.length > 3 && text.includes(k)) score += 2;
         }
-        if (s.id.startsWith("mx-")) score *= 0.85; // slightly prefer deep flagship skills on ties
+        if (s.id.startsWith("mx-")) score *= 0.85;
         if (score > bestScore) { bestScore = score; best = s; }
       }
       if (best && bestScore >= 2) selected.push(best);
     }
-    if (!selected.length) {
-      selected.push(allSkills.find(s => s.id === "qa-precision-tutor"));
-    }
+    if (!selected.length) selected.push(allSkills.find(s => s.id === "qa-precision-tutor"));
     return selected.slice(0, 2);
   }
 
   // =========================================================================
-  // 3. VOICE TYPING (Web Speech API + Offline Whisper Mic)
+  // VOICE TYPING (Smart Auto-Fallback to Offline Whisper on iOS Chrome/Restricted)
   // =========================================================================
-  let speechRec = null;
-  let isDictating = false;
+  async function getUnlockedAudioContext() {
+    const AC = window.AudioContext || window.webkitAudioContext;
+    if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC();
+    if (sharedAudioCtx.state === "suspended") await sharedAudioCtx.resume();
+    return sharedAudioCtx;
+  }
 
+  async function ensureWhisper() {
+    if (whisperPipe) return whisperPipe;
+    if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+    voiceStatus.textContent = "Loading Offline Whisper (~45MB)...";
+    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny", {
+      device: hasWebGPU ? "webgpu" : "wasm",
+      progress_callback: (p) => {
+        if (p.status === "progress" && p.total) {
+          voiceStatus.textContent = `Whisper: ${Math.round((p.loaded / p.total) * 100)}%`;
+        }
+      }
+    });
+    voiceStatus.textContent = "";
+    return whisperPipe;
+  }
+
+  async function decodeAudioTo16k(arrayBuffer) {
+    const ctx = await getUnlockedAudioContext();
+    const audioBuf = await ctx.decodeAudioData(arrayBuffer.slice(0));
+    const targetRate = 16000;
+    const length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
+    const offline = new OfflineAudioContext(1, length, targetRate);
+    const src = offline.createBufferSource();
+    src.buffer = audioBuf; src.connect(offline.destination); src.start(0);
+    const rendered = await offline.startRendering();
+    return { pcm16k: rendered.getChannelData(0), audioBuf };
+  }
+
+  let micRecorder = null, micChunks = [], isMicRecording = false, activeRecBtn = null;
+
+  async function toggleWhisperMic(triggerBtn) {
+    if (isMicRecording && micRecorder) {
+      micRecorder.stop();
+      return;
+    }
+    try {
+      await getUnlockedAudioContext();
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Microphone API requires HTTPS");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      micChunks = [];
+      micRecorder = new MediaRecorder(stream);
+      activeRecBtn = triggerBtn;
+      const origText = triggerBtn.dataset.orig || triggerBtn.textContent;
+      triggerBtn.dataset.orig = origText;
+
+      micRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) micChunks.push(e.data); };
+      micRecorder.onstop = async () => {
+        stream.getTracks().forEach(t => t.stop());
+        isMicRecording = false;
+        triggerBtn.textContent = origText;
+        triggerBtn.className = "secondary";
+        voiceWebBtn.disabled = false; voiceWhisperBtn.disabled = false;
+        try {
+          if (!micChunks.length) throw new Error("No audio captured (hold slightly longer)");
+          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/mp4" });
+          voiceStatus.textContent = "Decoding audio...";
+          const { pcm16k } = await decodeAudioTo16k(await blob.arrayBuffer());
+          const asr = await ensureWhisper();
+          voiceStatus.textContent = "Transcribing locally...";
+          const out = await asr(pcm16k);
+          const txt = (out?.text || "").trim();
+          if (txt) {
+            promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
+            promptEl.style.height = "auto";
+            promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+          }
+          voiceStatus.textContent = txt ? "✓ Transcribed" : "No speech detected";
+        } catch (err) {
+          voiceStatus.textContent = "Whisper error: " + err.message;
+        }
+      };
+
+      micRecorder.start(250);
+      isMicRecording = true;
+      triggerBtn.textContent = "⏹ Stop Mic";
+      triggerBtn.className = "danger";
+      if (triggerBtn === voiceWebBtn) voiceWhisperBtn.disabled = true;
+      else voiceWebBtn.disabled = true;
+      voiceStatus.textContent = "🔴 Recording... Tap Stop Mic when done";
+    } catch (err) {
+      voiceStatus.textContent = "Mic error: " + err.message;
+    }
+  }
+
+  let speechRec = null, isDictating = false;
   voiceWebBtn.addEventListener("click", () => {
+    if (isMicRecording) { toggleWhisperMic(activeRecBtn || voiceWebBtn); return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) {
-      alert("Browser SpeechRecognition is not supported here (try Safari/Chrome or use 🎙️ Whisper offline mic).");
+    const isIOSThirdParty = /iPad|iPhone|iPod/.test(navigator.userAgent) && /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
+    const preferWhisper = localStorage.getItem("atelier_prefer_whisper") === "1";
+
+    if (!SR || isIOSThirdParty || preferWhisper) {
+      voiceStatus.textContent = "Starting Offline Whisper Mic...";
+      toggleWhisperMic(voiceWebBtn);
       return;
     }
-    if (isDictating && speechRec) {
-      speechRec.stop();
-      return;
-    }
+    if (isDictating && speechRec) { speechRec.stop(); return; }
+
     speechRec = new SR();
     speechRec.continuous = false;
     speechRec.interimResults = true;
@@ -960,90 +1008,26 @@
       promptEl.style.height = "auto";
       promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
     };
-    speechRec.onerror = (ev) => { voiceStatus.textContent = "Voice error: " + ev.error; };
+    speechRec.onerror = (ev) => {
+      if (ev.error === "service-not-allowed" || ev.error === "not-allowed") {
+        localStorage.setItem("atelier_prefer_whisper", "1");
+        voiceStatus.textContent = "Browser dictation blocked — tap 🎙️ Voice or 🎙️ Whisper again for Offline AI Mic!";
+      } else {
+        voiceStatus.textContent = "Voice error: " + ev.error;
+      }
+    };
     speechRec.onend = () => {
       isDictating = false;
       voiceWebBtn.textContent = "🎙️ Voice";
       voiceWebBtn.className = "secondary";
-      voiceStatus.textContent = "";
     };
     speechRec.start();
   });
 
-  async function ensureWhisper() {
-    if (whisperPipe) return whisperPipe;
-    if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
-    voiceStatus.textContent = "Loading Offline Whisper (~45MB)...";
-    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny", {
-      device: hasWebGPU ? "webgpu" : "wasm",
-      progress_callback: (p) => {
-        if (p.status === "progress" && p.total) {
-          voiceStatus.textContent = `Whisper: ${Math.round((p.loaded / p.total) * 100)}%`;
-        }
-      }
-    });
-    voiceStatus.textContent = "";
-    return whisperPipe;
-  }
-
-  async function decodeAudioTo16k(arrayBuffer) {
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AC();
-    const audioBuf = await ctx.decodeAudioData(arrayBuffer.slice(0));
-    await ctx.close().catch(() => {});
-
-    const targetRate = 16000;
-    const length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
-    const offline = new OfflineAudioContext(1, length, targetRate);
-    const src = offline.createBufferSource();
-    src.buffer = audioBuf;
-    src.connect(offline.destination);
-    src.start(0);
-    const rendered = await offline.startRendering();
-    return { pcm16k: rendered.getChannelData(0), audioBuf };
-  }
-
-  let micRecorder = null, micChunks = [], isMicRecording = false;
-  voiceWhisperBtn.addEventListener("click", async () => {
-    if (isMicRecording && micRecorder) {
-      micRecorder.stop();
-      return;
-    }
-    try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micChunks = [];
-      micRecorder = new MediaRecorder(stream);
-      micRecorder.ondataavailable = (e) => { if (e.data.size > 0) micChunks.push(e.data); };
-      micRecorder.onstop = async () => {
-        stream.getTracks().forEach(t => t.stop());
-        isMicRecording = false;
-        voiceWhisperBtn.textContent = "🎙️ Whisper";
-        voiceWhisperBtn.className = "secondary";
-        try {
-          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/webm" });
-          const { pcm16k } = await decodeAudioTo16k(await blob.arrayBuffer());
-          const asr = await ensureWhisper();
-          voiceStatus.textContent = "Transcribing locally...";
-          const out = await asr(pcm16k);
-          const txt = (out?.text || "").trim();
-          if (txt) promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
-          voiceStatus.textContent = txt ? "✓ Transcribed" : "No speech detected";
-        } catch (err) {
-          voiceStatus.textContent = "Whisper error: " + err.message;
-        }
-      };
-      micRecorder.start();
-      isMicRecording = true;
-      voiceWhisperBtn.textContent = "⏹ Stop Mic";
-      voiceWhisperBtn.className = "danger";
-      voiceStatus.textContent = "Recording for Offline Whisper...";
-    } catch (err) {
-      alert("Microphone access failed: " + err.message);
-    }
-  });
+  voiceWhisperBtn.addEventListener("click", () => toggleWhisperMic(voiceWhisperBtn));
 
   // =========================================================================
-  // 4. UNIVERSAL FILE READER (Docs, PDF, Word, Excel, Images, Audio, Video)
+  // UNIVERSAL FILE READER
   // =========================================================================
   function getCtxCharBudget() {
     const ctx = parseInt(ctxSelect.value, 10) || 1024;
@@ -1053,50 +1037,28 @@
   }
 
   function analyzeAudioBufferMetrics(audioBuf) {
-    const ch = audioBuf.getChannelData(0);
-    const sr = audioBuf.sampleRate;
-    const dur = audioBuf.duration;
+    const ch = audioBuf.getChannelData(0), sr = audioBuf.sampleRate, dur = audioBuf.duration;
     let peak = 0, sumSq = 0;
-    for (let i = 0; i < ch.length; i += 4) {
-      const v = Math.abs(ch[i]);
-      if (v > peak) peak = v;
-      sumSq += v * v;
-    }
+    for (let i = 0; i < ch.length; i += 4) { const v = Math.abs(ch[i]); if (v > peak) peak = v; sumSq += v * v; }
     const rms = Math.sqrt(sumSq / Math.max(1, ch.length / 4));
-
-    // Simple energy-envelope BPM estimator (60–180 BPM)
-    const hop = Math.floor(sr * 0.02); // 20ms frames
-    const env = [];
+    const hop = Math.floor(sr * 0.02), env = [];
     for (let i = 0; i + hop < ch.length && env.length < 1500; i += hop) {
-      let e = 0;
-      for (let j = 0; j < hop; j += 4) e += Math.abs(ch[i + j]);
-      env.push(e / (hop / 4));
+      let e = 0; for (let j = 0; j < hop; j += 4) e += Math.abs(ch[i + j]); env.push(e / (hop / 4));
     }
     let bestLag = 0, bestCorr = -1;
-    const minLag = Math.round((60 / 180) / 0.02); // 180 BPM
-    const maxLag = Math.round((60 / 60) / 0.02);  // 60 BPM
+    const minLag = Math.round((60 / 180) / 0.02), maxLag = Math.round((60 / 60) / 0.02);
     for (let lag = minLag; lag <= maxLag && lag < env.length / 2; lag++) {
-      let c = 0;
-      for (let i = 0; i < env.length - lag; i++) c += env[i] * env[i + lag];
+      let c = 0; for (let i = 0; i < env.length - lag; i++) c += env[i] * env[i + lag];
       if (c > bestCorr) { bestCorr = c; bestLag = lag; }
     }
     const estBpm = bestLag > 0 ? Math.round(60 / (bestLag * 0.02)) : 0;
-
-    // Simple DFT pitch estimation on a central 4096-sample window
-    const winStart = Math.max(0, Math.floor(ch.length / 2) - 2048);
-    const N = Math.min(2048, ch.length - winStart);
+    const winStart = Math.max(0, Math.floor(ch.length / 2) - 2048), N = Math.min(2048, ch.length - winStart);
     let maxMag = 0, domFreq = 0;
     for (let k = 4; k < N / 4; k++) {
-      const freq = (k * sr) / N;
-      if (freq < 65 || freq > 1400) continue;
+      const freq = (k * sr) / N; if (freq < 65 || freq > 1400) continue;
       let re = 0, im = 0;
-      for (let n = 0; n < N; n += 2) {
-        const ang = (2 * Math.PI * k * n) / N;
-        re += ch[winStart + n] * Math.cos(ang);
-        im -= ch[winStart + n] * Math.sin(ang);
-      }
-      const mag = re * re + im * im;
-      if (mag > maxMag) { maxMag = mag; domFreq = freq; }
+      for (let n = 0; n < N; n += 2) { const ang = (2 * Math.PI * k * n) / N; re += ch[winStart + n] * Math.cos(ang); im -= ch[winStart + n] * Math.sin(ang); }
+      const mag = re * re + im * im; if (mag > maxMag) { maxMag = mag; domFreq = freq; }
     }
     const noteNames = ["C","C#","D","D#","E","F","F#","G","G#","A","A#","B"];
     let pitchLabel = "Unknown";
@@ -1104,29 +1066,15 @@
       const midi = Math.round(69 + 12 * Math.log2(domFreq / 440));
       pitchLabel = `${noteNames[((midi % 12) + 12) % 12]}${Math.floor(midi / 12) - 1} (~${Math.round(domFreq)} Hz)`;
     }
-    return {
-      durationSec: dur.toFixed(1),
-      sampleRate: sr,
-      channels: audioBuf.numberOfChannels,
-      peakDb: (20 * Math.log10(Math.max(peak, 1e-5))).toFixed(1),
-      rmsDb: (20 * Math.log10(Math.max(rms, 1e-5))).toFixed(1),
-      estBpm,
-      pitchLabel
-    };
+    return { durationSec: dur.toFixed(1), sampleRate: sr, channels: audioBuf.numberOfChannels, peakDb: (20 * Math.log10(Math.max(peak, 1e-5))).toFixed(1), rmsDb: (20 * Math.log10(Math.max(rms, 1e-5))).toFixed(1), estBpm, pitchLabel };
   }
 
   function extractDominantColors(canvas) {
-    const ctx = canvas.getContext("2d");
-    const w = 32, h = 32;
-    const tmp = document.createElement("canvas");
-    tmp.width = w; tmp.height = h;
+    const w = 32, h = 32, tmp = document.createElement("canvas"); tmp.width = w; tmp.height = h;
     tmp.getContext("2d").drawImage(canvas, 0, 0, w, h);
-    const data = tmp.getContext("2d").getImageData(0, 0, w, h).data;
-    const buckets = {};
+    const data = tmp.getContext("2d").getImageData(0, 0, w, h).data, buckets = {};
     for (let i = 0; i < data.length; i += 4) {
-      const r = Math.round(data[i] / 32) * 32;
-      const g = Math.round(data[i + 1] / 32) * 32;
-      const b = Math.round(data[i + 2] / 32) * 32;
+      const r = Math.round(data[i] / 32) * 32, g = Math.round(data[i + 1] / 32) * 32, b = Math.round(data[i + 2] / 32) * 32;
       const hex = `#${[r,g,b].map(v => Math.min(255,v).toString(16).padStart(2,"0")).join("")}`;
       buckets[hex] = (buckets[hex] || 0) + 1;
     }
@@ -1146,36 +1094,25 @@
     if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
     const { AutoProcessor, AutoModelForVision2Seq, RawImage } = tfModule;
     if (!vlmProcessor || !vlmModel) {
-      onStatus("Loading SmolVLM-256M Vision AI...");
+      onStatus("Loading SmolVLM-256M...");
       vlmProcessor = await AutoProcessor.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct");
       vlmModel = await AutoModelForVision2Seq.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", {
-        dtype: "q4",
-        device: hasWebGPU ? "webgpu" : "wasm",
-        progress_callback: (p) => {
-          if (p.status === "progress" && p.total) {
-            onStatus(`SmolVLM: ${Math.round((p.loaded / p.total) * 100)}%`);
-          }
-        }
+        dtype: "q4", device: hasWebGPU ? "webgpu" : "wasm",
+        progress_callback: (p) => { if (p.status === "progress" && p.total) onStatus(`SmolVLM: ${Math.round((p.loaded / p.total) * 100)}%`); }
       });
     }
-    onStatus("Analyzing image with SmolVLM...");
+    onStatus("Analyzing image...");
     const img = await RawImage.fromURL(imageUrl);
     const messages = [{ role: "user", content: [{ type: "image" }, { type: "text", text: "Describe this image in detail, including objects, scene, UI, and visible text." }] }];
     const promptStr = vlmProcessor.apply_chat_template(messages, { add_generation_prompt: true });
     const inputs = await vlmProcessor(promptStr, [img], { do_image_splitting: false });
     const outIds = await vlmModel.generate({ ...inputs, max_new_tokens: 150 });
-    const promptLen = inputs.input_ids.dims[1];
-    const sliced = outIds.slice(null, [promptLen, null]);
-    const text = vlmProcessor.batch_decode(sliced, { skip_special_tokens: true })?.[0] || "";
-    return text.trim();
+    const sliced = outIds.slice(null, [inputs.input_ids.dims[1], null]);
+    return (vlmProcessor.batch_decode(sliced, { skip_special_tokens: true })?.[0] || "").trim();
   }
 
   function renderAttachTray() {
-    if (!pendingAttachments.length) {
-      attachTray.classList.remove("open");
-      attachTray.innerHTML = "";
-      return;
-    }
+    if (!pendingAttachments.length) { attachTray.classList.remove("open"); attachTray.innerHTML = ""; return; }
     attachTray.classList.add("open");
     attachTray.innerHTML = pendingAttachments.map((att, idx) => `
       <div class="attach-card">
@@ -1203,12 +1140,8 @@
         try {
           const desc = await runSmolVLM(att.thumbUrl, (msg) => { b.textContent = msg; });
           att.extractedText += `\n[SmolVLM Visual Description]: ${desc}`;
-          att.summary += ` • VLM Ready`;
-          att.canVlm = false;
-          renderAttachTray();
-        } catch (err) {
-          b.textContent = "VLM Error: " + err.message;
-        }
+          att.summary += ` • VLM Ready`; att.canVlm = false; renderAttachTray();
+        } catch (err) { b.textContent = "VLM Error: " + err.message; }
       };
     });
     attachTray.querySelectorAll("[data-asr]").forEach(b => {
@@ -1219,191 +1152,128 @@
           const asr = await ensureWhisper();
           const out = await asr(att.pcm16k);
           const tr = (out?.text || "").trim() || "(No clear spoken words detected)";
-          att.extractedText += `\n[Audio Speech/Vocals Transcript]: ${tr}`;
-          att.summary += ` • Transcript Ready`;
-          att.canWhisper = false;
-          renderAttachTray();
-        } catch (err) {
-          b.textContent = "Whisper Error: " + err.message;
-        }
+          att.extractedText += `\n[Audio Transcript]: ${tr}`;
+          att.summary += ` • Transcript Ready`; att.canWhisper = false; renderAttachTray();
+        } catch (err) { b.textContent = "Whisper Error: " + err.message; }
       };
     });
   }
 
   anyFileInput.addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const file = e.target.files?.[0]; if (!file) return;
     anyFileInput.value = "";
-    const name = file.name;
-    const ext = (name.split(".").pop() || "").toLowerCase();
-    const mime = file.type || "";
-    const sizeMB = (file.size / 1e6).toFixed(2);
-
+    const name = file.name, ext = (name.split(".").pop() || "").toLowerCase(), mime = file.type || "", sizeMB = (file.size / 1e6).toFixed(2);
     const placeholderAtt = { name, kind: "Processing...", summary: `Reading ${sizeMB} MB...`, extractedText: "" };
-    pendingAttachments.push(placeholderAtt);
-    renderAttachTray();
+    pendingAttachments.push(placeholderAtt); renderAttachTray();
 
     try {
-      // 1. Plain Text / Code / Config / CSV / JSON
+      await getUnlockedAudioContext().catch(() => {});
       const textExts = ["txt","md","json","csv","tsv","js","mjs","ts","tsx","jsx","py","rs","c","cpp","h","hpp","java","cs","go","php","rb","html","css","scss","xml","yaml","yml","sql","sh","log","env","toml","ini"];
       if (mime.startsWith("text/") || textExts.includes(ext)) {
         const txt = await file.text();
-        placeholderAtt.kind = "Text/Code";
-        placeholderAtt.extractedText = txt;
+        placeholderAtt.kind = "Text/Code"; placeholderAtt.extractedText = txt;
         placeholderAtt.summary = `${txt.length.toLocaleString()} chars (${sizeMB} MB)`;
-      }
-      // 2. PDF
-      else if (ext === "pdf" || mime === "application/pdf") {
-        placeholderAtt.kind = "PDF";
-        placeholderAtt.summary = "Loading PDF.js..."; renderAttachTray();
+      } else if (ext === "pdf" || mime === "application/pdf") {
+        placeholderAtt.kind = "PDF"; placeholderAtt.summary = "Loading PDF.js..."; renderAttachTray();
         const pdfjs = await import("https://cdn.jsdelivr.net/npm/pdfjs-dist@4.5.136/build/pdf.min.mjs");
         pdfjs.GlobalWorkerOptions.workerSrc = "https://cdn.jsdelivr.net/npm/pdfjs-dist@4.5.136/build/pdf.worker.min.mjs";
         const pdf = await pdfjs.getDocument({ data: new Uint8Array(await file.arrayBuffer()) }).promise;
-        const maxP = Math.min(pdf.numPages, 25);
-        let full = "";
+        const maxP = Math.min(pdf.numPages, 25); let full = "";
         for (let p = 1; p <= maxP; p++) {
-          const page = await pdf.getPage(p);
-          const tc = await page.getTextContent();
+          const page = await pdf.getPage(p), tc = await page.getTextContent();
           full += `\n[Page ${p}] ` + tc.items.map(it => it.str).join(" ");
         }
         if (full.trim().length < 20 && pdf.numPages >= 1) {
-          placeholderAtt.summary = "Scanned PDF detected — running OCR on Page 1..."; renderAttachTray();
-          const page = await pdf.getPage(1);
-          const vp = page.getViewport({ scale: 1.5 });
+          placeholderAtt.summary = "Scanned PDF — running OCR on Page 1..."; renderAttachTray();
+          const page = await pdf.getPage(1), vp = page.getViewport({ scale: 1.5 });
           const c = document.createElement("canvas"); c.width = vp.width; c.height = vp.height;
           await page.render({ canvasContext: c.getContext("2d"), viewport: vp }).promise;
           full = "[Scanned PDF Page 1 OCR]\n" + await runOCR(c);
         }
         placeholderAtt.extractedText = full.trim();
         placeholderAtt.summary = `${pdf.numPages} pages • ${placeholderAtt.extractedText.length.toLocaleString()} chars`;
-      }
-      // 3. Word (.docx)
-      else if (ext === "docx") {
-        placeholderAtt.kind = "Word DOCX";
-        placeholderAtt.summary = "Loading Mammoth.js..."; renderAttachTray();
-        if (!window.mammoth) {
-          await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js");
-        }
+      } else if (ext === "docx") {
+        placeholderAtt.kind = "Word DOCX"; placeholderAtt.summary = "Loading Mammoth.js..."; renderAttachTray();
+        if (!window.mammoth) await loadScript("https://cdnjs.cloudflare.com/ajax/libs/mammoth/1.13.1/mammoth.browser.min.js");
         const res = await window.mammoth.extractRawText({ arrayBuffer: await file.arrayBuffer() });
         placeholderAtt.extractedText = (res.value || "").trim();
         placeholderAtt.summary = `${placeholderAtt.extractedText.length.toLocaleString()} chars extracted`;
-      }
-      // 4. Excel (.xlsx / .xls / .ods)
-      else if (["xlsx","xls","ods"].includes(ext)) {
-        placeholderAtt.kind = "Spreadsheet";
-        placeholderAtt.summary = "Loading SheetJS..."; renderAttachTray();
-        if (!window.XLSX) {
-          await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
-        }
+      } else if (["xlsx","xls","ods"].includes(ext)) {
+        placeholderAtt.kind = "Spreadsheet"; placeholderAtt.summary = "Loading SheetJS..."; renderAttachTray();
+        if (!window.XLSX) await loadScript("https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js");
         const wb = window.XLSX.read(await file.arrayBuffer(), { type: "array" });
         let out = "";
-        for (const sName of wb.SheetNames.slice(0, 5)) {
-          out += `\n[Sheet: ${sName}]\n` + window.XLSX.utils.sheet_to_csv(wb.Sheets[sName]);
-        }
+        for (const sName of wb.SheetNames.slice(0, 5)) out += `\n[Sheet: ${sName}]\n` + window.XLSX.utils.sheet_to_csv(wb.Sheets[sName]);
         placeholderAtt.extractedText = out.trim();
         placeholderAtt.summary = `${wb.SheetNames.length} sheet(s) • ${placeholderAtt.extractedText.length.toLocaleString()} chars`;
-      }
-      // 5. Images
-      else if (mime.startsWith("image/") || ["png","jpg","jpeg","webp","gif","bmp"].includes(ext)) {
+      } else if (mime.startsWith("image/") || ["png","jpg","jpeg","webp","gif","bmp"].includes(ext)) {
         placeholderAtt.kind = "Image";
-        const url = URL.createObjectURL(file);
-        placeholderAtt.thumbUrl = url;
+        const url = URL.createObjectURL(file); placeholderAtt.thumbUrl = url;
         const img = await new Promise((res, rej) => { const i = new Image(); i.onload = () => res(i); i.onerror = rej; i.src = url; });
-        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height;
-        c.getContext("2d").drawImage(img, 0, 0);
+        const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; c.getContext("2d").drawImage(img, 0, 0);
         const colors = extractDominantColors(c);
-        placeholderAtt.summary = `${img.width}×${img.height}px • Palette: ${colors} • Running OCR...`;
-        renderAttachTray();
-
-        let ocrText = "";
-        try { ocrText = await runOCR(c); } catch {}
-        placeholderAtt.extractedText = `Image Info: ${img.width}x${img.height}px, Dominant Colors: ${colors}` +
-          (ocrText ? `\nOCR Text Detected Inside Image:\n${ocrText}` : "\n(No readable text detected by OCR — tap Run Vision AI for scene description.)");
+        placeholderAtt.summary = `${img.width}×${img.height}px • Running OCR...`; renderAttachTray();
+        let ocrText = ""; try { ocrText = await runOCR(c); } catch {}
+        placeholderAtt.extractedText = `Image Info: ${img.width}x${img.height}px, Dominant Colors: ${colors}` + (ocrText ? `\nOCR Text:\n${ocrText}` : "\n(No OCR text — tap Run Vision AI for scene description.)");
         placeholderAtt.canVlm = true;
         placeholderAtt.summary = `${img.width}×${img.height} • OCR ${ocrText ? "found text" : "0 text"}`;
-      }
-      // 6. Audio / Songs / Music / Voice
-      else if (mime.startsWith("audio/") || ["mp3","wav","m4a","ogg","aac","flac","opus","weba"].includes(ext)) {
+      } else if (mime.startsWith("audio/") || ["mp3","wav","m4a","ogg","aac","flac","opus","weba"].includes(ext)) {
         placeholderAtt.kind = "Audio/Music";
-        const url = URL.createObjectURL(file);
-        placeholderAtt.audioUrl = url;
-        placeholderAtt.summary = "Analyzing audio waveform (BPM, Pitch, Loudness)...";
-        renderAttachTray();
-
+        const url = URL.createObjectURL(file); placeholderAtt.audioUrl = url;
+        placeholderAtt.summary = "Analyzing BPM, Pitch & Loudness..."; renderAttachTray();
         const { pcm16k, audioBuf } = await decodeAudioTo16k(await file.arrayBuffer());
         const m = analyzeAudioBufferMetrics(audioBuf);
-        placeholderAtt.pcm16k = pcm16k;
-        placeholderAtt.canWhisper = true;
-        placeholderAtt.extractedText =
-          `Audio File Analysis: Duration=${m.durationSec}s, SampleRate=${m.sampleRate}Hz, Channels=${m.channels}, ` +
-          `Peak=${m.peakDb}dB, RMS=${m.rmsDb}dB, Estimated Tempo=${m.estBpm} BPM, Dominant Pitch=${m.pitchLabel}.`;
-        placeholderAtt.summary = `${m.durationSec}s • ~${m.estBpm} BPM • Key/Pitch: ${m.pitchLabel}`;
-      }
-      // 7. Videos
-      else if (mime.startsWith("video/") || ["mp4","mov","webm","mkv","m4v"].includes(ext)) {
+        placeholderAtt.pcm16k = pcm16k; placeholderAtt.canWhisper = true;
+        placeholderAtt.extractedText = `Audio Analysis: Duration=${m.durationSec}s, SampleRate=${m.sampleRate}Hz, Channels=${m.channels}, Peak=${m.peakDb}dB, RMS=${m.rmsDb}dB, Estimated Tempo=${m.estBpm} BPM, Dominant Pitch=${m.pitchLabel}.`;
+        placeholderAtt.summary = `${m.durationSec}s • ~${m.estBpm} BPM • Pitch: ${m.pitchLabel}`;
+      } else if (mime.startsWith("video/") || ["mp4","mov","webm","mkv","m4v"].includes(ext)) {
         placeholderAtt.kind = "Video";
-        const url = URL.createObjectURL(file);
-        const vid = document.createElement("video");
+        const url = URL.createObjectURL(file), vid = document.createElement("video");
         vid.muted = true; vid.playsInline = true; vid.src = url;
         await new Promise((res, rej) => { vid.onloadedmetadata = res; vid.onerror = rej; });
-        const dur = vid.duration || 0;
-        const frames = [];
-        let ocrJoined = "";
-
+        const dur = vid.duration || 0, frames = [];
         for (const pct of [0.1, 0.35, 0.65, 0.9]) {
           if (!dur) break;
-          vid.currentTime = dur * pct;
-          await new Promise(r => { vid.onseeked = r; });
-          const c = document.createElement("canvas");
-          const scale = Math.min(1, 320 / (vid.videoWidth || 320));
-          c.width = Math.round((vid.videoWidth || 320) * scale);
-          c.height = Math.round((vid.videoHeight || 180) * scale);
+          vid.currentTime = dur * pct; await new Promise(r => { vid.onseeked = r; });
+          const c = document.createElement("canvas"), scale = Math.min(1, 320 / (vid.videoWidth || 320));
+          c.width = Math.round((vid.videoWidth || 320) * scale); c.height = Math.round((vid.videoHeight || 180) * scale);
           c.getContext("2d").drawImage(vid, 0, 0, c.width, c.height);
           frames.push(c.toDataURL("image/jpeg", 0.72));
         }
-        placeholderAtt.frames = frames;
-        if (frames[0]) placeholderAtt.thumbUrl = frames[0];
+        placeholderAtt.frames = frames; if (frames[0]) placeholderAtt.thumbUrl = frames[0];
         placeholderAtt.canVlm = Boolean(frames[0]);
-        placeholderAtt.summary = `${vid.videoWidth}×${vid.videoHeight} • ${dur.toFixed(1)}s • ${frames.length} keyframes`;
-
-        // Try extracting audio track for Whisper if <= 60 MB
+        let extraAudio = "";
         if (file.size <= 60 * 1024 * 1024) {
           try {
             const { pcm16k, audioBuf } = await decodeAudioTo16k(await file.arrayBuffer());
             const m = analyzeAudioBufferMetrics(audioBuf);
-            placeholderAtt.pcm16k = pcm16k;
-            placeholderAtt.canWhisper = true;
-            ocrJoined += `\nAudio Track: ${m.durationSec}s, ~${m.estBpm} BPM, Pitch ${m.pitchLabel}.`;
+            placeholderAtt.pcm16k = pcm16k; placeholderAtt.canWhisper = true;
+            extraAudio = `\nAudio Track: ${m.durationSec}s, ~${m.estBpm} BPM, Pitch ${m.pitchLabel}.`;
           } catch {}
         }
-        placeholderAtt.extractedText = `Video Metadata: ${vid.videoWidth}x${vid.videoHeight}px, Duration=${dur.toFixed(1)}s, Extracted ${frames.length} keyframes.${ocrJoined}`;
-      }
-      // 8. Any Other Binary / Unknown File
-      else {
+        placeholderAtt.extractedText = `Video Metadata: ${vid.videoWidth}x${vid.videoHeight}px, Duration=${dur.toFixed(1)}s, Extracted ${frames.length} keyframes.${extraAudio}`;
+        placeholderAtt.summary = `${vid.videoWidth}×${vid.videoHeight} • ${dur.toFixed(1)}s • ${frames.length} keyframes`;
+      } else {
         placeholderAtt.kind = "Binary/Other";
         const headBuf = new Uint8Array(await file.slice(0, 64).arrayBuffer());
         const hex = Array.from(headBuf.slice(0, 16)).map(b => b.toString(16).padStart(2, "0").toUpperCase()).join(" ");
         const ascii = Array.from(headBuf).map(b => (b >= 32 && b <= 126) ? String.fromCharCode(b) : ".").join("");
-        placeholderAtt.extractedText = `File Name: ${name}, Type: ${mime || "unknown"}, Size: ${file.size} bytes, Magic Hex: ${hex}, Header Preview: ${ascii}`;
-        placeholderAtt.summary = `${sizeMB} MB • Hex Signature: ${hex.slice(0, 23)}`;
+        placeholderAtt.extractedText = `File: ${name}, Type: ${mime || "unknown"}, Size: ${file.size} bytes, Magic Hex: ${hex}, Preview: ${ascii}`;
+        placeholderAtt.summary = `${sizeMB} MB • Hex: ${hex.slice(0, 23)}`;
       }
     } catch (err) {
-      placeholderAtt.kind = "Error";
-      placeholderAtt.summary = "Failed: " + err.message;
+      placeholderAtt.kind = "Error"; placeholderAtt.summary = "Failed: " + err.message;
       placeholderAtt.extractedText = `Could not parse ${name}: ${err.message}`;
     }
     renderAttachTray();
   });
 
   function loadScript(src) {
-    return new Promise((res, rej) => {
-      const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej;
-      document.head.appendChild(s);
-    });
+    return new Promise((res, rej) => { const s = document.createElement("script"); s.src = src; s.onload = res; s.onerror = rej; document.head.appendChild(s); });
   }
 
   // =========================================================================
-  // 5. CHAT & CODE ENGINE (Wllama Single GGUF + WebLLM PC 7B)
+  // CHAT ENGINE (Wllama + WebLLM PC 7B)
   // =========================================================================
   async function unloadImageModels() {
     if (janusModel && typeof janusModel.dispose === "function") await janusModel.dispose();
@@ -1415,34 +1285,25 @@
     if (wllama) { await wllama.exit().catch(() => {}); wllama = null; }
     if (webllmEngine && typeof webllmEngine.unload === "function") await webllmEngine.unload().catch(() => {});
     webllmEngine = null; activeChatEngine = null;
-    promptEl.disabled = true; sendBtn.disabled = true;
+    sendBtn.disabled = true;
   }
 
   function setBusyLoading(busy) {
-    loadOnlineBtn.disabled = busy;
-    localFileInput.disabled = busy;
+    loadOnlineBtn.disabled = busy; localFileInput.disabled = busy;
     filePickLabel.classList.toggle("disabled", busy);
   }
 
   async function loadChatModel(sourceType, payload, displayName) {
-    setBusyLoading(true);
-    progressWrap.style.display = "flex";
-    progressFill.style.width = "2%";
-    const startMs = Date.now();
-    let statusMsg = `Loading ${displayName}...`;
+    setBusyLoading(true); progressWrap.style.display = "flex"; progressFill.style.width = "2%";
+    const startMs = Date.now(); let statusMsg = `Loading ${displayName}...`;
     if (timerHandle) clearInterval(timerHandle);
-    timerHandle = setInterval(() => {
-      progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
-    }, 1000);
+    timerHandle = setInterval(() => { progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`; }, 1000);
 
     try {
-      await unloadImageModels();
-      await unloadChatModels();
-
+      await unloadImageModels(); await unloadChatModels();
       if (sourceType === "webllm") {
         if (!hasWebGPU) throw new Error("WebGPU is required for 7B WebGPU desktop models.");
-        statusMsg = "Loading WebLLM WebGPU runtime...";
-        progressText.textContent = statusMsg;
+        statusMsg = "Loading WebLLM WebGPU runtime..."; progressText.textContent = statusMsg;
         if (!webllmModule) webllmModule = await import("https://esm.run/@mlc-ai/web-llm");
         let targetId = payload.replace(/^webllm:/, "");
         if (!hasF16) {
@@ -1452,14 +1313,7 @@
         const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
         webllmEngine = await webllmModule.CreateMLCEngine(
           targetId,
-          {
-            initProgressCallback: (p) => {
-              const pct = Math.max(2, Math.round((p.progress || 0) * 100));
-              progressFill.style.width = pct + "%";
-              statusMsg = p.text || `Loading ${pct}%`;
-              progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
-            }
-          },
+          { initProgressCallback: (p) => { const pct = Math.max(2, Math.round((p.progress || 0) * 100)); progressFill.style.width = pct + "%"; statusMsg = p.text || `Loading ${pct}%`; progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`; } },
           isIOS ? { context_window_size: 2048 } : undefined
         );
         activeChatEngine = "webllm";
@@ -1467,62 +1321,46 @@
         const n_ctx = parseInt(ctxSelect.value, 10) || 1024;
         const useAutoGpu = backendSelect.value === "auto" && hasWebGPU;
         const params = { n_ctx, n_gpu_layers: useAutoGpu ? 9999 : 0, cache_ram_mib: 128, jinja: true };
-        statusMsg = "Initializing llama.cpp WASM engine...";
-        progressText.textContent = statusMsg;
-        wllama = new Wllama(WLLAMA_PATHS);
-        wllama.setCompat(WLLAMA_COMPAT);
+        statusMsg = "Initializing llama.cpp WASM engine..."; progressText.textContent = statusMsg;
+        wllama = new Wllama(WLLAMA_PATHS); wllama.setCompat(WLLAMA_COMPAT);
 
         if (sourceType === "file") {
-          statusMsg = `Reading ${displayName} from local storage...`;
-          progressText.textContent = statusMsg; progressFill.style.width = "40%";
+          statusMsg = `Reading ${displayName} from local storage...`; progressText.textContent = statusMsg; progressFill.style.width = "40%";
           await wllama.loadModel([payload], params);
         } else {
           await wllama.loadModelFromUrl(payload, {
             ...params,
             progressCallback: ({ loaded, total }) => {
-              if (total > 0) {
-                const pct = Math.max(2, Math.round((loaded / total) * 100));
-                progressFill.style.width = pct + "%";
-                statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;
-              } else statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
+              if (total > 0) { const pct = Math.max(2, Math.round((loaded / total) * 100)); progressFill.style.width = pct + "%"; statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`; }
+              else statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
               progressText.textContent = `⏳ [${Math.floor((Date.now()-startMs)/1000)}s] ${statusMsg}`;
             }
           });
         }
         activeChatEngine = "wllama";
       }
-
-      clearInterval(timerHandle); timerHandle = null;
-      history = [];
-      progressFill.style.width = "100%";
-      progressText.textContent = `✅ Ready: ${displayName}`;
-      promptEl.disabled = false;
+      clearInterval(timerHandle); timerHandle = null; history = [];
+      progressFill.style.width = "100%"; progressText.textContent = `✅ Ready: ${displayName}`;
       promptEl.placeholder = "Ask anything, paste code, dictate voice, or attach any file...";
       sendBtn.disabled = false;
       addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Skills &amp; File Reader active.`);
     } catch (err) {
       clearInterval(timerHandle); timerHandle = null;
-      console.error(err);
       const msg = `${err?.name || "Error"}: ${err?.message || String(err)}`;
-      progressText.textContent = "❌ " + msg;
-      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}`);
+      progressText.textContent = "❌ " + msg; addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}`);
       await unloadChatModels();
-    } finally {
-      setBusyLoading(false);
-    }
+    } finally { setBusyLoading(false); }
   }
 
   localFileInput.addEventListener("change", async (e) => {
-    const file = e.target.files?.[0];
-    if (!file) return;
+    const file = e.target.files?.[0]; if (!file) return;
     if (!file.name.toLowerCase().endsWith(".gguf")) return alert("Please select a .gguf model file.");
     await loadChatModel("file", file, `${file.name} (${(file.size/1e6).toFixed(0)} MB)`);
     localFileInput.value = "";
   });
 
   loadOnlineBtn.addEventListener("click", async () => {
-    const val = modelSelect.value;
-    const label = modelSelect.options[modelSelect.selectedIndex].text.trim();
+    const val = modelSelect.value, label = modelSelect.options[modelSelect.selectedIndex].text.trim();
     await loadChatModel(val.startsWith("webllm:") ? "webllm" : "url", val, label);
   });
 
@@ -1535,44 +1373,29 @@
   async function sendMessage() {
     const rawPrompt = promptEl.value.trim();
     if ((!rawPrompt && !pendingAttachments.length) || !activeChatEngine || isGenerating) return;
-
-    const usedAttachments = [...pendingAttachments];
-    pendingAttachments = [];
-    renderAttachTray();
-
+    const usedAttachments = [...pendingAttachments]; pendingAttachments = []; renderAttachTray();
     promptEl.value = ""; promptEl.style.height = "auto";
-    const userDisplay = rawPrompt + (usedAttachments.length ? `\n[Attached: ${usedAttachments.map(a => a.name).join(", ")}]` : "");
-    addUserMsg(userDisplay.trim());
+    addUserMsg((rawPrompt + (usedAttachments.length ? `\n[Attached: ${usedAttachments.map(a => a.name).join(", ")}]` : "")).trim());
 
-    // Build Skill System Prompt
     const chosenSkills = resolveActiveSkills(rawPrompt, usedAttachments);
     const sysPrompt = chosenSkills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n");
-
-    // Budget Attachment Text into User Prompt cleanly
     const budget = getCtxCharBudget();
     let fileContext = "";
     if (usedAttachments.length) {
       const perFile = Math.floor(budget / usedAttachments.length);
-      fileContext = "\n\n--- ATTACHED FILES DATA ---\n" + usedAttachments.map(a => {
-        const body = (a.extractedText || a.summary || "").slice(0, perFile);
-        return `File: ${a.name} (${a.kind})\n${body}`;
-      }).join("\n---\n");
+      fileContext = "\n\n--- ATTACHED FILES DATA ---\n" + usedAttachments.map(a => `File: ${a.name} (${a.kind})\n${(a.extractedText || a.summary || "").slice(0, perFile)}`).join("\n---\n");
     }
 
-    const fullUserPrompt = (rawPrompt || "Analyze the attached file(s) and provide a detailed, accurate response.") + fileContext;
-    history.push({ role: "user", content: fullUserPrompt });
+    history.push({ role: "user", content: (rawPrompt || "Analyze the attached file(s) and provide a detailed response.") + fileContext });
     if (history.length > 6) history = history.slice(-6);
 
     const messages = [{ role: "system", content: sysPrompt }, ...history];
     const aiBox = createAIMsg(chosenSkills.map(s => s.name));
-    const contentDiv = aiBox.querySelector(".ai-body");
-    const statsDiv = aiBox.querySelector(".stats");
+    const contentDiv = aiBox.querySelector(".ai-body"), statsDiv = aiBox.querySelector(".stats");
 
     isGenerating = true; abortCtrl = new AbortController();
     sendBtn.style.display = "none"; stopBtn.style.display = "inline-block";
-
-    const t0 = performance.now();
-    let tokenCount = 0, fullText = "", thinkText = "";
+    const t0 = performance.now(); let tokenCount = 0, fullText = "", thinkText = "";
 
     try {
       const stream = activeChatEngine === "webllm"
@@ -1597,153 +1420,91 @@
       }
       if (!fullText && thinkText) { fullText = thinkText; contentDiv.innerHTML = renderMarkdown(fullText); }
       history.push({ role: "assistant", content: fullText });
-      const sec = Math.max((performance.now() - t0) / 1000, 0.1);
-      statsDiv.textContent = `${tokenCount} tokens • ${(tokenCount / sec).toFixed(1)} tok/s`;
+      statsDiv.textContent = `${tokenCount} tokens • ${(tokenCount / Math.max((performance.now() - t0) / 1000, 0.1)).toFixed(1)} tok/s`;
     } catch (err) {
       if (!abortCtrl?.signal?.aborted) contentDiv.textContent = "⚠️ Error: " + err.message;
     } finally {
-      isGenerating = false;
-      sendBtn.style.display = "inline-block"; stopBtn.style.display = "none";
-      attachCodeButtons(contentDiv);
-      chatEl.scrollTop = chatEl.scrollHeight;
+      isGenerating = false; sendBtn.style.display = "inline-block"; stopBtn.style.display = "none";
+      attachCodeButtons(contentDiv); chatEl.scrollTop = chatEl.scrollHeight;
     }
   }
 
   sendBtn.addEventListener("click", sendMessage);
   stopBtn.addEventListener("click", () => { if (abortCtrl) abortCtrl.abort(); });
-  promptEl.addEventListener("input", () => {
-    promptEl.style.height = "auto";
-    promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
-  });
+  promptEl.addEventListener("input", () => { promptEl.style.height = "auto"; promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px"; });
 
-  // =========================================================================
-  // 6. BUILT-IN MUSIC COMPOSER WEB-AUDIO SYNTHESIZER
-  // =========================================================================
+  // Music Synth
   const NOTE_SEMITONES = { C:0, "C#":1, Db:1, D:2, "D#":3, Eb:3, E:4, F:5, "F#":6, Gb:6, G:7, "G#":8, Ab:8, A:9, "A#":10, Bb:10, B:11 };
   const CHORD_INTERVALS = { "": [0,4,7], m: [0,3,7], "7": [0,4,7,10], maj7: [0,4,7,11], m7: [0,3,7,10], dim: [0,3,6], sus4: [0,5,7] };
-
   function parseMusicToken(tok) {
-    const [rawSymbol, durStr] = tok.split(":");
-    const dur = Math.min(4, Math.max(0.15, parseFloat(durStr) || 0.5));
-    const sym = rawSymbol.trim();
+    const [rawSymbol, durStr] = tok.split(":"); const dur = Math.min(4, Math.max(0.15, parseFloat(durStr) || 0.5)); const sym = rawSymbol.trim();
     if (!sym || sym === "|" || sym.toUpperCase() === "R") return { freqs: [], dur };
-
-    // Single note like C4, F#5, Bb3
     const noteMatch = sym.match(/^([A-G][#b]?)(\d)$/i);
     if (noteMatch) {
       const semi = NOTE_SEMITONES[noteMatch[1][0].toUpperCase() + (noteMatch[1].slice(1) || "")];
-      if (semi !== undefined) {
-        const midi = (parseInt(noteMatch[2], 10) + 1) * 12 + semi;
-        return { freqs: [440 * Math.pow(2, (midi - 69) / 12)], dur };
-      }
+      if (semi !== undefined) return { freqs: [440 * Math.pow(2, ((parseInt(noteMatch[2], 10) + 1) * 12 + semi - 69) / 12)], dur };
     }
-    // Chord like Am, Cmaj7, G7, Dm7
     const chordMatch = sym.match(/^([A-G][#b]?)(maj7|m7|sus4|dim|m|7|)$/i);
     if (chordMatch) {
       const root = NOTE_SEMITONES[chordMatch[1][0].toUpperCase() + (chordMatch[1].slice(1) || "")];
       const ints = CHORD_INTERVALS[chordMatch[2].toLowerCase()] || [0,4,7];
-      if (root !== undefined) {
-        const baseMidi = 48 + root; // C3 octave
-        return { freqs: ints.map(i => 440 * Math.pow(2, (baseMidi + i - 69) / 12)), dur };
-      }
+      if (root !== undefined) return { freqs: ints.map(i => 440 * Math.pow(2, (48 + root + i - 69) / 12)), dur };
     }
     return { freqs: [], dur: 0.25 };
   }
-
-  function stopSynth() {
-    if (activeSynthCtx) { activeSynthCtx.close().catch(() => {}); activeSynthCtx = null; }
-    stopMusicBtn.style.display = "none";
-  }
+  function stopSynth() { if (activeSynthCtx) { activeSynthCtx.close().catch(() => {}); activeSynthCtx = null; } stopMusicBtn.style.display = "none"; }
   stopMusicBtn.addEventListener("click", stopSynth);
-
   function playMusicBlock(text) {
     stopSynth();
-    const AC = window.AudioContext || window.webkitAudioContext;
-    const ctx = new AC();
-    activeSynthCtx = ctx;
-    stopMusicBtn.style.display = "inline-flex";
-
+    const AC = window.AudioContext || window.webkitAudioContext, ctx = new AC();
+    activeSynthCtx = ctx; stopMusicBtn.style.display = "inline-flex";
     const tokens = text.replace(/\|/g, " ").trim().split(/\s+/).slice(0, 120);
     let t = ctx.currentTime + 0.05;
-    const beatSec = 0.5; // 120 BPM
-
     for (const tok of tokens) {
-      const { freqs, dur } = parseMusicToken(tok);
-      const len = dur * beatSec;
+      const { freqs, dur } = parseMusicToken(tok), len = dur * 0.5;
       for (const f of freqs) {
-        const osc = ctx.createOscillator();
-        const gain = ctx.createGain();
-        osc.type = freqs.length > 1 ? "triangle" : "sine";
-        osc.frequency.setValueAtTime(f, t);
+        const osc = ctx.createOscillator(), gain = ctx.createGain();
+        osc.type = freqs.length > 1 ? "triangle" : "sine"; osc.frequency.setValueAtTime(f, t);
         gain.gain.setValueAtTime(0.001, t);
         gain.gain.linearRampToValueAtTime(0.14 / Math.max(1, freqs.length * 0.7), t + 0.02);
         gain.gain.exponentialRampToValueAtTime(0.001, t + len * 0.95);
-        osc.connect(gain); gain.connect(ctx.destination);
-        osc.start(t); osc.stop(t + len);
+        osc.connect(gain); gain.connect(ctx.destination); osc.start(t); osc.stop(t + len);
       }
       t += len;
     }
     setTimeout(() => { if (activeSynthCtx === ctx) stopSynth(); }, Math.ceil((t - ctx.currentTime) * 1000) + 200);
   }
 
-  // =========================================================================
-  // 7. IMAGE AI TAB (SDXS-512 + JANUS-PRO-1B + 8K SHARPEN & UPSCALER)
-  // =========================================================================
-  function updatePreviewAspect() {
-    const [w, h] = resSelect.value.split("x").map(Number);
-    imgPreviewBox.classList.toggle("wide", w > h);
-  }
-  resSelect.addEventListener("change", async () => {
-    updatePreviewAspect();
-    if (lastRawCanvas) await exportAndDisplayFromRaw(lastRawCanvas, "Re-scaling");
-  });
+  // Image AI
+  function updatePreviewAspect() { const [w, h] = resSelect.value.split("x").map(Number); imgPreviewBox.classList.toggle("wide", w > h); }
+  resSelect.addEventListener("change", async () => { updatePreviewAspect(); if (lastRawCanvas) await exportAndDisplayFromRaw(lastRawCanvas, "Re-scaling"); });
   updatePreviewAspect();
 
   async function fetchCachedBytes(url, label) {
     let cache = null;
-    try {
-      cache = await caches.open(SD_CACHE_NAME);
-      const hit = await cache.match(url);
-      if (hit) { imgProgressText.textContent = `Loaded ${label} from local cache.`; return new Uint8Array(await hit.arrayBuffer()); }
-    } catch {}
-
-    const res = await fetch(url);
-    if (!res.ok) throw new Error(`Failed to fetch ${label} (HTTP ${res.status})`);
-    const total = parseInt(res.headers.get("content-length") || "0", 10);
-    const reader = res.body.getReader();
-    const chunks = []; let loaded = 0;
-
+    try { cache = await caches.open(SD_CACHE_NAME); const hit = await cache.match(url); if (hit) { imgProgressText.textContent = `Loaded ${label} from cache.`; return new Uint8Array(await hit.arrayBuffer()); } } catch {}
+    const res = await fetch(url); if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const total = parseInt(res.headers.get("content-length") || "0", 10), reader = res.body.getReader(), chunks = []; let loaded = 0;
     while (true) {
-      const { done, value } = await reader.read();
-      if (done) break;
+      const { done, value } = await reader.read(); if (done) break;
       chunks.push(value); loaded += value.byteLength;
-      if (total > 0) {
-        const pct = Math.round((loaded / total) * 100);
-        imgProgressFill.style.width = pct + "%";
-        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;
-      } else imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
+      if (total > 0) { const pct = Math.round((loaded / total) * 100); imgProgressFill.style.width = pct + "%"; imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`; }
+      else imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
     }
-    const combined = new Uint8Array(loaded); let off = 0;
-    for (const c of chunks) { combined.set(c, off); off += c.byteLength; }
+    const combined = new Uint8Array(loaded); let off = 0; for (const c of chunks) { combined.set(c, off); off += c.byteLength; }
     if (cache) { try { await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } })); } catch {} }
     return combined;
   }
 
   loadImgBtn.addEventListener("click", async () => {
     if (!hasWebGPU) return alert("WebGPU is required for browser-based image generation.");
-    const choice = imgModelSelect.value;
-    loadImgBtn.disabled = true; imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "2%";
-
+    const choice = imgModelSelect.value; loadImgBtn.disabled = true; imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "2%";
     try {
-      await unloadChatModels();
-      await unloadImageModels();
-      if (!tfModule) {
-        imgProgressText.textContent = "Loading Transformers.js runtime...";
-        tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
-      }
+      await unloadChatModels(); await unloadImageModels();
+      if (!tfModule) { imgProgressText.textContent = "Loading Transformers.js..."; tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3"); }
       if (choice === "sdxs") {
         if (!ortModule) {
-          imgProgressText.textContent = "Loading ONNX Runtime Web (WebGPU)...";
+          imgProgressText.textContent = "Loading ONNX Runtime Web...";
           ortModule = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.webgpu.min.mjs");
           ortModule.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
         }
@@ -1752,20 +1513,15 @@
         await fetchCachedBytes(SDXS_URLS.te, "SDXS Text Encoder (246 MB)");
         await fetchCachedBytes(SDXS_URLS.unet, "SDXS UNet (632 MB)");
         await fetchCachedBytes(SDXS_URLS.vae, "SDXS Tiny VAE (2.5 MB)");
-        sdReady = true; activeImgEngine = "sdxs";
-        imgProgressFill.style.width = "100%";
-        imgProgressText.textContent = "✅ SDXS-512 Ready & Cached!";
+        sdReady = true; activeImgEngine = "sdxs"; imgProgressFill.style.width = "100%"; imgProgressText.textContent = "✅ SDXS-512 Ready & Cached!";
       } else {
-        const { AutoProcessor, MultiModalityCausalLM } = tfModule;
-        const modelId = "onnx-community/Janus-Pro-1B-ONNX";
-        const fileProgress = {};
+        const { AutoProcessor, MultiModalityCausalLM } = tfModule, modelId = "onnx-community/Janus-Pro-1B-ONNX", fileProgress = {};
         const onProg = (p) => {
           if (p.status === "progress" && p.total) {
             fileProgress[p.file] = { loaded: p.loaded, total: p.total };
             let l = 0, t = 0; for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
             const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
-            imgProgressFill.style.width = pct + "%";
-            imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}/${(t/1e6).toFixed(0)} MB)`;
+            imgProgressFill.style.width = pct + "%"; imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}/${(t/1e6).toFixed(0)} MB)`;
           } else if (p.status === "initiate") imgProgressText.textContent = `Fetching ${p.file}...`;
         };
         janusProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
@@ -1775,55 +1531,38 @@
           device: { prepare_inputs_embeds: "wasm", language_model: "webgpu", lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu" },
           progress_callback: onProg
         });
-        activeImgEngine = "janus";
-        imgProgressFill.style.width = "100%"; imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
+        activeImgEngine = "janus"; imgProgressFill.style.width = "100%"; imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
       }
       imgPromptEl.disabled = false; genImgBtn.disabled = false; unloadImgBtn.disabled = false;
-    } catch (err) {
-      imgProgressText.textContent = "❌ Error: " + err.message;
-      loadImgBtn.disabled = false;
-    }
+    } catch (err) { imgProgressText.textContent = "❌ Error: " + err.message; loadImgBtn.disabled = false; }
   });
 
   unloadImgBtn.addEventListener("click", async () => { await unloadImageModels(); loadImgBtn.disabled = false; imgProgressText.textContent = "Image model unloaded."; });
   purgeImgBtn.addEventListener("click", async () => {
-    await unloadImageModels(); loadImgBtn.disabled = false;
-    try { await caches.delete(SD_CACHE_NAME); } catch {}
-    imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "0%";
-    imgProgressText.textContent = "🧹 Local SDXS cache cleared.";
+    await unloadImageModels(); loadImgBtn.disabled = false; try { await caches.delete(SD_CACHE_NAME); } catch {}
+    imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "0%"; imgProgressText.textContent = "🧹 Local SDXS cache cleared.";
   });
 
-  function mulberry32(a) {
-    return function() {
-      let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1);
-      t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-    };
-  }
+  function mulberry32(a) { return function() { let t = a += 0x6D2B79F5; t = Math.imul(t ^ (t >>> 15), t | 1); t ^= t + Math.imul(t ^ (t >>> 7), t | 61); return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
   function makeGaussianLatents(len, seedVal) {
-    const rng = seedVal >= 0 ? mulberry32(seedVal >>> 0) : Math.random;
-    const out = new Float32Array(len);
+    const rng = seedVal >= 0 ? mulberry32(seedVal >>> 0) : Math.random, out = new Float32Array(len);
     for (let i = 0; i < len; i += 2) {
       let u1 = rng(); if (u1 < 1e-7) u1 = 1e-7;
       const u2 = rng(), mag = Math.sqrt(-2.0 * Math.log(u1));
-      out[i] = mag * Math.cos(2.0 * Math.PI * u2);
-      if (i + 1 < len) out[i + 1] = mag * Math.sin(2.0 * Math.PI * u2);
+      out[i] = mag * Math.cos(2.0 * Math.PI * u2); if (i + 1 < len) out[i + 1] = mag * Math.sin(2.0 * Math.PI * u2);
     }
     return out;
   }
 
   function sharpenCanvas3x3(canvas) {
     const w = canvas.width, h = canvas.height, ctx = canvas.getContext("2d");
-    const src = ctx.getImageData(0, 0, w, h), dst = ctx.createImageData(w, h);
-    const s = src.data, d = dst.data, k = 0.14;
+    const src = ctx.getImageData(0, 0, w, h), dst = ctx.createImageData(w, h), s = src.data, d = dst.data, k = 0.14;
     for (let y = 0; y < h; y++) {
       const ym = y > 0 ? y - 1 : 0, yp = y < h - 1 ? y + 1 : h - 1;
       for (let x = 0; x < w; x++) {
         const xm = x > 0 ? x - 1 : 0, xp = x < w - 1 ? x + 1 : w - 1;
         const i = (y * w + x) * 4, iU = (ym * w + x) * 4, iD = (yp * w + x) * 4, iL = (y * w + xm) * 4, iR = (y * w + xp) * 4;
-        for (let c = 0; c < 3; c++) {
-          const val = s[i + c] * (1 + 4 * k) - k * (s[iU + c] + s[iD + c] + s[iL + c] + s[iR + c]);
-          d[i + c] = val < 0 ? 0 : val > 255 ? 255 : val;
-        }
+        for (let c = 0; c < 3; c++) { const v = s[i + c] * (1 + 4 * k) - k * (s[iU + c] + s[iD + c] + s[iL + c] + s[iR + c]); d[i + c] = v < 0 ? 0 : v > 255 ? 255 : v; }
         d[i + 3] = 255;
       }
     }
@@ -1835,38 +1574,28 @@
       return new Promise((res, rej) => rawCanvas.toBlob(b => b ? res(b) : rej(new Error("PNG export failed")), "image/png"));
     }
     const baseSide = Math.min(1024, Math.max(targetW, targetH));
-    let cur = document.createElement("canvas");
-    cur.width = baseSide; cur.height = baseSide;
-    const curCtx = cur.getContext("2d");
-    curCtx.imageSmoothingEnabled = true; curCtx.imageSmoothingQuality = "high";
-    curCtx.drawImage(rawCanvas, 0, 0, baseSide, baseSide);
-    sharpenCanvas3x3(cur);
+    let cur = document.createElement("canvas"); cur.width = baseSide; cur.height = baseSide;
+    const curCtx = cur.getContext("2d"); curCtx.imageSmoothingEnabled = true; curCtx.imageSmoothingQuality = "high";
+    curCtx.drawImage(rawCanvas, 0, 0, baseSide, baseSide); sharpenCanvas3x3(cur);
 
     const maxDim = Math.max(targetW, targetH);
     while (cur.width * 2 < maxDim) {
-      const next = document.createElement("canvas");
-      next.width = cur.width * 2; next.height = cur.height * 2;
-      const nCtx = next.getContext("2d");
-      if (!nCtx) throw new Error("Device RAM limit reached");
+      const next = document.createElement("canvas"); next.width = cur.width * 2; next.height = cur.height * 2;
+      const nCtx = next.getContext("2d"); if (!nCtx) throw new Error("Device RAM limit reached");
       nCtx.imageSmoothingEnabled = true; nCtx.imageSmoothingQuality = "high";
-      nCtx.drawImage(cur, 0, 0, next.width, next.height);
-      cur.width = 0; cur.height = 0; cur = next;
+      nCtx.drawImage(cur, 0, 0, next.width, next.height); cur.width = 0; cur.height = 0; cur = next;
     }
 
-    const out = document.createElement("canvas");
-    out.width = targetW; out.height = targetH;
-    const oCtx = out.getContext("2d");
-    if (!oCtx) throw new Error("Target resolution exceeds device canvas limit");
+    const out = document.createElement("canvas"); out.width = targetW; out.height = targetH;
+    const oCtx = out.getContext("2d"); if (!oCtx) throw new Error("Target resolution exceeds device canvas limit");
     oCtx.imageSmoothingEnabled = true; oCtx.imageSmoothingQuality = "high";
     const srcRatio = cur.width / cur.height, dstRatio = targetW / targetH;
     let sx = 0, sy = 0, sw = cur.width, sh = cur.height;
     if (dstRatio > srcRatio) { sh = cur.width / dstRatio; sy = (cur.height - sh) / 2; }
     else if (dstRatio < srcRatio) { sw = cur.height * dstRatio; sx = (cur.width - sw) / 2; }
-    oCtx.drawImage(cur, sx, sy, sw, sh, 0, 0, targetW, targetH);
-    cur.width = 0; cur.height = 0;
+    oCtx.drawImage(cur, sx, sy, sw, sh, 0, 0, targetW, targetH); cur.width = 0; cur.height = 0;
     const blob = await new Promise((res, rej) => out.toBlob(b => b ? res(b) : rej(new Error("Canvas memory exceeded (try 4K/2K)")), "image/png"));
-    out.width = 0; out.height = 0;
-    return blob;
+    out.width = 0; out.height = 0; return blob;
   }
 
   async function exportAndDisplayFromRaw(rawCanvas, prefix) {
@@ -1876,56 +1605,44 @@
     try {
       const blob = await upscaleAndExportBlob(rawCanvas, targetW, targetH);
       if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
-      lastImgUrl = URL.createObjectURL(blob);
-      lastImgSizeLabel = `${targetW}×${targetH} (${(blob.size/1e6).toFixed(2)} MB PNG)`;
+      lastImgUrl = URL.createObjectURL(blob); lastImgSizeLabel = `${targetW}×${targetH} (${(blob.size/1e6).toFixed(2)} MB PNG)`;
       genImg.src = lastImgUrl; genImg.style.display = "block"; imgPlaceholder.style.display = "none";
       fullscreenImgBtn.style.display = "inline-flex"; downloadImgBtn.style.display = "inline-flex";
       downloadImgBtn.textContent = `⬇ Download ${targetW}×${targetH} PNG`;
       imgProgressFill.style.width = "100%"; imgProgressText.textContent = `✅ Ready: ${lastImgSizeLabel}`;
-    } catch (err) {
-      imgProgressText.textContent = `⚠️ ${err.message}`;
-    }
+    } catch (err) { imgProgressText.textContent = `⚠️ ${err.message}`; }
   }
 
   genImgBtn.addEventListener("click", async () => {
-    const promptText = imgPromptEl.value.trim();
-    if (!promptText || !activeImgEngine) return;
+    const promptText = imgPromptEl.value.trim(); if (!promptText || !activeImgEngine) return;
     genImgBtn.disabled = true; imgProgressWrap.style.display = "flex"; imgProgressFill.style.width = "5%";
     const t0 = performance.now();
-
     try {
       const rawCanvas = document.createElement("canvas");
       if (activeImgEngine === "sdxs" && sdReady) {
         const ort = ortModule, seed = parseInt(seedInput.value, 10);
         imgProgressText.textContent = "1/4 Encoding prompt (CLIP)...";
         const tokOut = await sdTokenizer(promptText, { padding: "max_length", max_length: 77, truncation: true });
-        const rawIds = Array.from(tokOut.input_ids.data, Number);
-        const ids64 = new BigInt64Array(77), ids32 = new Int32Array(77);
+        const rawIds = Array.from(tokOut.input_ids.data, Number), ids64 = new BigInt64Array(77), ids32 = new Int32Array(77);
         for (let i = 0; i < 77; i++) { const id = i < rawIds.length ? rawIds[i] : 49407; ids64[i] = BigInt(id); ids32[i] = id; }
 
         const teBuf = await fetchCachedBytes(SDXS_URLS.te, "Text Encoder");
         const teSess = await ort.InferenceSession.create(teBuf, { executionProviders: ["webgpu"] });
-        let teOut;
-        try { teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int64", ids64, [1, 77]) }); }
+        let teOut; try { teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int64", ids64, [1, 77]) }); }
         catch { teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int32", ids32, [1, 77]) }); }
-        const hiddenData = new Float32Array(teOut[teSess.outputNames[0]].data);
-        await teSess.release();
+        const hiddenData = new Float32Array(teOut[teSess.outputNames[0]].data); await teSess.release();
 
         imgProgressFill.style.width = "35%"; imgProgressText.textContent = "2/4 Running UNet (WebGPU)...";
-        const sigma = 14.614646911621094, latentLen = 1 * 4 * 64 * 64;
-        const x = makeGaussianLatents(latentLen, Number.isNaN(seed) ? -1 : seed);
+        const sigma = 14.614646911621094, latentLen = 1 * 4 * 64 * 64, x = makeGaussianLatents(latentLen, Number.isNaN(seed) ? -1 : seed);
         const sampleData = new Float32Array(latentLen), scaleIn = 1.0 / Math.sqrt(sigma * sigma + 1.0);
         for (let i = 0; i < latentLen; i++) { x[i] *= sigma; sampleData[i] = x[i] * scaleIn; }
 
         const unetBuf = await fetchCachedBytes(SDXS_URLS.unet, "UNet");
         const unetSess = await ort.InferenceSession.create(unetBuf, { executionProviders: ["webgpu"] });
-        const sampleT = new ort.Tensor("float32", sampleData, [1, 4, 64, 64]);
-        const condT = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
-        let unetOut;
-        try { unetOut = await unetSess.run({ sample: sampleT, timestep: new ort.Tensor("float32", new Float32Array([999]), [1]), encoder_hidden_states: condT }); }
+        const sampleT = new ort.Tensor("float32", sampleData, [1, 4, 64, 64]), condT = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
+        let unetOut; try { unetOut = await unetSess.run({ sample: sampleT, timestep: new ort.Tensor("float32", new Float32Array([999]), [1]), encoder_hidden_states: condT }); }
         catch { unetOut = await unetSess.run({ sample: sampleT, timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]), encoder_hidden_states: condT }); }
-        const eps = unetOut[unetSess.outputNames[0]].data;
-        const latents = new Float32Array(latentLen);
+        const eps = unetOut[unetSess.outputNames[0]].data, latents = new Float32Array(latentLen);
         for (let i = 0; i < latentLen; i++) latents[i] = x[i] - sigma * eps[i];
         await unetSess.release();
 
@@ -1933,8 +1650,7 @@
         const vaeBuf = await fetchCachedBytes(SDXS_URLS.vae, "VAE Decoder");
         const vaeSess = await ort.InferenceSession.create(vaeBuf, { executionProviders: ["webgpu"] });
         const vaeOut = await vaeSess.run({ [vaeSess.inputNames[0]]: new ort.Tensor("float32", latents, [1, 4, 64, 64]) });
-        const rgb = vaeOut[vaeSess.outputNames[0]].data;
-        await vaeSess.release();
+        const rgb = vaeOut[vaeSess.outputNames[0]].data; await vaeSess.release();
 
         rawCanvas.width = 512; rawCanvas.height = 512;
         const ctx = rawCanvas.getContext("2d"), imgData = ctx.createImageData(512, 512), stride = 512 * 512;
@@ -1947,40 +1663,27 @@
         }
         ctx.putImageData(imgData, 0, 0);
       } else {
-        const { BaseStreamer } = tfModule, numTokens = janusProcessor.num_image_tokens;
-        let count = null;
+        const { BaseStreamer } = tfModule, numTokens = janusProcessor.num_image_tokens; let count = null;
         class ImgStreamer extends BaseStreamer {
-          put() {
-            if (count === null) { count = 0; return; }
-            count++;
-            imgProgressFill.style.width = Math.round((count / numTokens) * 80) + "%";
-            imgProgressText.textContent = `🎨 Generating tokens: ${count}/${numTokens}`;
-          }
+          put() { if (count === null) { count = 0; return; } count++; imgProgressFill.style.width = Math.round((count / numTokens) * 80) + "%"; imgProgressText.textContent = `🎨 Generating tokens: ${count}/${numTokens}`; }
           end() {}
         }
         const inputs = await janusProcessor([{ role: "<|User|>", content: promptText }], { chat_template: "text_to_image" });
         const outputs = await janusModel.generate_images({ ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer() });
         const bmp = await createImageBitmap(await outputs[0].toBlob());
-        rawCanvas.width = bmp.width; rawCanvas.height = bmp.height;
-        rawCanvas.getContext("2d").drawImage(bmp, 0, 0); bmp.close();
+        rawCanvas.width = bmp.width; rawCanvas.height = bmp.height; rawCanvas.getContext("2d").drawImage(bmp, 0, 0); bmp.close();
       }
-
       lastRawCanvas = rawCanvas;
       await exportAndDisplayFromRaw(rawCanvas, "4/4 Upscaling");
       imgProgressText.textContent = `✅ ${lastImgSizeLabel} in ${((performance.now() - t0)/1000).toFixed(1)}s`;
-    } catch (err) {
-      imgProgressText.textContent = "❌ Error: " + err.message;
-    } finally {
-      genImgBtn.disabled = false;
-    }
+    } catch (err) { imgProgressText.textContent = "❌ Error: " + err.message; }
+    finally { genImgBtn.disabled = false; }
   });
 
   function openZoomPreview() {
     if (!lastImgUrl) return;
-    zoomImgEl.src = lastImgUrl; zoomImgEl.style.width = "";
-    zoomImgEl.style.maxWidth = "100%"; zoomImgEl.style.maxHeight = "100%";
-    zoomInfo.textContent = `🖼 ${lastImgSizeLabel}`;
-    imgZoomModal.classList.add("open");
+    zoomImgEl.src = lastImgUrl; zoomImgEl.style.width = ""; zoomImgEl.style.maxWidth = "100%"; zoomImgEl.style.maxHeight = "100%";
+    zoomInfo.textContent = `🖼 ${lastImgSizeLabel}`; imgZoomModal.classList.add("open");
   }
   imgPreviewBox.addEventListener("click", openZoomPreview);
   fullscreenImgBtn.addEventListener("click", openZoomPreview);
@@ -1998,21 +1701,14 @@
     const a = document.createElement("a"); a.href = lastImgUrl; a.download = `atelier-ai-${resSelect.value}.png`; a.click();
   });
 
-  // =========================================================================
-  // 8. MARKDOWN + LIVE CODE PREVIEW + LIVE MUSIC SYNTH PREVIEW
-  // =========================================================================
-  function escapeHtml(str) {
-    return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-  }
+  function escapeHtml(str) { return String(str).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;"); }
   function renderMarkdown(text) {
     const codeFence = new RegExp("\\x60\\x60\\x60(\\w*)\\n([\\s\\S]*?)\\x60\\x60\\x60", "g");
     let out = "", lastIdx = 0, match;
     while ((match = codeFence.exec(text)) !== null) {
       out += escapeHtml(text.slice(lastIdx, match.index)).replace(/\n/g, "<br>");
-      const lang = (match[1] || "code").toLowerCase();
-      const encoded = encodeURIComponent(match[2]);
-      const canWeb = lang === "html" || lang === "svg";
-      const canMusic = lang === "music" || lang === "notes";
+      const lang = (match[1] || "code").toLowerCase(), encoded = encodeURIComponent(match[2]);
+      const canWeb = lang === "html" || lang === "svg", canMusic = lang === "music" || lang === "notes";
       out += `<div class="code-box"><div class="code-head"><span>${escapeHtml(lang)}</span><div class="code-actions">
         ${canWeb ? `<button class="run-btn" data-code="${encoded}">▶ Run Web Preview</button>` : ""}
         ${canMusic ? `<button class="sage play-music-btn" data-code="${encoded}">♪ Play Synth Preview</button>` : ""}
@@ -2025,32 +1721,18 @@
   }
   function attachCodeButtons(container) {
     container.querySelectorAll(".copy-btn").forEach(btn => {
-      btn.onclick = async () => {
-        await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code));
-        btn.textContent = "Copied!";
-        setTimeout(() => (btn.textContent = "Copy"), 1200);
-      };
+      btn.onclick = async () => { await navigator.clipboard.writeText(decodeURIComponent(btn.dataset.code)); btn.textContent = "Copied!"; setTimeout(() => (btn.textContent = "Copy"), 1200); };
     });
     container.querySelectorAll(".run-btn").forEach(btn => {
-      btn.onclick = () => {
-        previewFrame.srcdoc = decodeURIComponent(btn.dataset.code);
-        previewModal.classList.add("open");
-      };
+      btn.onclick = () => { previewFrame.srcdoc = decodeURIComponent(btn.dataset.code); previewModal.classList.add("open"); };
     });
     container.querySelectorAll(".play-music-btn").forEach(btn => {
       btn.onclick = () => playMusicBlock(decodeURIComponent(btn.dataset.code));
     });
   }
   closePreview.addEventListener("click", () => { previewModal.classList.remove("open"); previewFrame.srcdoc = ""; });
-
-  function addNote(html) {
-    const d = document.createElement("div"); d.className = "msg system-note"; d.innerHTML = html;
-    chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
-  }
-  function addUserMsg(text) {
-    const d = document.createElement("div"); d.className = "msg user"; d.textContent = text;
-    chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight;
-  }
+  function addNote(html) { const d = document.createElement("div"); d.className = "msg system-note"; d.innerHTML = html; chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; }
+  function addUserMsg(text) { const d = document.createElement("div"); d.className = "msg user"; d.textContent = text; chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; }
   function createAIMsg(skillNames = []) {
     const d = document.createElement("div"); d.className = "msg ai";
     const badge = skillNames.length ? `<div class="skill-badge-inline">📜 ${skillNames.map(escapeHtml).join(" + ")}</div>` : "";
@@ -2060,4 +1742,3 @@
 </script>
 </body>
 </html>
-```
