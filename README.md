@@ -2,7 +2,7 @@
 
 A zero-backend, privacy-first web application (**Modern Vintage UI**) for running compressed **Large Language Models (LLMs)**, **Code Assistants**, **1,224+ Dynamic AI Skills**, **Voice Dictation**, **Universal File Readers**, and **Stable Diffusion Image Generation (up to 8K upscaled)** 100% locally in your browser—with **no API keys** and **persistent offline caching**.
 
-🌐 **Live Site:** `https://finalalpha1org-lab.github.io/`
+🌐 **Live Site:** https://finalalpha1org-lab.github.io/Local-Ai-/
 
 ---
 
