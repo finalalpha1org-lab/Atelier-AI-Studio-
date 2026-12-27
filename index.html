@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="si">
+<html lang="en">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Local Web AI v4 (Single-File GGUF)</title>
+  <title>Local AI Studio v5 (On-Device LLM &amp; Diffusion)</title>
   <style>
     :root {
       --bg: #0b0f19; --panel: #131a2a; --border: #24304a;
@@ -21,7 +21,7 @@
     }
     .app {
       display: flex; flex-direction: column; height: 100dvh;
-      max-width: 960px; margin: 0 auto;
+      max-width: 980px; margin: 0 auto;
       padding-top: env(safe-area-inset-top);
       padding-bottom: env(safe-area-inset-bottom);
     }
@@ -50,11 +50,12 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .row { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-    select, button, textarea, a.btn-link {
+    select, button, textarea, input, a.btn-link {
       font-size: 16px; border-radius: 10px; border: 1px solid var(--border);
       background: #0e1422; color: var(--text); text-decoration: none;
     }
-    select { padding: 8px 10px; flex: 1; min-width: 170px; font-size: 13px; }
+    select, input[type="number"] { padding: 8px 10px; font-size: 13px; }
+    select { flex: 1; min-width: 190px; }
     button, a.btn-link {
       padding: 8px 12px; cursor: pointer; font-weight: 600; font-size: 13px;
       background: var(--accent); border-color: transparent; color: #fff;
@@ -62,11 +63,10 @@
     }
     button:disabled { opacity: 0.45; cursor: not-allowed; }
     button.secondary, a.btn-link.secondary { background: #1c253b; border: 1px solid var(--border); color: var(--text); }
-    button.green { background: #059669; }
     button.danger { background: var(--danger); }
     .file-pick-label {
       flex: 1; padding: 9px 12px; border-radius: 10px; background: #059669;
-      color: #fff; font-weight: 700; font-size: 14px; text-align: center; cursor: pointer;
+      color: #fff; font-weight: 700; font-size: 13px; text-align: center; cursor: pointer;
     }
     .file-pick-label.disabled { opacity: 0.45; pointer-events: none; }
     .mode-row { display: flex; gap: 6px; overflow-x: auto; }
@@ -113,12 +113,12 @@
     .img-area {
       flex: 1; overflow-y: auto; padding: 14px; display: flex; flex-direction: column; gap: 12px; align-items: center;
     }
-    .warn-box {
-      width: 100%; background: #451a0366; border: 1px solid #b45309; color: #fde68a;
-      padding: 10px 12px; border-radius: 10px; font-size: 13px; line-height: 1.5;
+    .info-box {
+      width: 100%; background: #161f33; border: 1px solid var(--border); color: var(--muted);
+      padding: 10px 12px; border-radius: 10px; font-size: 12.5px; line-height: 1.5;
     }
     .img-preview {
-      width: 100%; max-width: 384px; aspect-ratio: 1 / 1; background: #070b14;
+      width: 100%; max-width: 512px; aspect-ratio: 1 / 1; background: #070b14;
       border: 1px dashed var(--border); border-radius: 12px; display: flex;
       align-items: center; justify-content: center; overflow: hidden; color: var(--muted); font-size: 13px;
     }
@@ -140,48 +140,102 @@
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚡ Local Web AI v4 <span class="pill">Single .GGUF File</span></div>
-      <div id="gpuStatus" class="pill">Checking Engine...</div>
+      <div class="brand">⚡ Local AI Studio v5 <span class="pill">No API • 100% On-Device</span></div>
+      <div id="gpuStatus" class="pill">Checking WebGPU...</div>
     </div>
     <div class="main-tabs">
-      <button class="tab-btn active" data-tab="chatTab">💬 GGUF Chat & Code</button>
-      <button class="tab-btn" data-tab="imageTab">🎨 Image AI</button>
+      <button class="tab-btn active" data-tab="chatTab">💬 Chat &amp; Code AI</button>
+      <button class="tab-btn" data-tab="imageTab">🎨 Image AI (Stable Diffusion)</button>
     </div>
   </header>
 
-  <!-- TAB 1: SINGLE-FILE GGUF CHAT & CODE -->
+  <!-- TAB 1: CHAT & CODE -->
   <section id="chatTab" class="panel-section active">
     <div class="sub-controls">
-      <!-- Option A: Load Local .gguf from Phone Storage -->
       <div class="row">
         <label for="localFileInput" id="filePickLabel" class="file-pick-label">
-          📂 Phone Storage එකෙන් .gguf File එක තෝරන්න (Offline!)
+          📂 Open Local .gguf File from Storage (Offline)
         </label>
         <input type="file" id="localFileInput" style="display:none;" />
         <button id="clearBtn" class="secondary">Clear</button>
       </div>
 
-      <!-- Option B: Direct .gguf Download / Online Load -->
       <div class="row">
         <select id="modelSelect">
-          <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_0.gguf" selected>
-            SmolLM2 360M Q4_0 (230MB • iPhone Safest)
-          </option>
-          <option value="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf">
-            Qwen 3 0.6B Q4_K_M (397MB • Smart Tiny)
-          </option>
-          <option value="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q3_K_S.gguf">
-            Qwen 3.5 0.8B Q3_K_S (~410MB • Latest Compressed)
-          </option>
-          <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q3_k_m.gguf">
-            Qwen 2.5 Coder 0.5B Q3_K_M (~420MB • Coding)
-          </option>
-          <option value="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf">
-            Qwen 2.5 0.5B Q4_K_M (491MB • Chat)
-          </option>
-          <option value="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q4_K_M.gguf">
-            Qwen 3.5 0.8B Q4_K_M (533MB • Android/PC)
-          </option>
+          <optgroup label="📱 Mobile / iPhone Safe (110MB – 491MB GGUF)">
+            <option value="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf">
+              SmolLM2 135M (Q4_K_M • 110 MB • Ultra Fast)
+            </option>
+            <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-IQ4_XS.gguf">
+              SmolLM2 360M (IQ4_XS • ~210 MB • Tiny Compressed)
+            </option>
+            <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-Q4_0.gguf" selected>
+              SmolLM2 360M (Q4_0 • 230 MB • iPhone Safest)
+            </option>
+            <option value="https://huggingface.co/unsloth/Qwen3-0.6B-GGUF/resolve/main/Qwen3-0.6B-Q4_K_M.gguf">
+              Qwen 3 0.6B (Q4_K_M • 397 MB • Smart Reasoning)
+            </option>
+            <option value="https://huggingface.co/unsloth/Qwen3.5-0.8B-GGUF/resolve/main/Qwen3.5-0.8B-Q3_K_S.gguf">
+              Qwen 3.5 0.8B (Q3_K_S • ~410 MB • Ultra Compressed)
+            </option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-0.5b-instruct-q3_k_m.gguf">
+              Qwen 2.5 Coder 0.5B (Q3_K_M • ~420 MB • Mobile Coding)
+            </option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF/resolve/main/qwen2.5-0.5b-instruct-q4_k_m.gguf">
+              Qwen 2.5 0.5B (Q4_K_M • 491 MB • Chat)
+            </option>
+          </optgroup>
+
+          <optgroup label="⚡ High-RAM Phone / Android / Tablet (660MB – 1.12GB GGUF)">
+            <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-IQ3_M.gguf">
+              Llama 3.2 1B (IQ3_M • 660 MB • Compressed 3-bit)
+            </option>
+            <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf">
+              Llama 3.2 1B (Q4_K_M • 808 MB • Balanced)
+            </option>
+            <option value="https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf">
+              Gemma 3 1B (Q4_K_M • 806 MB • Google Tiny)
+            </option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf">
+              Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Strong Coding)
+            </option>
+          </optgroup>
+
+          <optgroup label="💻 PC / Mac Desktop (1.5GB – 2.5GB Compressed GGUF)">
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q3_k_m.gguf">
+              Qwen 2.5 Coder 3B (Q3_K_M • 1.59 GB • PC Coding)
+            </option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q4_k_m.gguf">
+              Qwen 2.5 Coder 3B (Q4_K_M • 1.93 GB • PC Coding)
+            </option>
+            <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ3_M.gguf">
+              Llama 3.2 3B (IQ3_M • 1.60 GB • PC Compressed)
+            </option>
+            <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf">
+              Llama 3.2 3B (Q4_K_M • 2.02 GB • PC Balanced)
+            </option>
+            <option value="https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf">
+              Gemma 3 4B (Q4_K_M • ~2.5 GB • PC Desktop)
+            </option>
+          </optgroup>
+
+          <optgroup label="🚀 PC / Mac High-VRAM 7B (WebGPU In-Browser + GGUF Download)">
+            <option value="webllm:Qwen2.5-3B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-3B-Instruct-GGUF/resolve/main/qwen2.5-3b-instruct-q4_k_m.gguf">
+              Qwen 2.5 3B (WebGPU • ~2.4 GB VRAM • PC)
+            </option>
+            <option value="webllm:Qwen2.5-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf">
+              Qwen 2.5 7B (WebGPU • ~5.0 GB VRAM • PC Full 7B)
+            </option>
+            <option value="webllm:Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf">
+              Qwen 2.5 Coder 7B (WebGPU • ~5.0 GB VRAM • PC 7B Code)
+            </option>
+            <option value="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-IQ3_M.gguf">
+              Qwen 2.5 7B (IQ3_M • 3.57 GB .gguf • Save/Local PC)
+            </option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q3_k_m.gguf">
+              Qwen 2.5 Coder 7B (Q3_K_M • 3.81 GB .gguf • Save/Local PC)
+            </option>
+          </optgroup>
         </select>
         <a id="downloadFileBtn" class="btn-link secondary" href="#" target="_blank" rel="noopener">⬇ Save .gguf</a>
         <button id="loadOnlineBtn">☁️ Load Online</button>
@@ -189,12 +243,13 @@
 
       <div class="row">
         <select id="backendSelect" style="min-width:140px;">
-          <option value="cpu" selected>Engine: CPU Safe (iPhone Low RAM)</option>
-          <option value="auto">Engine: Auto WebGPU + CPU</option>
+          <option value="cpu" selected>GGUF Engine: CPU Safe (iOS Low RAM)</option>
+          <option value="auto">GGUF Engine: Auto WebGPU + CPU</option>
         </select>
         <select id="ctxSelect" style="min-width:110px;">
-          <option value="1024" selected>Context: 1024 (iOS Safe)</option>
-          <option value="2048">Context: 2048</option>
+          <option value="1024" selected>Context: 1024 (Mobile Safe)</option>
+          <option value="2048">Context: 2048 (Balanced)</option>
+          <option value="4096">Context: 4096 (PC Only)</option>
         </select>
       </div>
 
@@ -212,46 +267,56 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b>එක පාරක් Save කරලා හැමදාම Offline පාවිච්චි කරන හැටි:</b><br/>
-        1️⃣ උඩ Dropdown එකෙන් Model එකක් තෝරා <b>⬇ Save .gguf</b> ඔබන්න (උදා: <i>SmolLM2 360M = 230MB</i>). එය ඔබේ iPhone <b>Files App → Downloads</b> වල තනි File එකක් ලෙස Save වේ.<br/>
-        2️⃣ ඊට පස්සේ කොළ පාට <b>📂 Phone Storage එකෙන් .gguf File එක තෝරන්න</b> බොත්තම ඔබා ඒ File එක දෙන්න — <b>ආපහු Data යන්නේ නැහැ!</b><br/>
-        <i>(විකල්ප: <b>☁️ Load Online</b> එබුවොත් Browser OPFS Storage එකේ Cache වී Run වේ.)</i>
+        <b>How to use Local AI Studio v5:</b><br/>
+        • <b>Save Once, Run Forever Offline:</b> Pick a compressed model above, click <b>⬇ Save .gguf</b> to save the single file to your device, then tap <b>📂 Open Local .gguf File</b> anytime without using mobile data.<br/>
+        • <b>Run Directly in Browser:</b> Tap <b>☁️ Load Online</b> to download &amp; cache inside your browser.<br/>
+        • <b>Device Guide:</b> Mobile Safari works reliably with <b>135M–600M</b> models. PC/Mac with 8GB–16GB+ RAM can run <b>3B–7B</b> models (use the WebGPU 7B options for live 7B browser chat).
       </div>
     </main>
 
     <div class="composer">
-      <textarea id="prompt" rows="1" placeholder="පළමුව .gguf file එකක් Load කරන්න..." disabled></textarea>
+      <textarea id="prompt" rows="1" placeholder="Load a model first to start chatting..." disabled></textarea>
       <button id="sendBtn" disabled>Send</button>
       <button id="stopBtn" class="danger" style="display:none;">Stop</button>
     </div>
   </section>
 
-  <!-- TAB 2: IMAGE AI -->
+  <!-- TAB 2: IMAGE AI (COMPRESSED STABLE DIFFUSION + JANUS) -->
   <section id="imageTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
-        <button id="loadImgBtn">Load Image Model (Janus-Pro 1B)</button>
+        <select id="imgModelSelect">
+          <option value="sdxs" selected>Stable Diffusion XS DreamShaper (FP16 Compressed • ~880 MB • 1-Step Fast)</option>
+          <option value="janus">DeepSeek Janus-Pro 1B (ONNX WebGPU • ~2.2 GB • High Detail)</option>
+        </select>
+        <input id="seedInput" type="number" placeholder="Seed (-1 = Random)" value="-1" style="width:130px;" />
+      </div>
+      <div class="row">
+        <button id="loadImgBtn">Load / Prepare Image Model</button>
         <button id="unloadImgBtn" class="secondary" disabled>Unload</button>
+        <button id="purgeImgBtn" class="secondary">Clear Cache</button>
       </div>
     </div>
+
     <div id="imgProgressWrap" class="progress-wrap">
       <div class="progress-bar"><div id="imgProgressFill" class="progress-fill"></div></div>
-      <div id="imgProgressText" class="progress-text">Ready to load...</div>
+      <div id="imgProgressText" class="progress-text">Ready...</div>
     </div>
+
     <div class="img-area">
-      <div class="warn-box">
-        ⚠️ <b>Image AI සීමාව:</b> <code>Janus-Pro-1B-ONNX</code> Model එක <b>~2.2 GB</b> වේ.<br/>
-        • <b>PC / Mac (8GB+ RAM)</b> වලදී මෙය WebGPU මගින් Offline Images හදයි.<br/>
-        • <b>iPhone Browser</b> වල ~2GB Tab සීමාව නිසා Crash විය හැක (iPhone හි Offline Images සඳහා App Store හි <b>Off Grid</b> හෝ <b>Draw Things</b> භාවිතා කරන්න).
+      <div class="info-box">
+        <b>Compressed Stable Diffusion (SDXS-512):</b> Runs 100% locally via WebGPU (~880 MB total: Text Encoder 246 MB + UNet 632 MB + Tiny VAE 2.5 MB). Components are loaded sequentially and released after use to minimize RAM usage, and cached in your browser so you don't re-download them.<br/>
+        <i>Note: Requires WebGPU. Best on PC/Mac or high-RAM devices (iPhone Safari enforces a strict ~2GB per-tab memory limit).</i>
       </div>
       <div class="img-preview">
-        <span id="imgPlaceholder">රූපය මෙහි දිස්වේ (384×384)</span>
+        <span id="imgPlaceholder">Generated image will appear here (512×512)</span>
         <img id="genImg" alt="Generated AI Image" />
       </div>
       <button id="downloadImgBtn" class="secondary" style="display:none;">⬇ Download PNG</button>
     </div>
+
     <div class="composer">
-      <textarea id="imgPrompt" rows="1" placeholder="Image prompt එක English වලින් ලියන්න..." disabled></textarea>
+      <textarea id="imgPrompt" rows="1" placeholder="Enter image prompt in English (e.g. cyberpunk neon city at night, 8k)..." disabled></textarea>
       <button id="genImgBtn" disabled>Generate</button>
     </div>
   </section>
@@ -260,7 +325,7 @@
 <!-- Live HTML Preview Modal -->
 <div id="previewModal" class="modal">
   <div class="modal-bar">
-    <span style="font-size:14px; font-weight:600;">🌐 Live Web Preview (Offline)</span>
+    <span style="font-size:14px; font-weight:600;">🌐 Live Web Preview (Offline Sandbox)</span>
     <button id="closePreview" class="secondary" style="padding:4px 10px;">Close</button>
   </div>
   <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
@@ -276,7 +341,6 @@
     wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm"
   };
 
-  // Register optional offline Service Worker (sw.js) if present
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker.register("./sw.js").catch(() => {});
   }
@@ -301,8 +365,11 @@
   const previewFrame = document.getElementById("previewFrame");
   const closePreview = document.getElementById("closePreview");
 
+  const imgModelSelect = document.getElementById("imgModelSelect");
+  const seedInput = document.getElementById("seedInput");
   const loadImgBtn = document.getElementById("loadImgBtn");
   const unloadImgBtn = document.getElementById("unloadImgBtn");
+  const purgeImgBtn = document.getElementById("purgeImgBtn");
   const imgProgressWrap = document.getElementById("imgProgressWrap");
   const imgProgressFill = document.getElementById("imgProgressFill");
   const imgProgressText = document.getElementById("imgProgressText");
@@ -314,12 +381,15 @@
 
   const SYSTEM_PROMPTS = {
     chat: "You are a helpful, concise, accurate local AI assistant.",
-    code: "You are an expert web and software developer. Provide clean, working code inside fenced markdown code blocks (like ```html, ```js, ```python, ```cpp, ```rust).",
-    translate: "You are an expert code translator. Translate the user's code accurately to the target language inside a fenced markdown code block."
+    code: "You are an expert software and web developer. Provide clean, working code inside fenced markdown code blocks (such as ```html, ```js, ```python, ```cpp, ```rust).",
+    translate: "You are an expert code translator. Translate the provided source code accurately to the requested target language inside a fenced markdown code block."
   };
 
   let currentMode = "chat";
   let wllama = null;
+  let webllmEngine = null;
+  let webllmModule = null;
+  let activeChatEngine = null; // "wllama" | "webllm"
   let hasWebGPU = false;
   let hasF16 = false;
   let isGenerating = false;
@@ -327,19 +397,31 @@
   let history = [];
   let timerHandle = null;
 
+  // Image state
+  let activeImgEngine = null; // "sdxs" | "janus"
+  let sdReady = false;
+  let sdTokenizer = null;
+  let ortModule = null;
   let tfModule = null;
-  let imgProcessor = null;
-  let imgModel = null;
+  let janusProcessor = null;
+  let janusModel = null;
   let lastImgUrl = null;
 
-  // Update Save .gguf link whenever dropdown changes
+  const SD_CACHE_NAME = "sdxs-onnx-cache-v1";
+  const SDXS_URLS = {
+    te: "https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/text_encoder.onnx",
+    unet: "https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/unet.onnx",
+    vae: "https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/vae_decoder.onnx"
+  };
+
   function syncDownloadLink() {
-    downloadFileBtn.href = modelSelect.value + "?download=true";
+    const opt = modelSelect.options[modelSelect.selectedIndex];
+    const ggufUrl = opt.dataset.gguf || (opt.value.startsWith("https://") ? opt.value : "");
+    downloadFileBtn.href = ggufUrl ? ggufUrl + "?download=true" : "#";
   }
   modelSelect.addEventListener("change", syncDownloadLink);
   syncDownloadLink();
 
-  // Tabs
   document.querySelectorAll(".tab-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".tab-btn").forEach(b => b.classList.remove("active"));
@@ -349,7 +431,6 @@
     });
   });
 
-  // Modes
   document.querySelectorAll(".mode-btn").forEach(btn => {
     btn.addEventListener("click", () => {
       document.querySelectorAll(".mode-btn").forEach(b => b.classList.remove("active"));
@@ -358,7 +439,6 @@
     });
   });
 
-  // Check WebGPU
   async function checkGPU() {
     if ("gpu" in navigator) {
       try {
@@ -377,20 +457,27 @@
   }
   checkGPU();
 
-  async function unloadImageModel() {
-    if (imgModel && typeof imgModel.dispose === "function") await imgModel.dispose();
-    imgModel = null;
-    imgProcessor = null;
+  async function unloadImageModels() {
+    if (janusModel && typeof janusModel.dispose === "function") await janusModel.dispose();
+    janusModel = null;
+    janusProcessor = null;
+    sdReady = false;
+    activeImgEngine = null;
     imgPromptEl.disabled = true;
     genImgBtn.disabled = true;
     unloadImgBtn.disabled = true;
   }
 
-  async function unloadWllama() {
+  async function unloadChatModels() {
     if (wllama) {
       await wllama.exit().catch(() => {});
       wllama = null;
     }
+    if (webllmEngine && typeof webllmEngine.unload === "function") {
+      await webllmEngine.unload().catch(() => {});
+      webllmEngine = null;
+    }
+    activeChatEngine = null;
     promptEl.disabled = true;
     sendBtn.disabled = true;
   }
@@ -401,21 +488,10 @@
     filePickLabel.classList.toggle("disabled", busy);
   }
 
-  function getLoadParams() {
-    const n_ctx = parseInt(ctxSelect.value, 10) || 1024;
-    const useAutoGpu = backendSelect.value === "auto" && hasWebGPU;
-    return {
-      n_ctx,
-      n_gpu_layers: useAutoGpu ? 9999 : 0,
-      cache_ram_mib: 128,
-      jinja: true
-    };
-  }
-
-  async function initWllamaAndLoad(sourceType, payload, displayName) {
+  async function loadChatModel(sourceType, payload, displayName) {
     setBusyLoading(true);
     progressWrap.style.display = "flex";
-    progressFill.style.width = "3%";
+    progressFill.style.width = "2%";
     const startMs = Date.now();
     let statusMsg = `Loading ${displayName}...`;
 
@@ -426,36 +502,76 @@
     }, 1000);
 
     try {
-      await unloadImageModel();
-      await unloadWllama();
+      await unloadImageModels();
+      await unloadChatModels();
 
-      statusMsg = "Initializing llama.cpp WASM engine...";
-      progressText.textContent = statusMsg;
-
-      wllama = new Wllama(WLLAMA_PATHS);
-      wllama.setCompat(WLLAMA_COMPAT);
-
-      const params = getLoadParams();
-      if (sourceType === "file") {
-        statusMsg = `Reading ${displayName} from Phone Storage...`;
+      if (sourceType === "webllm") {
+        if (!hasWebGPU) throw new Error("WebGPU is required for 7B WebGPU desktop models.");
+        statusMsg = "Loading WebLLM WebGPU runtime...";
         progressText.textContent = statusMsg;
-        progressFill.style.width = "40%";
-        await wllama.loadModel([payload], params);
-      } else {
-        await wllama.loadModelFromUrl(payload, {
-          ...params,
-          progressCallback: ({ loaded, total }) => {
-            if (total > 0) {
-              const pct = Math.max(2, Math.round((loaded / total) * 100));
-              progressFill.style.width = pct + "%";
-              statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)}MB / ${(total/1e6).toFixed(1)}MB)`;
-            } else {
-              statusMsg = `Downloading (${(loaded/1e6).toFixed(1)}MB)...`;
-            }
-            const sec = Math.floor((Date.now() - startMs) / 1000);
-            progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+        if (!webllmModule) {
+          webllmModule = await import("https://esm.run/@mlc-ai/web-llm");
+        }
+        let targetId = payload.replace(/^webllm:/, "");
+        if (!hasF16) {
+          const f32Id = targetId.replace("-q4f16_1-MLC", "-q4f32_1-MLC");
+          if (webllmModule.prebuiltAppConfig.model_list.some(m => m.model_id === f32Id)) {
+            targetId = f32Id;
           }
-        });
+        }
+        const isIOS = /iPad|iPhone|iPod/.test(navigator.userAgent);
+        const chatOpts = isIOS ? { context_window_size: 2048 } : undefined;
+        webllmEngine = await webllmModule.CreateMLCEngine(
+          targetId,
+          {
+            initProgressCallback: (p) => {
+              const pct = Math.max(2, Math.round((p.progress || 0) * 100));
+              progressFill.style.width = pct + "%";
+              statusMsg = p.text || `Loading ${pct}%`;
+              const sec = Math.floor((Date.now() - startMs) / 1000);
+              progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+            }
+          },
+          chatOpts
+        );
+        activeChatEngine = "webllm";
+      } else {
+        const n_ctx = parseInt(ctxSelect.value, 10) || 1024;
+        const useAutoGpu = backendSelect.value === "auto" && hasWebGPU;
+        const params = {
+          n_ctx,
+          n_gpu_layers: useAutoGpu ? 9999 : 0,
+          cache_ram_mib: 128,
+          jinja: true
+        };
+
+        statusMsg = "Initializing llama.cpp WASM engine...";
+        progressText.textContent = statusMsg;
+        wllama = new Wllama(WLLAMA_PATHS);
+        wllama.setCompat(WLLAMA_COMPAT);
+
+        if (sourceType === "file") {
+          statusMsg = `Reading ${displayName} from local storage...`;
+          progressText.textContent = statusMsg;
+          progressFill.style.width = "40%";
+          await wllama.loadModel([payload], params);
+        } else {
+          await wllama.loadModelFromUrl(payload, {
+            ...params,
+            progressCallback: ({ loaded, total }) => {
+              if (total > 0) {
+                const pct = Math.max(2, Math.round((loaded / total) * 100));
+                progressFill.style.width = pct + "%";
+                statusMsg = `Downloading: ${pct}% (${(loaded/1e6).toFixed(1)} MB / ${(total/1e6).toFixed(1)} MB)`;
+              } else {
+                statusMsg = `Downloading (${(loaded/1e6).toFixed(1)} MB)...`;
+              }
+              const sec = Math.floor((Date.now() - startMs) / 1000);
+              progressText.textContent = `⏳ [${sec}s] ${statusMsg}`;
+            }
+          });
+        }
+        activeChatEngine = "wllama";
       }
 
       clearInterval(timerHandle);
@@ -464,50 +580,52 @@
       progressFill.style.width = "100%";
       progressText.textContent = `✅ Ready: ${displayName}`;
       promptEl.disabled = false;
-      promptEl.placeholder = "දැන් ප්‍රශ්නය හෝ Code task එක ලියන්න...";
+      promptEl.placeholder = "Type your prompt or coding task...";
       sendBtn.disabled = false;
-      addNote(`✅ <b>${escapeHtml(displayName)}</b> Load විය! දැන් Offline වුණත් චැට් කරන්න පුළුවන්.`);
+      addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Ready for local inference.`);
     } catch (err) {
       clearInterval(timerHandle);
       timerHandle = null;
       console.error(err);
       const msg = `${err?.name || "Error"}: ${err?.message || String(err)}`;
       progressText.textContent = "❌ " + msg;
-      addNote(`❌ <b>Load Error:</b> ${escapeHtml(msg)}<br/>Engine: <b>CPU Safe</b> තෝරා, Context <b>1024</b> ලෙස තබා නැවත උත්සාහ කරන්න.`);
-      await unloadWllama();
+      addNote(`❌ <b>Load Failed:</b> ${escapeHtml(msg)}<br/>Tip: Models larger than ~2GB in WASM exceed browser 32-bit tab memory limits. For 7B in-browser on PC, use the <b>WebGPU</b> options, or click <b>⬇ Save .gguf</b> for desktop apps.`);
+      await unloadChatModels();
     } finally {
       setBusyLoading(false);
     }
   }
 
-  // Pick local .gguf file from phone storage
   localFileInput.addEventListener("change", async (e) => {
     const file = e.target.files?.[0];
     if (!file) return;
     if (!file.name.toLowerCase().endsWith(".gguf")) {
-      alert("කරුණාකර .gguf file එකක් පමණක් තෝරන්න!");
+      alert("Please select a valid .gguf model file.");
       return;
     }
-    await initWllamaAndLoad("file", file, `${file.name} (${(file.size/1e6).toFixed(0)}MB)`);
+    await loadChatModel("file", file, `${file.name} (${(file.size/1e6).toFixed(0)} MB)`);
     localFileInput.value = "";
   });
 
-  // Load selected remote .gguf URL (cached in OPFS automatically)
   loadOnlineBtn.addEventListener("click", async () => {
-    const url = modelSelect.value;
+    const val = modelSelect.value;
     const label = modelSelect.options[modelSelect.selectedIndex].text.trim();
-    await initWllamaAndLoad("url", url, label);
+    const sourceType = val.startsWith("webllm:") ? "webllm" : "url";
+    await loadChatModel(sourceType, val, label);
   });
 
-  clearBtn.addEventListener("click", () => {
+  clearBtn.addEventListener("click", async () => {
     history = [];
     chatEl.innerHTML = "";
-    addNote("🧹 Chat history පිරිසිදු කරන ලදී.");
+    if (webllmEngine && typeof webllmEngine.resetChat === "function") {
+      await webllmEngine.resetChat().catch(() => {});
+    }
+    addNote("🧹 Chat history cleared.");
   });
 
   async function sendMessage() {
     const text = promptEl.value.trim();
-    if (!text || !wllama || isGenerating) return;
+    if (!text || !activeChatEngine || isGenerating) return;
     promptEl.value = "";
     promptEl.style.height = "auto";
     addUserMsg(text);
@@ -531,16 +649,18 @@
     let thinkText = "";
 
     try {
-      const stream = await wllama.createChatCompletion({
-        messages,
-        stream: true,
-        max_tokens: 768,
-        temperature: currentMode === "chat" ? 0.7 : 0.25,
-        abortSignal: abortCtrl.signal
-      });
+      const temp = currentMode === "chat" ? 0.7 : 0.25;
+      const stream = activeChatEngine === "webllm"
+        ? await webllmEngine.chat.completions.create({ messages, stream: true, temperature: temp, max_tokens: 1024 })
+        : await wllama.createChatCompletion({ messages, stream: true, temperature: temp, max_tokens: 768, abortSignal: abortCtrl.signal });
 
       for await (const chunk of stream) {
-        if (abortCtrl.signal.aborted) break;
+        if (abortCtrl.signal.aborted) {
+          if (activeChatEngine === "webllm" && typeof webllmEngine.interruptGenerate === "function") {
+            webllmEngine.interruptGenerate();
+          }
+          break;
+        }
         const delta = chunk.choices?.[0]?.delta;
         if (delta?.reasoning_content) {
           thinkText += delta.reasoning_content;
@@ -583,101 +703,315 @@
     promptEl.style.height = Math.min(promptEl.scrollHeight, 130) + "px";
   });
 
-  // IMAGE AI (Janus-Pro-1B-ONNX)
+  // Helper: fetch & cache large ONNX buffers with progress
+  async function fetchCachedBytes(url, label) {
+    let cache = null;
+    try {
+      cache = await caches.open(SD_CACHE_NAME);
+      const hit = await cache.match(url);
+      if (hit) {
+        imgProgressText.textContent = `Loaded ${label} from local cache.`;
+        return new Uint8Array(await hit.arrayBuffer());
+      }
+    } catch {}
+
+    const res = await fetch(url);
+    if (!res.ok) throw new Error(`Failed to fetch ${label} (HTTP ${res.status})`);
+    const total = parseInt(res.headers.get("content-length") || "0", 10);
+    const reader = res.body.getReader();
+    const chunks = [];
+    let loaded = 0;
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      chunks.push(value);
+      loaded += value.byteLength;
+      if (total > 0) {
+        const pct = Math.round((loaded / total) * 100);
+        imgProgressFill.style.width = pct + "%";
+        imgProgressText.textContent = `Downloading ${label}: ${pct}% (${(loaded/1e6).toFixed(1)} MB / ${(total/1e6).toFixed(1)} MB)`;
+      } else {
+        imgProgressText.textContent = `Downloading ${label}: ${(loaded/1e6).toFixed(1)} MB`;
+      }
+    }
+
+    const combined = new Uint8Array(loaded);
+    let offset = 0;
+    for (const c of chunks) {
+      combined.set(c, offset);
+      offset += c.byteLength;
+    }
+
+    if (cache) {
+      try {
+        await cache.put(url, new Response(combined, { headers: { "Content-Type": "application/octet-stream" } }));
+      } catch {}
+    }
+    return combined;
+  }
+
+  // LOAD IMAGE MODEL
   loadImgBtn.addEventListener("click", async () => {
-    if (!hasWebGPU) return alert("Image AI සඳහා WebGPU අවශ්‍යයි.");
+    if (!hasWebGPU) {
+      alert("WebGPU is required for browser-based image generation.");
+      return;
+    }
+    const choice = imgModelSelect.value;
     loadImgBtn.disabled = true;
     imgProgressWrap.style.display = "flex";
     imgProgressFill.style.width = "2%";
-    imgProgressText.textContent = "Loading Transformers.js & unloading Chat RAM...";
 
     try {
-      await unloadWllama();
-      if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
-      const { AutoProcessor, MultiModalityCausalLM } = tfModule;
-      const modelId = "onnx-community/Janus-Pro-1B-ONNX";
+      await unloadChatModels();
+      await unloadImageModels();
 
-      const fileProgress = {};
-      const onProg = (p) => {
-        if (p.status === "progress" && p.total) {
-          fileProgress[p.file] = { loaded: p.loaded, total: p.total };
-          let l = 0, t = 0;
-          for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
-          const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
-          imgProgressFill.style.width = pct + "%";
-          imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)}MB / ${(t/1e6).toFixed(0)}MB)`;
-        } else if (p.status === "initiate") {
-          imgProgressText.textContent = `Fetching ${p.file}...`;
+      if (!tfModule) {
+        imgProgressText.textContent = "Loading Transformers.js runtime...";
+        tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
+      }
+
+      if (choice === "sdxs") {
+        if (!ortModule) {
+          imgProgressText.textContent = "Loading ONNX Runtime Web (WebGPU)...";
+          ortModule = await import("https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/ort.webgpu.min.mjs");
+          ortModule.env.wasm.wasmPaths = "https://cdn.jsdelivr.net/npm/onnxruntime-web@1.24.3/dist/";
         }
-      };
+        imgProgressText.textContent = "Loading CLIP ViT-L/14 tokenizer...";
+        sdTokenizer = await tfModule.AutoTokenizer.from_pretrained("Xenova/clip-vit-large-patch14");
 
-      imgProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
-      imgModel = await MultiModalityCausalLM.from_pretrained(modelId, {
-        dtype: hasF16 ? {
-          prepare_inputs_embeds: "q4", language_model: "q4f16",
-          lm_head: "fp16", gen_head: "fp16", gen_img_embeds: "fp16", image_decode: "fp32"
-        } : {
-          prepare_inputs_embeds: "fp32", language_model: "q4",
-          lm_head: "fp32", gen_head: "fp32", gen_img_embeds: "fp32", image_decode: "fp32"
-        },
-        device: {
-          prepare_inputs_embeds: "wasm", language_model: "webgpu",
-          lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu"
-        },
-        progress_callback: onProg
-      });
+        // Pre-download & cache all 3 ONNX weights sequentially
+        await fetchCachedBytes(SDXS_URLS.te, "SDXS Text Encoder (246 MB)");
+        await fetchCachedBytes(SDXS_URLS.unet, "SDXS UNet (632 MB)");
+        await fetchCachedBytes(SDXS_URLS.vae, "SDXS Tiny VAE (2.5 MB)");
 
-      imgProgressFill.style.width = "100%";
-      imgProgressText.textContent = "✅ Image Model Ready!";
+        sdReady = true;
+        activeImgEngine = "sdxs";
+        imgProgressFill.style.width = "100%";
+        imgProgressText.textContent = "✅ Compressed Stable Diffusion (SDXS-512) Ready & Cached!";
+      } else {
+        const { AutoProcessor, MultiModalityCausalLM } = tfModule;
+        const modelId = "onnx-community/Janus-Pro-1B-ONNX";
+        const fileProgress = {};
+        const onProg = (p) => {
+          if (p.status === "progress" && p.total) {
+            fileProgress[p.file] = { loaded: p.loaded, total: p.total };
+            let l = 0, t = 0;
+            for (const k in fileProgress) { l += fileProgress[k].loaded; t += fileProgress[k].total; }
+            const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
+            imgProgressFill.style.width = pct + "%";
+            imgProgressText.textContent = `Downloading ${p.file}: ${pct}% (${(l/1e6).toFixed(0)} MB / ${(t/1e6).toFixed(0)} MB)`;
+          } else if (p.status === "initiate") {
+            imgProgressText.textContent = `Fetching ${p.file}...`;
+          }
+        };
+
+        janusProcessor = await AutoProcessor.from_pretrained(modelId, { progress_callback: onProg });
+        janusModel = await MultiModalityCausalLM.from_pretrained(modelId, {
+          dtype: hasF16 ? {
+            prepare_inputs_embeds: "q4", language_model: "q4f16",
+            lm_head: "fp16", gen_head: "fp16", gen_img_embeds: "fp16", image_decode: "fp32"
+          } : {
+            prepare_inputs_embeds: "fp32", language_model: "q4",
+            lm_head: "fp32", gen_head: "fp32", gen_img_embeds: "fp32", image_decode: "fp32"
+          },
+          device: {
+            prepare_inputs_embeds: "wasm", language_model: "webgpu",
+            lm_head: "webgpu", gen_head: "webgpu", gen_img_embeds: "webgpu", image_decode: "webgpu"
+          },
+          progress_callback: onProg
+        });
+
+        activeImgEngine = "janus";
+        imgProgressFill.style.width = "100%";
+        imgProgressText.textContent = "✅ Janus-Pro-1B Ready!";
+      }
+
       imgPromptEl.disabled = false;
       genImgBtn.disabled = false;
       unloadImgBtn.disabled = false;
     } catch (err) {
+      console.error(err);
       imgProgressText.textContent = "❌ Error: " + err.message;
       loadImgBtn.disabled = false;
     }
   });
 
   unloadImgBtn.addEventListener("click", async () => {
-    await unloadImageModel();
+    await unloadImageModels();
     loadImgBtn.disabled = false;
-    imgProgressText.textContent = "Unloaded.";
+    imgProgressText.textContent = "Image model unloaded from RAM.";
   });
 
-  genImgBtn.addEventListener("click", async () => {
-    const promptText = imgPromptEl.value.trim();
-    if (!promptText || !imgModel || !imgProcessor) return;
-    genImgBtn.disabled = true;
+  purgeImgBtn.addEventListener("click", async () => {
+    await unloadImageModels();
+    loadImgBtn.disabled = false;
+    try { await caches.delete(SD_CACHE_NAME); } catch {}
     imgProgressWrap.style.display = "flex";
     imgProgressFill.style.width = "0%";
-    imgProgressText.textContent = "Preparing prompt...";
+    imgProgressText.textContent = "🧹 Local SDXS model cache cleared.";
+  });
+
+  function mulberry32(a) {
+    return function() {
+      let t = a += 0x6D2B79F5;
+      t = Math.imul(t ^ (t >>> 15), t | 1);
+      t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+  }
+
+  function makeGaussianLatents(len, seedVal) {
+    const rng = seedVal >= 0 ? mulberry32(seedVal >>> 0) : Math.random;
+    const out = new Float32Array(len);
+    for (let i = 0; i < len; i += 2) {
+      let u1 = rng(); if (u1 < 1e-7) u1 = 1e-7;
+      const u2 = rng();
+      const mag = Math.sqrt(-2.0 * Math.log(u1));
+      const z0 = mag * Math.cos(2.0 * Math.PI * u2);
+      const z1 = mag * Math.sin(2.0 * Math.PI * u2);
+      out[i] = z0;
+      if (i + 1 < len) out[i + 1] = z1;
+    }
+    return out;
+  }
+
+  // GENERATE IMAGE
+  genImgBtn.addEventListener("click", async () => {
+    const promptText = imgPromptEl.value.trim();
+    if (!promptText || !activeImgEngine) return;
+
+    genImgBtn.disabled = true;
+    imgProgressWrap.style.display = "flex";
+    imgProgressFill.style.width = "5%";
+    const t0 = performance.now();
 
     try {
-      const { BaseStreamer } = tfModule;
-      const numTokens = imgProcessor.num_image_tokens;
-      let count = null;
-      class ImgStreamer extends BaseStreamer {
-        put() {
-          if (count === null) { count = 0; return; }
-          count++;
-          const pct = Math.round((count / numTokens) * 100);
-          imgProgressFill.style.width = pct + "%";
-          imgProgressText.textContent = `🎨 Generating image: ${pct}% (${count}/${numTokens})`;
+      let blob;
+      if (activeImgEngine === "sdxs" && sdReady) {
+        const ort = ortModule;
+        const seed = parseInt(seedInput.value, 10);
+
+        // Step 1: Text Encoder (load -> run -> release)
+        imgProgressText.textContent = "1/3 Encoding text prompt (CLIP)...";
+        const tokOut = await sdTokenizer(promptText, { padding: "max_length", max_length: 77, truncation: true });
+        const rawIds = Array.from(tokOut.input_ids.data, Number);
+        const ids64 = new BigInt64Array(77);
+        const ids32 = new Int32Array(77);
+        for (let i = 0; i < 77; i++) {
+          const id = i < rawIds.length ? rawIds[i] : 49407;
+          ids64[i] = BigInt(id);
+          ids32[i] = id;
         }
-        end() {}
+
+        const teBuf = await fetchCachedBytes(SDXS_URLS.te, "Text Encoder");
+        const teSess = await ort.InferenceSession.create(teBuf, { executionProviders: ["webgpu"] });
+        let teOut;
+        try {
+          teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int64", ids64, [1, 77]) });
+        } catch {
+          teOut = await teSess.run({ [teSess.inputNames[0]]: new ort.Tensor("int32", ids32, [1, 77]) });
+        }
+        const hiddenData = new Float32Array(teOut[teSess.outputNames[0]].data);
+        await teSess.release();
+
+        // Step 2: UNet 1-Step Denoise (load -> run -> release)
+        imgProgressFill.style.width = "40%";
+        imgProgressText.textContent = "2/3 Running Stable Diffusion UNet (WebGPU)...";
+        const sigma = 14.614646911621094;
+        const latentLen = 1 * 4 * 64 * 64;
+        const x = makeGaussianLatents(latentLen, Number.isNaN(seed) ? -1 : seed);
+        const sampleData = new Float32Array(latentLen);
+        const scaleIn = 1.0 / Math.sqrt(sigma * sigma + 1.0);
+        for (let i = 0; i < latentLen; i++) {
+          x[i] *= sigma;
+          sampleData[i] = x[i] * scaleIn;
+        }
+
+        const unetBuf = await fetchCachedBytes(SDXS_URLS.unet, "UNet");
+        const unetSess = await ort.InferenceSession.create(unetBuf, { executionProviders: ["webgpu"] });
+        const sampleTensor = new ort.Tensor("float32", sampleData, [1, 4, 64, 64]);
+        const condTensor = new ort.Tensor("float32", hiddenData, [1, 77, 768]);
+        let unetOut;
+        try {
+          unetOut = await unetSess.run({
+            sample: sampleTensor,
+            timestep: new ort.Tensor("float32", new Float32Array([999]), [1]),
+            encoder_hidden_states: condTensor
+          });
+        } catch {
+          unetOut = await unetSess.run({
+            sample: sampleTensor,
+            timestep: new ort.Tensor("int64", BigInt64Array.from([999n]), [1]),
+            encoder_hidden_states: condTensor
+          });
+        }
+        const eps = unetOut[unetSess.outputNames[0]].data;
+        const latents = new Float32Array(latentLen);
+        for (let i = 0; i < latentLen; i++) latents[i] = x[i] - sigma * eps[i];
+        await unetSess.release();
+
+        // Step 3: Tiny VAE Decoder (load -> run -> release)
+        imgProgressFill.style.width = "80%";
+        imgProgressText.textContent = "3/3 Decoding 512×512 image (TAESD VAE)...";
+        const vaeBuf = await fetchCachedBytes(SDXS_URLS.vae, "VAE Decoder");
+        const vaeSess = await ort.InferenceSession.create(vaeBuf, { executionProviders: ["webgpu"] });
+        const vaeOut = await vaeSess.run({
+          [vaeSess.inputNames[0]]: new ort.Tensor("float32", latents, [1, 4, 64, 64])
+        });
+        const rgb = vaeOut[vaeSess.outputNames[0]].data;
+        await vaeSess.release();
+
+        const canvas = document.createElement("canvas");
+        canvas.width = 512;
+        canvas.height = 512;
+        const ctx = canvas.getContext("2d");
+        const imgData = ctx.createImageData(512, 512);
+        const stride = 512 * 512;
+        for (let i = 0; i < stride; i++) {
+          const r = Math.min(255, Math.max(0, Math.round((rgb[i] * 0.5 + 0.5) * 255)));
+          const g = Math.min(255, Math.max(0, Math.round((rgb[stride + i] * 0.5 + 0.5) * 255)));
+          const b = Math.min(255, Math.max(0, Math.round((rgb[2 * stride + i] * 0.5 + 0.5) * 255)));
+          const idx = i * 4;
+          imgData.data[idx] = r;
+          imgData.data[idx + 1] = g;
+          imgData.data[idx + 2] = b;
+          imgData.data[idx + 3] = 255;
+        }
+        ctx.putImageData(imgData, 0, 0);
+        blob = await new Promise((res) => canvas.toBlob(res, "image/png"));
+      } else {
+        const { BaseStreamer } = tfModule;
+        const numTokens = janusProcessor.num_image_tokens;
+        let count = null;
+        class ImgStreamer extends BaseStreamer {
+          put() {
+            if (count === null) { count = 0; return; }
+            count++;
+            const pct = Math.round((count / numTokens) * 100);
+            imgProgressFill.style.width = pct + "%";
+            imgProgressText.textContent = `🎨 Generating image: ${pct}% (${count}/${numTokens})`;
+          }
+          end() {}
+        }
+        const inputs = await janusProcessor([{ role: "<|User|>", content: promptText }], { chat_template: "text_to_image" });
+        const outputs = await janusModel.generate_images({
+          ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer()
+        });
+        blob = await outputs[0].toBlob();
       }
-      const inputs = await imgProcessor([{ role: "<|User|>", content: promptText }], { chat_template: "text_to_image" });
-      const outputs = await imgModel.generate_images({ ...inputs, min_new_tokens: numTokens, max_new_tokens: numTokens, do_sample: true, streamer: new ImgStreamer() });
-      const blob = await outputs[0].toBlob();
+
       if (lastImgUrl) URL.revokeObjectURL(lastImgUrl);
       lastImgUrl = URL.createObjectURL(blob);
       genImg.src = lastImgUrl;
       genImg.style.display = "block";
       imgPlaceholder.style.display = "none";
       downloadImgBtn.style.display = "inline-block";
-      imgProgressText.textContent = "✅ Image Generated Locally!";
+      imgProgressFill.style.width = "100%";
+      imgProgressText.textContent = `✅ Generated locally in ${((performance.now() - t0)/1000).toFixed(1)}s!`;
     } catch (err) {
-      imgProgressText.textContent = "❌ Error: " + err.message;
+      console.error(err);
+      imgProgressText.textContent = "❌ Generation Error: " + err.message;
     } finally {
       genImgBtn.disabled = false;
     }
