@@ -1271,9 +1271,15 @@
   // =========================================================================
   // 5. SKILLS UI & AUTO-ROUTER
   // =========================================================================
+let skillRenderToken = 0;
+
   function populateSkillCategories() {
-    const cats = ["All Categories", ...new Set(allSkills.map(s => s.cat))];
-    skillCatFilter.innerHTML = cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)}</option>`).join("");
+    const counts = {};
+    for (const s of allSkills) counts[s.cat] = (counts[s.cat] || 0) + 1;
+    const cats = Object.keys(counts);
+    skillCatFilter.innerHTML =
+      `<option value="All Categories">All Categories (${allSkills.length})</option>` +
+      cats.map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${counts[c]})</option>`).join("");
     skillCountBadge.textContent = allSkills.length + "+";
   }
 
@@ -1287,11 +1293,64 @@
       `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}" title="Unpin">✕</button></span>`
     ).join("");
     activeSkillsStrip.querySelectorAll("[data-unpin]").forEach(b => {
-      b.onclick = () => { pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin); renderActiveSkillsStrip(); renderSkillGrid(); };
+      b.onclick = () => {
+        pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin);
+        renderActiveSkillsStrip();
+        syncPinnedCardsUI();
+      };
     });
   }
 
+  function syncPinnedCardsUI() {
+    skillGrid.querySelectorAll("[data-pin]").forEach(btn => {
+      const id = btn.dataset.pin;
+      const isPinned = pinnedSkillIds.includes(id);
+      btn.className = isPinned ? "active-toggle" : "secondary";
+      btn.textContent = isPinned ? "✓ Pinned" : "+ Pin Skill";
+      const card = btn.closest(".skill-card");
+      if (card) card.classList.toggle("pinned", isPinned);
+    });
+  }
+
+  function skillCardHtml(s) {
+    const isPinned = pinnedSkillIds.includes(s.id);
+    return `
+      <div class="skill-card ${isPinned ? "pinned" : ""}">
+        <div class="skill-cat">${escapeHtml(s.cat)}${s.isCustom ? " • ★ Custom" : ""}</div>
+        <div class="skill-title">${escapeHtml(s.name)}</div>
+        <div class="skill-desc">${escapeHtml(s.prompt.slice(0, 125))}${s.prompt.length > 125 ? "..." : ""}</div>
+        <div class="row" style="margin-top:auto; padding-top:4px;">
+          <button class="${isPinned ? "active-toggle" : "secondary"}" data-pin="${s.id}">${isPinned ? "✓ Pinned" : "+ Pin Skill"}</button>
+          ${s.isCustom ? `<button class="danger" data-del="${s.id}">Delete</button>` : ""}
+        </div>
+      </div>`;
+  }
+
+  skillGrid.addEventListener("click", (e) => {
+    const pinBtn = e.target.closest("[data-pin]");
+    if (pinBtn) {
+      const id = pinBtn.dataset.pin;
+      if (pinnedSkillIds.includes(id)) pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
+      else { if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift(); pinnedSkillIds.push(id); }
+      renderActiveSkillsStrip();
+      syncPinnedCardsUI();
+      return;
+    }
+    const delBtn = e.target.closest("[data-del]");
+    if (delBtn) {
+      const id = delBtn.dataset.del;
+      customSkills = customSkills.filter(c => c.id !== id);
+      localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
+      pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
+      allSkills = buildSkillCatalog();
+      populateSkillCategories();
+      renderActiveSkillsStrip();
+      renderSkillGrid();
+    }
+  });
+
   function renderSkillGrid() {
+    const token = ++skillRenderToken;
     const q = skillSearchInput.value.trim().toLowerCase();
     const cat = skillCatFilter.value;
     const filtered = allSkills.filter(s => {
@@ -1299,42 +1358,22 @@
       if (!q) return true;
       return s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.kw.some(k => k.includes(q));
     });
-    const shown = filtered.slice(0, 48);
-    skillsSummary.textContent = `Showing ${shown.length} of ${filtered.length} matching skills (Total library: ${allSkills.length} skills). Pin up to 2 manual skills or let Auto-Skill Router select dynamically.`;
 
-    skillGrid.innerHTML = shown.map(s => {
-      const isPinned = pinnedSkillIds.includes(s.id);
-      return `
-        <div class="skill-card ${isPinned ? "pinned" : ""}">
-          <div class="skill-cat">${escapeHtml(s.cat)}${s.isCustom ? " • ★ Custom" : ""}</div>
-          <div class="skill-title">${escapeHtml(s.name)}</div>
-          <div class="skill-desc">${escapeHtml(s.prompt.slice(0, 125))}${s.prompt.length > 125 ? "..." : ""}</div>
-          <div class="row" style="margin-top:auto; padding-top:4px;">
-            <button class="${isPinned ? "active-toggle" : "secondary"}" data-pin="${s.id}">${isPinned ? "✓ Pinned" : "+ Pin Skill"}</button>
-            ${s.isCustom ? `<button class="danger" data-del="${s.id}">Delete</button>` : ""}
-          </div>
-        </div>`;
-    }).join("");
+    skillsSummary.textContent = `Showing all ${filtered.length} matching skills (Total library: ${allSkills.length} skills). Pin up to 2 manual skills or let Auto-Skill Router select dynamically.`;
 
-    skillGrid.querySelectorAll("[data-pin]").forEach(b => {
-      b.onclick = () => {
-        const id = b.dataset.pin;
-        if (pinnedSkillIds.includes(id)) pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
-        else { if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift(); pinnedSkillIds.push(id); }
-        renderActiveSkillsStrip(); renderSkillGrid();
-      };
-    });
-    skillGrid.querySelectorAll("[data-del]").forEach(b => {
-      b.onclick = () => {
-        customSkills = customSkills.filter(c => c.id !== b.dataset.del);
-        localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
-        pinnedSkillIds = pinnedSkillIds.filter(x => x !== b.dataset.del);
-        allSkills = buildSkillCatalog(); populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
-      };
-    });
+    const firstChunk = filtered.slice(0, 120);
+    skillGrid.innerHTML = firstChunk.map(skillCardHtml).join("");
+
+    let idx = 120;
+    function appendMore() {
+      if (token !== skillRenderToken || idx >= filtered.length) return;
+      const batch = filtered.slice(idx, idx + 200);
+      idx += 200;
+      skillGrid.insertAdjacentHTML("beforeend", batch.map(skillCardHtml).join(""));
+      if (idx < filtered.length) requestAnimationFrame(appendMore);
+    }
+    if (idx < filtered.length) requestAnimationFrame(appendMore);
   }
-
-  autoSkillBtn.addEventListener("click", () => {
     autoSkillEnabled = !autoSkillEnabled;
     autoSkillBtn.textContent = autoSkillEnabled ? "🧠 Auto-Skill: ON" : "🧠 Auto-Skill: OFF";
     autoSkillBtn.className = autoSkillEnabled ? "active-toggle" : "secondary";
