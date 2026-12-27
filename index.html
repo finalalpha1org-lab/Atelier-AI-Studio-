@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atelier AI v7 — Ai Local Studio</title>
+  <title>Atelier AI v7.2 — Ai Local Studio</title>
   <style>
     :root {
       --bg: #120f0c;
@@ -188,7 +188,6 @@
       padding: 7px 9px; line-height: 1.35; font-size: 12px;
     }
 
-    /* Compact AI Warning Disclaimer */
     .ai-disclaimer {
       background: #130f0b;
       border-top: 1px solid #2b2219;
@@ -255,7 +254,7 @@
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚜ Atelier AI <span class="pill">v7.1 • Modern Vintage • Zero API</span></div>
+      <div class="brand">⚜ Atelier AI <span class="pill">v7.2 • Anti-Loop Guard • Zero API</span></div>
       <div id="gpuStatus" class="pill">Checking Engine...</div>
     </div>
     <div class="main-tabs">
@@ -280,7 +279,7 @@
         <select id="modelSelect">
           <optgroup label="📱 Mobile / iPhone Safe (110MB – 491MB GGUF)">
             <option value="https://huggingface.co/bartowski/SmolLM2-135M-Instruct-GGUF/resolve/main/SmolLM2-135M-Instruct-Q4_K_M.gguf">
-              SmolLM2 135M (Q4_K_M • 110 MB • Ultra Fast)
+              SmolLM2 135M (Q4_K_M • 110 MB • Ultra Tiny)
             </option>
             <option value="https://huggingface.co/bartowski/SmolLM2-360M-Instruct-GGUF/resolve/main/SmolLM2-360M-Instruct-IQ4_XS.gguf">
               SmolLM2 360M (IQ4_XS • ~210 MB • Tiny)
@@ -380,10 +379,10 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b class="serif" style="color:var(--brass);">Welcome to Atelier AI v7.1 (Modern Vintage Local Studio)</b><br/>
-        • <b>1,224+ Skills + Auto-Router:</b> Open the <b>📜 Skills</b> tab to browse, pin, or create custom skills (UI/UX, Web/Software Dev, Bug Hunter, Music Composer with live audio synth, Q&amp;A, etc.).<br/>
-        • <b>Voice Typing:</b> Tap <b>🎙️ Voice</b> or <b>🎙️ Whisper</b> (auto-uses Offline Whisper Mic if browser dictation is restricted on iOS).<br/>
-        • <b>Universal File Reader:</b> Tap <b>📎 Attach Any File</b> for Code, PDF, Word (.docx), Excel (.xlsx), Images (OCR + SmolVLM Vision), Audio/Songs (BPM, Pitch &amp; Whisper Transcript), or Videos (Keyframes &amp; Audio).
+        <b class="serif" style="color:var(--brass);">Atelier AI v7.2 — Universal Anti-Loop Guard Active</b><br/>
+        • <b>Anti-Repetition Protection:</b> Sampling penalties + real-time loop breaker protect all models (135M to 7B) against repeated text.<br/>
+        • <b>1,224+ Skills + Custom Builder:</b> Visit the <b>📜 Skills</b> tab for UI/UX, Web/Software Dev, Bug Hunter, Music Composer (live synth), Q&amp;A, and more.<br/>
+        • <b>Voice &amp; Files:</b> Tap <b>🎙️ Whisper</b> (hold 1–2s+, then tap Stop Mic) or <b>📎 Attach Any File</b> (Code, PDF, DOCX, XLSX, Images, Audio, Video).
       </div>
     </main>
 
@@ -396,7 +395,7 @@
         </label>
         <input type="file" id="anyFileInput" style="display:none;" />
         <button id="voiceWebBtn" class="secondary" title="Smart Voice Dictation (auto-fallback to Offline Whisper)">🎙️ Voice</button>
-        <button id="voiceWhisperBtn" class="secondary" title="100% Offline Local Whisper Mic">🎙️ Whisper</button>
+        <button id="voiceWhisperBtn" class="secondary" title="100% Offline Direct-PCM Whisper Mic">🎙️ Whisper</button>
         <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
         <span id="voiceStatus" style="font-size:10px; color:var(--brass);"></span>
       </div>
@@ -531,7 +530,6 @@
   const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  // 24 Deep Flagship Skills + 1,200 Matrix Skills = 1,224+
   const FLAGSHIP_SKILLS = [
     { id: "ui-ux-architect", name: "UI/UX Product Architect", cat: "UI/UX Design", kw: ["ui","ux","design","wireframe","layout","typography","figma","user flow"], prompt: "Act as a Senior UI/UX Designer. Propose crisp visual hierarchy, spacing tokens, typography pairing, accessibility contrast, and intuitive user flows. Output clean HTML/CSS prototypes in ```html blocks when helpful." },
     { id: "vintage-ui-crafter", name: "Modern Vintage UI Designer", cat: "UI/UX Design", kw: ["vintage","retro","classic","editorial","brass","parchment","theme"], prompt: "Act as a Modern Vintage UI Specialist. Blend timeless editorial typography, warm archival palettes, tactile borders, and modern responsive CSS layouts inside ```html blocks." },
@@ -542,13 +540,13 @@
     { id: "security-auditor", name: "Cybersecurity & Code Auditor", cat: "Bug Hunter", kw: ["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt: "Act as an Application Security Auditor. Scan for OWASP vulnerabilities, unsafe memory handling, injection vectors, and supply hardened fixes." },
     { id: "api-webhook-debugger", name: "API & Network Debugger", cat: "Bug Hunter", kw: ["api","cors","fetch","http","webhook","timeout","404","500","endpoint"], prompt: "Act as a Network & API Debugger. Diagnose CORS, TLS, payload schemas, HTTP status codes, and retry/backoff patterns clearly." },
     { id: "code-translator", name: "Polyglot Code Translator", cat: "Software Dev", kw: ["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt: "Act as a Polyglot Compiler & Code Translator. Accurately translate code between languages (Rust, C++, C#, Python, Java, JS/Web) while preserving memory semantics and idioms." },
-    { id: "sql-data-architect", name: "Database & SQL Architect", cat: "Data & AI", kw: ["sql","database","postgres","sqlite","schema","query","index","join"], prompt: "Act as a Database Architect. Design normalized schemas, efficient indexes, and safe parameterized SQL queries." },
+    { id: "sql-data-architect", name: "Database & SQL Architect", cat: "Data & AI", kw: ["sql","database","query","schema","excel","csv","analytics"], prompt: "Act as a Database Architect. Design normalized schemas, efficient indexes, and safe parameterized SQL queries." },
     { id: "python-automation", name: "Python Automation & Data Pro", cat: "Software Dev", kw: ["python","script","csv","pandas","scrape","automate","cli"], prompt: "Act as a Senior Python Engineer. Deliver clean, idiomatic Python scripts with clear error handling and minimal dependencies." },
     { id: "game-canvas-builder", name: "HTML5 Game & Canvas Builder", cat: "Media & Vision", kw: ["game","canvas","sprite","physics","arcade","2d","animation"], prompt: "Act as an Indie Game Developer. Build playable HTML5 Canvas mini-games with smooth requestAnimationFrame loops inside a single ```html block." },
-    { id: "music-composer-synth", name: "Music Composer (Playable Synth)", cat: "Music & Composers", kw: ["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt: "Act as an Expert Music Composer & Arranger. Explain key, tempo (BPM), and mood, AND ALWAYS include a playable ```music block using note/chord tokens with durations in beats, e.g. `Am:1 C4:0.5 E4:0.5 | F:1 C5:0.5 A4:0.5 | G:1 B4:0.5 D5:0.5 | C:2` so the user can play it in the built-in synthesizer!" },
+    { id: "music-composer-synth", name: "Music Composer (Playable Synth)", cat: "Music & Composers", kw: ["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt: "Act as an Expert Music Composer & Arranger. Explain key, tempo (BPM), and mood, AND include a playable ```music block using note/chord tokens with durations in beats, e.g. `Am:1 C4:0.5 E4:0.5 | F:1 C5:0.5 A4:0.5 | G:1 B4:0.5 D5:0.5 | C:2`." },
     { id: "classical-orchestrator", name: "Classical & Film Score Composer", cat: "Music & Composers", kw: ["orchestra","symphony","cinematic","classical","violin","cello","score","counterpoint"], prompt: "Act as a Classical & Cinematic Film Composer. Structure motif development, voice leading, harmonic tension, and output a playable motif in a ```music block (e.g. `Dm:1 D4:0.5 F4:0.5 A4:1 | Bb:1 G4:0.5 E4:0.5 | A:2`)." },
     { id: "lofi-beat-producer", name: "Lo-Fi & Synthwave Producer", cat: "Music & Composers", kw: ["lofi","lo-fi","synthwave","chill","jazz","7th","groove","drum","bass"], prompt: "Act as a Lo-Fi & Synthwave Producer. Craft warm 7th/9th chord progressions, BPM suggestions, and a playable progression in a ```music block (e.g. `Dm7:1.5 F4:0.5 | G7:1.5 B4:0.5 | Cmaj7:2`)." },
-    { id: "audio-analyst-skill", name: "Audio & Song Signal Analyst", cat: "Music & Composers", kw: ["mp3","wav","audio","bpm","loudness","pitch","transcript","vocals","sound"], prompt: "Act as an Audio Engineer & Song Analyst. Use any extracted BPM, pitch frequency, spectral balance, and Whisper transcript from the attached audio to critique mix balance, tempo, lyrical themes, and arrangement." },
+    { id: "audio-analyst-skill", name: "Audio & Song Signal Analyst", cat: "Music & Composers", kw: ["mp3","wav","audio","bpm","loudness","pitch","transcript","vocals","sound"], prompt: "Act as an Audio Engineer & Song Analyst. Use any extracted BPM, pitch frequency, loudness, and Whisper transcript from the attached audio to critique mix balance, tempo, lyrical themes, and arrangement." },
     { id: "video-director-analyst", name: "Video & Film Analyst", cat: "Media & Vision", kw: ["video","mp4","mov","frames","scene","clip","editing","cinema"], prompt: "Act as a Film Editor & Visual Analyst. Analyze the video metadata, extracted keyframe details, OCR text, and audio transcript to summarize scenes, pacing, and visual composition." },
     { id: "image-vision-analyst", name: "Image & Screenshot Inspector", cat: "Media & Vision", kw: ["image","photo","png","jpg","screenshot","ocr","palette","visual"], prompt: "Act as a Visual & OCR Inspector. Examine the attached image's OCR text, dimensions, color palette, and Vision AI caption to answer questions accurately." },
     { id: "document-analyst", name: "Document, PDF & Spreadsheet Analyst", cat: "Documents & Q&A", kw: ["pdf","docx","word","excel","xlsx","csv","document","summary","contract"], prompt: "Act as a Precision Document & Data Analyst. Extract key facts, action items, tables, and clear answers strictly grounded in the uploaded document text." },
@@ -606,18 +604,14 @@
     let idx = 1;
     for (const dom of SKILL_DOMAINS) {
       for (const role of SKILL_ROLES) {
-        const musicHint = dom.cat === "Music & Composers"
-          ? " When composing notes/chords, include a playable ```music block (e.g. `Am:1 C4:0.5 E4:0.5 | G:1 C5:1`)."
-          : "";
-        const webHint = (dom.cat === "Web Dev" || dom.cat === "UI/UX Design")
-          ? " When building UI/web solutions, provide runnable ```html code when appropriate."
-          : "";
+        const musicHint = dom.cat === "Music & Composers" ? " When composing notes/chords, include a playable ```music block." : "";
+        const webHint = (dom.cat === "Web Dev" || dom.cat === "UI/UX Design") ? " Provide runnable ```html code when building UI." : "";
         list.push({
           id: `mx-${idx++}`,
           name: `${dom.label} — ${role}`,
           cat: dom.cat,
           kw: [...dom.kw, ...role.toLowerCase().split(/[\s&-]+/)],
-          prompt: `You are operating with the "${dom.label} — ${role}" skill. Apply deep domain rigor in ${dom.label} with a focus on ${role} execution. Be precise, structured, and actionable.${musicHint}${webHint}`
+          prompt: `Operate with the "${dom.label} — ${role}" skill. Apply domain rigor in ${dom.label} focusing on ${role}. Be concise and non-repetitive.${musicHint}${webHint}`
         });
       }
     }
@@ -743,6 +737,69 @@
     gpuStatus.className = "pill ok";
   }
   checkGPU();
+
+  // =========================================================================
+  // UNIVERSAL ANTI-REPETITION LOOP GUARD (Protects ALL Models!)
+  // =========================================================================
+  function detectLoopReason(text) {
+    if (text.length < 60) return null;
+    const tail = text.slice(-520);
+
+    // 1. Consecutive identical phrase repeated 3x (tolerating 0..8 trailing chars)
+    for (let offset = 0; offset <= 8; offset++) {
+      const sub = offset > 0 ? tail.slice(0, -offset) : tail;
+      const maxLen = Math.min(140, Math.floor(sub.length / 3));
+      for (let len = 16; len <= maxLen; len++) {
+        const unit = sub.slice(-len);
+        if (!/[a-zA-Z0-9]{4}/.test(unit)) continue;
+        if (/^(<\/[a-z]+>\s*)+$/i.test(unit)) continue;
+        const prev1 = sub.slice(-len * 2, -len);
+        const prev2 = sub.slice(-len * 3, -len * 2);
+        if (unit === prev1 && unit === prev2) {
+          return { type: "phrase", unit, offset };
+        }
+      }
+    }
+
+    // 2. Identical full sentence repeated 3+ times in tail
+    const sents = tail.split(/(?<=[.!?])\s+|\n+/).map(s => s.trim()).filter(s => s.length >= 20);
+    if (sents.length >= 3) {
+      const last = sents[sents.length - 1];
+      if (!last.startsWith("<") && sents.filter(s => s === last).length >= 3) {
+        return { type: "sentence", unit: last, offset: 0 };
+      }
+    }
+
+    // 3. Single word repeated 6+ times in a row
+    if (/\b([a-zA-Z]{2,})(?:\s+\1){5,}\s*$/i.test(tail)) {
+      return { type: "word_spam", unit: "", offset: 0 };
+    }
+
+    // 4. Symbol/character spam (24+ identical chars)
+    if (/([^\s])\1{23,}$/.test(tail)) {
+      return { type: "char_spam", unit: "", offset: 0 };
+    }
+    return null;
+  }
+
+  function cleanRepeatedTail(text, reason) {
+    if (!reason) return text;
+    if (reason.type === "phrase" && reason.unit) {
+      const cutEnd = text.length - (reason.offset || 0) - reason.unit.length * 2;
+      if (cutEnd > 0) return text.slice(0, cutEnd).trimEnd();
+    }
+    if (reason.type === "sentence" && reason.unit) {
+      const firstIdx = text.indexOf(reason.unit);
+      if (firstIdx !== -1) return text.slice(0, firstIdx + reason.unit.length).trimEnd();
+    }
+    if (reason.type === "word_spam") {
+      return text.replace(/(\b[a-zA-Z]{2,})(?:\s+\1){2,}\s*$/i, "$1");
+    }
+    if (reason.type === "char_spam") {
+      return text.replace(/([^\s])\1{5,}$/, "$1$1$1");
+    }
+    return text;
+  }
 
   // Skills UI
   function populateSkillCategories() {
@@ -880,13 +937,26 @@
   }
 
   // =========================================================================
-  // VOICE TYPING (Smart Auto-Fallback to Offline Whisper on iOS Chrome/Restricted)
+  // DIRECT-PCM VOICE RECORDING (100% Reliable on iOS Chrome, Safari & Desktop)
   // =========================================================================
   async function getUnlockedAudioContext() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC();
     if (sharedAudioCtx.state === "suspended") await sharedAudioCtx.resume();
     return sharedAudioCtx;
+  }
+
+  function resampleTo16k(samples, srcRate) {
+    if (srcRate === 16000) return samples;
+    const ratio = srcRate / 16000;
+    const newLen = Math.max(1, Math.floor(samples.length / ratio));
+    const out = new Float32Array(newLen);
+    for (let i = 0; i < newLen; i++) {
+      const pos = i * ratio, idx = Math.floor(pos), frac = pos - idx;
+      const s0 = samples[idx] || 0, s1 = samples[Math.min(idx + 1, samples.length - 1)] || 0;
+      out[i] = s0 + (s1 - s0) * frac;
+    }
+    return out;
   }
 
   async function ensureWhisper() {
@@ -896,9 +966,7 @@
     whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny", {
       device: hasWebGPU ? "webgpu" : "wasm",
       progress_callback: (p) => {
-        if (p.status === "progress" && p.total) {
-          voiceStatus.textContent = `Whisper: ${Math.round((p.loaded / p.total) * 100)}%`;
-        }
+        if (p.status === "progress" && p.total) voiceStatus.textContent = `Whisper: ${Math.round((p.loaded / p.total) * 100)}%`;
       }
     });
     voiceStatus.textContent = "";
@@ -908,8 +976,7 @@
   async function decodeAudioTo16k(arrayBuffer) {
     const ctx = await getUnlockedAudioContext();
     const audioBuf = await ctx.decodeAudioData(arrayBuffer.slice(0));
-    const targetRate = 16000;
-    const length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
+    const targetRate = 16000, length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
     const offline = new OfflineAudioContext(1, length, targetRate);
     const src = offline.createBufferSource();
     src.buffer = audioBuf; src.connect(offline.destination); src.start(0);
@@ -917,59 +984,89 @@
     return { pcm16k: rendered.getChannelData(0), audioBuf };
   }
 
-  let micRecorder = null, micChunks = [], isMicRecording = false, activeRecBtn = null;
+  let pcmRecordingState = null;
+
+  async function stopPcmRecording() {
+    const st = pcmRecordingState;
+    if (!st) return;
+    pcmRecordingState = null;
+    clearInterval(st.timer);
+    try { st.proc.disconnect(); st.src.disconnect(); st.mute.disconnect(); } catch {}
+    st.stream.getTracks().forEach(t => t.stop());
+
+    st.btn.textContent = st.origText;
+    st.btn.className = "secondary";
+    voiceWebBtn.disabled = false; voiceWhisperBtn.disabled = false;
+
+    try {
+      if (st.totalSamples < st.sampleRate * 0.25) {
+        throw new Error("Audio too short — tap Mic, speak 1–2s+, then tap Stop");
+      }
+      const merged = new Float32Array(st.totalSamples);
+      let offset = 0;
+      for (const ch of st.chunks) { merged.set(ch, offset); offset += ch.length; }
+      const pcm16k = resampleTo16k(merged, st.sampleRate);
+
+      const asr = await ensureWhisper();
+      voiceStatus.textContent = "Transcribing locally...";
+      const out = await asr(pcm16k);
+      const txt = (out?.text || "").trim();
+      if (txt) {
+        promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
+        promptEl.style.height = "auto";
+        promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+      }
+      voiceStatus.textContent = txt ? "✓ Transcribed" : "No clear speech detected";
+    } catch (err) {
+      voiceStatus.textContent = "Whisper: " + err.message;
+    }
+  }
 
   async function toggleWhisperMic(triggerBtn) {
-    if (isMicRecording && micRecorder) {
-      micRecorder.stop();
+    if (pcmRecordingState) {
+      await stopPcmRecording();
       return;
     }
     try {
-      await getUnlockedAudioContext();
+      const ctx = await getUnlockedAudioContext();
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
-        throw new Error("Microphone API requires HTTPS");
+        throw new Error("Microphone requires HTTPS");
       }
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      micChunks = [];
-      micRecorder = new MediaRecorder(stream);
-      activeRecBtn = triggerBtn;
-      const origText = triggerBtn.dataset.orig || triggerBtn.textContent;
-      triggerBtn.dataset.orig = origText;
+      const stream = await navigator.mediaDevices.getUserMedia({
+        audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 }
+      });
+      const src = ctx.createMediaStreamSource(stream);
+      const proc = ctx.createScriptProcessor(4096, 1, 1);
+      const mute = ctx.createGain();
+      mute.gain.value = 0;
 
-      micRecorder.ondataavailable = (e) => { if (e.data && e.data.size > 0) micChunks.push(e.data); };
-      micRecorder.onstop = async () => {
-        stream.getTracks().forEach(t => t.stop());
-        isMicRecording = false;
-        triggerBtn.textContent = origText;
-        triggerBtn.className = "secondary";
-        voiceWebBtn.disabled = false; voiceWhisperBtn.disabled = false;
-        try {
-          if (!micChunks.length) throw new Error("No audio captured (hold slightly longer)");
-          const blob = new Blob(micChunks, { type: micRecorder.mimeType || "audio/mp4" });
-          voiceStatus.textContent = "Decoding audio...";
-          const { pcm16k } = await decodeAudioTo16k(await blob.arrayBuffer());
-          const asr = await ensureWhisper();
-          voiceStatus.textContent = "Transcribing locally...";
-          const out = await asr(pcm16k);
-          const txt = (out?.text || "").trim();
-          if (txt) {
-            promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
-            promptEl.style.height = "auto";
-            promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
-          }
-          voiceStatus.textContent = txt ? "✓ Transcribed" : "No speech detected";
-        } catch (err) {
-          voiceStatus.textContent = "Whisper error: " + err.message;
-        }
+      const chunks = [];
+      let totalSamples = 0;
+      const startMs = Date.now();
+      proc.onaudioprocess = (e) => {
+        const data = e.inputBuffer.getChannelData(0);
+        chunks.push(new Float32Array(data));
+        totalSamples += data.length;
       };
 
-      micRecorder.start(250);
-      isMicRecording = true;
+      src.connect(proc);
+      proc.connect(mute);
+      mute.connect(ctx.destination);
+
+      const origText = triggerBtn.dataset.orig || triggerBtn.textContent;
+      triggerBtn.dataset.orig = origText;
       triggerBtn.textContent = "⏹ Stop Mic";
       triggerBtn.className = "danger";
       if (triggerBtn === voiceWebBtn) voiceWhisperBtn.disabled = true;
       else voiceWebBtn.disabled = true;
-      voiceStatus.textContent = "🔴 Recording... Tap Stop Mic when done";
+
+      const timer = setInterval(() => {
+        const sec = ((Date.now() - startMs) / 1000).toFixed(1);
+        voiceStatus.textContent = `🔴 Recording ${sec}s... Tap Stop Mic`;
+      }, 200);
+
+      pcmRecordingState = { stream, src, proc, mute, chunks, get totalSamples() { return totalSamples; }, sampleRate: ctx.sampleRate, btn: triggerBtn, origText, timer };
+      voiceStatus.textContent = "🔴 Recording 0.0s... Speak now";
     } catch (err) {
       voiceStatus.textContent = "Mic error: " + err.message;
     }
@@ -977,50 +1074,33 @@
 
   let speechRec = null, isDictating = false;
   voiceWebBtn.addEventListener("click", () => {
-    if (isMicRecording) { toggleWhisperMic(activeRecBtn || voiceWebBtn); return; }
+    if (pcmRecordingState) { stopPcmRecording(); return; }
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     const isIOSThirdParty = /iPad|iPhone|iPod/.test(navigator.userAgent) && /CriOS|FxiOS|EdgiOS|OPiOS/.test(navigator.userAgent);
     const preferWhisper = localStorage.getItem("atelier_prefer_whisper") === "1";
 
     if (!SR || isIOSThirdParty || preferWhisper) {
-      voiceStatus.textContent = "Starting Offline Whisper Mic...";
       toggleWhisperMic(voiceWebBtn);
       return;
     }
     if (isDictating && speechRec) { speechRec.stop(); return; }
 
     speechRec = new SR();
-    speechRec.continuous = false;
-    speechRec.interimResults = true;
-    speechRec.lang = "en-US";
+    speechRec.continuous = false; speechRec.interimResults = true; speechRec.lang = "en-US";
     const baseText = promptEl.value ? promptEl.value + " " : "";
-
-    speechRec.onstart = () => {
-      isDictating = true;
-      voiceWebBtn.textContent = "⏹ Listening...";
-      voiceWebBtn.className = "danger";
-      voiceStatus.textContent = "Speak now...";
-    };
+    speechRec.onstart = () => { isDictating = true; voiceWebBtn.textContent = "⏹ Listening..."; voiceWebBtn.className = "danger"; voiceStatus.textContent = "Speak now..."; };
     speechRec.onresult = (ev) => {
-      let transcript = "";
-      for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
+      let transcript = ""; for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
       promptEl.value = baseText + transcript;
-      promptEl.style.height = "auto";
-      promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+      promptEl.style.height = "auto"; promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
     };
     speechRec.onerror = (ev) => {
       if (ev.error === "service-not-allowed" || ev.error === "not-allowed") {
         localStorage.setItem("atelier_prefer_whisper", "1");
         voiceStatus.textContent = "Browser dictation blocked — tap 🎙️ Voice or 🎙️ Whisper again for Offline AI Mic!";
-      } else {
-        voiceStatus.textContent = "Voice error: " + ev.error;
-      }
+      } else voiceStatus.textContent = "Voice error: " + ev.error;
     };
-    speechRec.onend = () => {
-      isDictating = false;
-      voiceWebBtn.textContent = "🎙️ Voice";
-      voiceWebBtn.className = "secondary";
-    };
+    speechRec.onend = () => { isDictating = false; voiceWebBtn.textContent = "🎙️ Voice"; voiceWebBtn.className = "secondary"; };
     speechRec.start();
   });
 
@@ -1273,7 +1353,7 @@
   }
 
   // =========================================================================
-  // CHAT ENGINE (Wllama + WebLLM PC 7B)
+  // CHAT ENGINE (With Repeat-Penalty + Anti-Loop Guard across ALL Models)
   // =========================================================================
   async function unloadImageModels() {
     if (janusModel && typeof janusModel.dispose === "function") await janusModel.dispose();
@@ -1343,7 +1423,7 @@
       progressFill.style.width = "100%"; progressText.textContent = `✅ Ready: ${displayName}`;
       promptEl.placeholder = "Ask anything, paste code, dictate voice, or attach any file...";
       sendBtn.disabled = false;
-      addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Skills &amp; File Reader active.`);
+      addNote(`✅ <b>${escapeHtml(displayName)}</b> loaded! Anti-Loop Guard &amp; Skills active.`);
     } catch (err) {
       clearInterval(timerHandle); timerHandle = null;
       const msg = `${err?.name || "Error"}: ${err?.message || String(err)}`;
@@ -1378,7 +1458,8 @@
     addUserMsg((rawPrompt + (usedAttachments.length ? `\n[Attached: ${usedAttachments.map(a => a.name).join(", ")}]` : "")).trim());
 
     const chosenSkills = resolveActiveSkills(rawPrompt, usedAttachments);
-    const sysPrompt = chosenSkills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n");
+    const sysPrompt = chosenSkills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n") +
+      "\n\nCRITICAL RULE: Be clear and concise. Never repeat the same sentence or phrase.";
     const budget = getCtxCharBudget();
     let fileContext = "";
     if (usedAttachments.length) {
@@ -1387,7 +1468,7 @@
     }
 
     history.push({ role: "user", content: (rawPrompt || "Analyze the attached file(s) and provide a detailed response.") + fileContext });
-    if (history.length > 6) history = history.slice(-6);
+    if (history.length > 4) history = history.slice(-4);
 
     const messages = [{ role: "system", content: sysPrompt }, ...history];
     const aiBox = createAIMsg(chosenSkills.map(s => s.name));
@@ -1395,12 +1476,20 @@
 
     isGenerating = true; abortCtrl = new AbortController();
     sendBtn.style.display = "none"; stopBtn.style.display = "inline-block";
-    const t0 = performance.now(); let tokenCount = 0, fullText = "", thinkText = "";
+    const t0 = performance.now();
+    let tokenCount = 0, fullText = "", thinkText = "", loopBlocked = false;
 
     try {
       const stream = activeChatEngine === "webllm"
-        ? await webllmEngine.chat.completions.create({ messages, stream: true, temperature: 0.45, max_tokens: 1024 })
-        : await wllama.createChatCompletion({ messages, stream: true, temperature: 0.45, max_tokens: 768, abortSignal: abortCtrl.signal });
+        ? await webllmEngine.chat.completions.create({
+            messages, stream: true, temperature: 0.65, top_p: 0.9,
+            repetition_penalty: 1.15, frequency_penalty: 0.35, presence_penalty: 0.25, max_tokens: 1024
+          })
+        : await wllama.createChatCompletion({
+            messages, stream: true, temperature: 0.65, top_p: 0.9, top_k: 40, min_p: 0.05,
+            penalty_repeat: 1.18, frequency_penalty: 0.35, presence_penalty: 0.25,
+            max_tokens: 512, abortSignal: abortCtrl.signal
+          });
 
       for await (const chunk of stream) {
         if (abortCtrl.signal.aborted) {
@@ -1411,16 +1500,36 @@
         if (delta?.reasoning_content) {
           thinkText += delta.reasoning_content; tokenCount++;
           if (!fullText) contentDiv.innerHTML = `<span style="color:var(--muted); font-size:10.5px;">💭 Thinking... (${thinkText.length} chars)</span>`;
+          const thinkLoop = detectLoopReason(thinkText);
+          if (thinkLoop) {
+            loopBlocked = true;
+            abortCtrl.abort();
+            if (activeChatEngine === "webllm" && typeof webllmEngine.interruptGenerate === "function") webllmEngine.interruptGenerate();
+            break;
+          }
         }
         if (delta?.content) {
           fullText += delta.content; tokenCount++;
+          const loopReason = detectLoopReason(fullText);
+          if (loopReason) {
+            fullText = cleanRepeatedTail(fullText, loopReason);
+            loopBlocked = true;
+            contentDiv.innerHTML = renderMarkdown(fullText);
+            abortCtrl.abort();
+            if (activeChatEngine === "webllm" && typeof webllmEngine.interruptGenerate === "function") webllmEngine.interruptGenerate();
+            break;
+          }
           contentDiv.innerHTML = renderMarkdown(fullText);
           chatEl.scrollTop = chatEl.scrollHeight;
         }
       }
-      if (!fullText && thinkText) { fullText = thinkText; contentDiv.innerHTML = renderMarkdown(fullText); }
+      if (!fullText && thinkText) {
+        fullText = cleanRepeatedTail(thinkText, detectLoopReason(thinkText));
+        contentDiv.innerHTML = renderMarkdown(fullText);
+      }
       history.push({ role: "assistant", content: fullText });
-      statsDiv.textContent = `${tokenCount} tokens • ${(tokenCount / Math.max((performance.now() - t0) / 1000, 0.1)).toFixed(1)} tok/s`;
+      const speed = (tokenCount / Math.max((performance.now() - t0) / 1000, 0.1)).toFixed(1);
+      statsDiv.textContent = `${tokenCount} tokens • ${speed} tok/s` + (loopBlocked ? " • 🛡 Anti-Loop Guard stopped repetition" : "");
     } catch (err) {
       if (!abortCtrl?.signal?.aborted) contentDiv.textContent = "⚠️ Error: " + err.message;
     } finally {
