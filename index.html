@@ -1,3 +1,21 @@
+ඔබ හඳුනාගත්ත ප්‍රශ්න 3 ම දැන් 100% පැහැදිලියි — ඒවා සියල්ලටම නිවැරදි Fix ටික දාලා **`v8.0`** සම්පූර්ණ Code එක හැදුවා:
+
+1. **`🎙️ Voice` එකෙන් සිංහල (`SI`) ඉවත් කළා + එක දිගට Record වෙන්න හැදුවා:**
+   * `EN / SI` Dropdown එක ඉවත් කර **`en-US` (English)** පමණක් තැබුවා.
+   * කලින් Code එකේ `continuous = false` තිබුණු නිසයි එක වචනයකින් නතර වුණේ! දැන් **`continuous = true` + Auto-Restart Loop** එකක් දැම්මා — ඒ නිසා ඔබ **`⏹ Stop Voice`** ඔබනකම්ම Pause වුණත් නොනවත්වා දිගටම Record වෙනවා!
+
+2. **ඇයි Whisper Download/Transcribe වෙද්දී `"Can't open this page"` ලෙස Crash වුණේ? (දෙයාකාරයකට Fix කළා):**
+   * **හේතුව 1 (151MB FP32 + WebGPU Crash):** කලින් Whisper Load වුණේ **`WebGPU + Full FP32 (~151 MB + විශාල GPU Shaders)`** විදියටයි — iPhone Safari/Chrome වල Tab Memory සීමාව පැනලා Jetsam Crash වුණේ ඒ නිසයි[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQEHSWzYQJOq2itoD-h83JBNeo4x9X7usPetcUI_Tn88n1AwVxstAd_B1F-Bi7eHSDXhor-69qT2NTZ_Epmj7isrmiUil3lYFS0KBARWoZKpY1pRObNzopkulDMTMbTrA3j_BCPrBQGZW7yJmYf5kX7_wxnaFEbQmiUrw86dZm0TTd2oq_EnVY7N)][[2](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQFhYOaU2p66KBs8YpfkD1b6CjcReM-ZPmr_ZbdVJ_7mAU3h8IRN27nbEn192n36_B2QIY0cuxikq9weU-bG-WuzFSyQU5hnxKh0_6H44awnGBj8oU-ffoT5j1w_f2ttI5HKdFX8uQUA7UcaPKNMTw%3D%3D)][[3](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQGXgLDUerPEJQxNADiVuX6hiQCZrNpuC4hVjVw8VNKOCGTnNp8G01RQS89qGBMT_ljvB8-GyobiQWhYxMUVbrFSFCP0C0Kmpv3XXENXCqFRz_0ZM7uYErKnXVI9tAYuy6AZRCHWflqjzsALJuLGYAP3HS6tgWTeCFyLGreXVChx5qmdY7GWfckYUva0OpF0Oy0ct4agUmzD61JqnMKJbti3DsoqVvpYQP6WayhWTwus_T6Bb6IPagNOqVjAtHRAOoNDBr2BxlkMQUlLxzbdC3fTX5eCx_aOP3zE6KhiP5zqSvSTfxyZcikfCcz5)]. දැන් **`onnx-community/whisper-tiny.en` (`dtype: "q8"`, `device: "wasm"` — මුළු Size එකම ~41 MB!)** ලෙස වෙනස් කළා[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQEHSWzYQJOq2itoD-h83JBNeo4x9X7usPetcUI_Tn88n1AwVxstAd_B1F-Bi7eHSDXhor-69qT2NTZ_Epmj7isrmiUil3lYFS0KBARWoZKpY1pRObNzopkulDMTMbTrA3j_BCPrBQGZW7yJmYf5kX7_wxnaFEbQmiUrw86dZm0TTd2oq_EnVY7N)][[2](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQFhYOaU2p66KBs8YpfkD1b6CjcReM-ZPmr_ZbdVJ_7mAU3h8IRN27nbEn192n36_B2QIY0cuxikq9weU-bG-WuzFSyQU5hnxKh0_6H44awnGBj8oU-ffoT5j1w_f2ttI5HKdFX8uQUA7UcaPKNMTw%3D%3D)][[4](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQF9T_pYF2j1fIVN6zHG0WmG3Cv44qCU7aVSUelnNE_uhSfSqbNt8CpCMyjPYVq1c5_XX6Q2eH2U2pa-PbyuTlD5-YCNi_3ZUxum8NEG5xiKlRubx7tUBklACndUHGL1A5GyBJmzuYDC42cq6pKqI8zw19cbtz15QnJ7HlKqM8Y4T_zffSnHdjyFZQShnNQJwp_y6QZ6oPMK5bnCI1btnrKgNcUcgb4l)]!
+   * **හේතුව 2 (IndexedDB RAM Leak):** කලින් Cache size ගණන් කරන්න `getAll()` call කළාම Save වෙලා තියෙන 40–350 MB files සියල්ල ආපහු RAM එකට Load වෙලා Phone එක Crash වුණා! දැන් **IndexedDB v2 (`meta` store)** එකක් දාලා **0 MB RAM** වලින් Cache status බලන්න හැදුවා.
+   * *(උපදෙසක්: Whisper පළමු වර Download කරද්දී **`📦 Offline Models` Tab** එකෙන් Download කරගන්න — එවිට Chat model RAM එක නැති නිසා Crash වෙන්නෙම නැතුව Save වෙනවා!)*
+
+---
+
+### සම්පූර්ණ Fixed `index.html` (`v8.0` වෙනස් නොකර)
+
+මෙය සම්පූර්ණයෙන් Copy කර GitHub හි `index.html` Replace කර **Commit** කරන්න:
+
+```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -386,8 +404,8 @@
     <main id="chat" class="chat">
       <div class="msg system-note">
         <b class="serif" style="color:var(--brass);">Atelier AI v8.0 — Persistent Offline Models &amp; Anti-Loop Guard</b><br/>
-        • <b>Pre-Cache Voice &amp; Vision Once:</b> Open <b>📦 Offline Models</b> to download <b>Whisper</b>, <b>SmolVLM Vision AI</b>, and <b>OCR</b> into permanent IndexedDB storage (or export <code>.atelierpack</code> files to your phone!). Once cached, image uploads &amp; voice transcription work <b>instantly offline</b>.<br/>
-        • <b>Voice Buttons:</b> <b>🎙️ Voice</b> uses native Web Speech (Safari / Desktop). <b>🎙️ Whisper</b> records mic audio directly and transcribes 100% locally (works in iPhone Chrome too).
+        • <b>Pre-Cache Voice &amp; Vision Once:</b> Open <b>📦 Offline Models</b> to download <b>Whisper EN (q8 • ~41 MB)</b>, <b>SmolVLM Vision AI</b>, and <b>OCR</b> into permanent IndexedDB storage (or export <code>.atelierpack</code> files to your phone!).<br/>
+        • <b>Voice Typing:</b> <b>🎙️ Voice</b> continuously captures English dictation until you tap Stop. <b>🎙️ Whisper</b> records mic audio locally using low-RAM q8 WASM.
       </div>
     </main>
 
@@ -399,12 +417,8 @@
           📎 Attach File
         </label>
         <input type="file" id="anyFileInput" style="display:none;" />
-        <button id="voiceWebBtn" class="secondary" title="Web Speech Recognition">🎙️ Voice</button>
-        <select id="voiceLangSelect" style="flex:0 0 auto; min-width:56px; padding:4px 5px; font-size:10px;" title="Web Speech Language">
-          <option value="en-US" selected>EN</option>
-          <option value="si-LK">SI</option>
-        </select>
-        <button id="voiceWhisperBtn" class="secondary" title="Offline Whisper AI Recorder">🎙️ Whisper</button>
+        <button id="voiceWebBtn" class="secondary" title="Continuous English Voice Dictation">🎙️ Voice</button>
+        <button id="voiceWhisperBtn" class="secondary" title="Low-RAM Offline Whisper AI Recorder (~41 MB q8)">🎙️ Whisper</button>
         <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
       </div>
 
@@ -477,11 +491,11 @@
     <div class="offline-wrap">
       <div class="offline-card">
         <div class="row" style="justify-content:space-between;">
-          <div class="skill-title">🎙️ Whisper Tiny (Offline Speech-to-Text • ~45–65 MB)</div>
+          <div class="skill-title">🎙️ Whisper Tiny EN (q8 Low-RAM • ~41 MB)</div>
           <span id="whisperStatusPill" class="pill">Checking...</span>
         </div>
         <div class="skill-desc">
-          Stores Whisper ONNX weights permanently inside browser IndexedDB so you don't re-download on reload. Also exportable as a single <code>.atelierpack</code> file to your Phone Storage.
+          Uses quantized 8-bit WASM (~41 MB) so mobile browsers won't crash out-of-memory. Download once here to keep cached permanently or save as a <code>.atelierpack</code> file.
         </div>
         <div class="row">
           <button id="cacheWhisperBtn">⬇ Download &amp; Cache Whisper</button>
@@ -610,18 +624,23 @@
   const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  // 1. PERSISTENT INDEXEDDB CACHE
+  // 1. PERSISTENT INDEXEDDB v2 CACHE (Zero-RAM Meta Store + Files Store)
   const IDB_NAME = "atelier_ai_models_v1";
   const IDB_STORE = "files";
+  const IDB_META = "meta";
 
   function openModelDB() {
     return new Promise((resolve, reject) => {
-      const req = indexedDB.open(IDB_NAME, 1);
+      const req = indexedDB.open(IDB_NAME, 2);
       req.onupgradeneeded = () => {
         const db = req.result;
         if (!db.objectStoreNames.contains(IDB_STORE)) {
           const store = db.createObjectStore(IDB_STORE, { keyPath: "url" });
           store.createIndex("tag", "tag", { unique: false });
+        }
+        if (!db.objectStoreNames.contains(IDB_META)) {
+          const meta = db.createObjectStore(IDB_META, { keyPath: "url" });
+          meta.createIndex("tag", "tag", { unique: false });
         }
       };
       req.onsuccess = () => resolve(req.result);
@@ -667,10 +686,12 @@
         const headers = {};
         clone.headers.forEach((v, k) => { headers[k] = v; });
         const tag = detectCacheTag(url);
+        const size = bytes.byteLength;
         const db = await openModelDB();
         await new Promise((res, rej) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put({ url, tag, size: bytes.byteLength, bytes, status: clone.status, statusText: clone.statusText, headers });
+          const tx = db.transaction([IDB_STORE, IDB_META], "readwrite");
+          tx.objectStore(IDB_STORE).put({ url, tag, size, bytes, status: clone.status, statusText: clone.statusText, headers });
+          tx.objectStore(IDB_META).put({ url, tag, size });
           tx.oncomplete = () => res();
           tx.onerror = () => rej(tx.error);
         });
@@ -683,9 +704,8 @@
     try {
       const db = await openModelDB();
       return await new Promise((res, rej) => {
-        const tx = db.transaction(IDB_STORE, "readonly");
-        const idx = tx.objectStore(IDB_STORE).index("tag");
-        const req = idx.getAll(tag);
+        const tx = db.transaction(IDB_META, "readonly");
+        const req = tx.objectStore(IDB_META).index("tag").getAll(tag);
         req.onsuccess = () => {
           const items = req.result || [];
           res({ count: items.length, bytes: items.reduce((s, it) => s + (it.size || 0), 0), items });
@@ -695,13 +715,23 @@
     } catch { return { count: 0, bytes: 0, items: [] }; }
   }
 
+  async function getTagFilesForExport(tag) {
+    const db = await openModelDB();
+    return await new Promise((res, rej) => {
+      const tx = db.transaction(IDB_STORE, "readonly");
+      const req = tx.objectStore(IDB_STORE).index("tag").getAll(tag);
+      req.onsuccess = () => res(req.result || []);
+      req.onerror = () => rej(req.error);
+    });
+  }
+
   async function deleteTagCache(tag) {
     const db = await openModelDB();
     const { items } = await getTagStats(tag);
     await new Promise((res, rej) => {
-      const tx = db.transaction(IDB_STORE, "readwrite");
-      const store = tx.objectStore(IDB_STORE);
-      for (const it of items) store.delete(it.url);
+      const tx = db.transaction([IDB_STORE, IDB_META], "readwrite");
+      const s1 = tx.objectStore(IDB_STORE), s2 = tx.objectStore(IDB_META);
+      for (const it of items) { s1.delete(it.url); s2.delete(it.url); }
       tx.oncomplete = () => res();
       tx.onerror = () => rej(tx.error);
     });
@@ -828,7 +858,6 @@
   const attachTray = document.getElementById("attachTray");
   const anyFileInput = document.getElementById("anyFileInput");
   const voiceWebBtn = document.getElementById("voiceWebBtn");
-  const voiceLangSelect = document.getElementById("voiceLangSelect");
   const voiceWhisperBtn = document.getElementById("voiceWhisperBtn");
   const stopMusicBtn = document.getElementById("stopMusicBtn");
   const micStatusBar = document.getElementById("micStatusBar");
@@ -896,6 +925,7 @@
 
   let wllama = null, webllmEngine = null, webllmModule = null, activeChatEngine = null;
   let hasWebGPU = false, hasF16 = false;
+  const isMobileDevice = /iPad|iPhone|iPod|Android/i.test(navigator.userAgent);
   let isGenerating = false, abortCtrl = null, history = [], timerHandle = null;
   let pendingAttachments = [];
   let tfModule = null, whisperPipe = null, vlmProcessor = null, vlmModel = null;
@@ -945,7 +975,7 @@
   }
   checkGPU();
 
-  // 3. OFFLINE MODELS MANAGER
+  // 3. OFFLINE MODELS MANAGER (Low-RAM q8 WASM Whisper ~41MB)
   async function refreshOfflineStatusUI() {
     const wStats = await getTagStats("whisper");
     const vStats = await getTagStats("smolvlm");
@@ -995,16 +1025,17 @@
     if (whisperPipe) return whisperPipe;
     await configureTransformers();
     const fileProg = {};
-    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny", {
-      device: hasWebGPU ? "webgpu" : "wasm",
+    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny.en", {
+      device: "wasm",
+      dtype: "q8",
       progress_callback: (p) => {
         if (p.status === "progress" && p.total) {
           fileProg[p.file] = { l: p.loaded, t: p.total };
           let l = 0, t = 0; for (const k in fileProg) { l += fileProg[k].l; t += fileProg[k].t; }
           const pct = t ? Math.round((l / t) * 100) : Math.round(p.progress || 0);
-          if (onProgress) onProgress(pct, `Whisper: ${pct}% (${(l/1e6).toFixed(1)}/${(t/1e6).toFixed(1)} MB)`);
+          if (onProgress) onProgress(pct, `Whisper (q8): ${pct}% (${(l/1e6).toFixed(1)}/${(t/1e6).toFixed(1)} MB)`);
         } else if (p.status === "initiate" && onProgress) {
-          onProgress(5, `Checking ${p.file}...`);
+          onProgress(5, `Loading ${p.file}...`);
         }
       }
     });
@@ -1029,7 +1060,7 @@
     };
     vlmProcessor = await AutoProcessor.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", { progress_callback: cb });
     vlmModel = await AutoModelForVision2Seq.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", {
-      dtype: "q4", device: hasWebGPU ? "webgpu" : "wasm", progress_callback: cb
+      dtype: "q4", device: (!isMobileDevice && hasWebGPU) ? "webgpu" : "wasm", progress_callback: cb
     });
     await refreshOfflineStatusUI();
     return { processor: vlmProcessor, model: vlmModel };
@@ -1061,7 +1092,7 @@
 
   cacheWhisperBtn.addEventListener("click", async () => {
     cacheWhisperBtn.disabled = true;
-    try { await ensureWhisper((pct, msg) => setOfflineProgress(pct, msg)); setOfflineProgress(100, "✅ Whisper Tiny cached permanently in IndexedDB!"); }
+    try { await ensureWhisper((pct, msg) => setOfflineProgress(pct, msg)); setOfflineProgress(100, "✅ Whisper EN (q8) cached permanently in IndexedDB!"); }
     catch (err) { setOfflineProgress(0, "❌ Whisper Cache Error: " + err.message); }
     finally { cacheWhisperBtn.disabled = false; }
   });
@@ -1088,7 +1119,7 @@
 
   async function exportModelPack(tag, filename) {
     setOfflineProgress(10, `Packing ${tag} files from IndexedDB...`);
-    const { items } = await getTagStats(tag);
+    const items = await getTagFilesForExport(tag);
     if (!items.length) { setOfflineProgress(0, `⚠️ ${tag} is not cached yet. Click Download & Cache first!`); return; }
     const manifest = items.map(it => ({ url: it.url, tag: it.tag, size: it.size, status: it.status || 200, statusText: it.statusText || "OK", headers: it.headers || {} }));
     const jsonBytes = new TextEncoder().encode(JSON.stringify(manifest));
@@ -1123,8 +1154,9 @@
         const entry = manifest[i], bytes = await file.slice(offset, offset + entry.size).arrayBuffer();
         offset += entry.size;
         await new Promise((res, rej) => {
-          const tx = db.transaction(IDB_STORE, "readwrite");
+          const tx = db.transaction([IDB_STORE, IDB_META], "readwrite");
           tx.objectStore(IDB_STORE).put({ url: entry.url, tag: entry.tag, size: entry.size, bytes, status: entry.status || 200, statusText: entry.statusText || "OK", headers: entry.headers || {} });
+          tx.objectStore(IDB_META).put({ url: entry.url, tag: entry.tag, size: entry.size });
           tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
         });
         setOfflineProgress(Math.round(((i + 1) / manifest.length) * 100), `Restoring file ${i + 1}/${manifest.length}...`);
@@ -1317,7 +1349,7 @@
     return selected.slice(0, 2);
   }
 
-  // 6. FIXED NON-BLOCKING VOICE & DUAL-CAPTURE WHISPER RECORDER
+  // 6. CONTINUOUS ENGLISH VOICE + LOW-RAM q8 WHISPER RECORDER
   function getAudioContextSafe() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC();
@@ -1346,41 +1378,46 @@
     return { pcm16k: rendered.getChannelData(0), audioBuf };
   }
 
-  // A) Pure Web Speech Button (direct start inside tap gesture, NO Whisper fallback)
-  let speechRec = null, isDictating = false;
-  voiceWebBtn.addEventListener("click", () => {
+  // A) Continuous English Web Speech (auto-restarts across pauses until Stop tapped!)
+  let speechRec = null, userWantsVoiceActive = false, committedVoiceText = "", voiceRestartCount = 0;
+
+  function setVoiceButtonUI(active) {
+    voiceWebBtn.textContent = active ? "⏹ Stop Voice" : "🎙️ Voice";
+    voiceWebBtn.className = active ? "danger" : "secondary";
+    voiceWhisperBtn.disabled = active;
+  }
+
+  function launchSpeechSession() {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-    if (!SR) { voiceStatus.textContent = "⚠ Web Speech API is not supported in this browser. Use 🎙️ Whisper."; return; }
-    if (isDictating && speechRec) { speechRec.stop(); return; }
-
-    voiceStatus.textContent = "🎤 Starting Web Speech...";
+    if (!SR) return;
     speechRec = new SR();
-    speechRec.continuous = false;
+    speechRec.continuous = true;
     speechRec.interimResults = true;
-    speechRec.lang = voiceLangSelect.value || "en-US";
-    const baseText = promptEl.value ? promptEl.value + " " : "";
+    speechRec.lang = "en-US";
 
+    let sessionFinal = "";
     speechRec.onstart = () => {
-      isDictating = true;
-      voiceWebBtn.textContent = "⏹ Stop Voice";
-      voiceWebBtn.className = "danger";
-      voiceWhisperBtn.disabled = true;
-      voiceStatus.textContent = `🎤 Listening (${speechRec.lang})...`;
+      voiceStatus.textContent = "🎤 Listening (English) — stays active until you tap Stop Voice";
     };
     speechRec.onresult = (ev) => {
-      let transcript = "";
-      for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
-      promptEl.value = baseText + transcript;
+      let finals = "", interim = "";
+      for (let i = 0; i < ev.results.length; i++) {
+        const res = ev.results[i];
+        if (res.isFinal) finals += res[0].transcript + " ";
+        else interim += res[0].transcript;
+      }
+      sessionFinal = finals;
+      promptEl.value = (committedVoiceText + sessionFinal + interim).replace(/\s+/g, " ").trimStart();
       promptEl.style.height = "auto";
       promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
     };
     speechRec.onerror = (ev) => {
-      isDictating = false;
-      voiceWebBtn.textContent = "🎙️ Voice";
-      voiceWebBtn.className = "secondary";
-      voiceWhisperBtn.disabled = false;
+      if (ev.error === "no-speech" && userWantsVoiceActive) return;
+      if (ev.error === "aborted") return;
+      userWantsVoiceActive = false;
+      setVoiceButtonUI(false);
       if (ev.error === "service-not-allowed") {
-        voiceStatus.textContent = "⚠ Blocked by iOS Chrome / Siri settings. Open in Apple Safari (enable iOS Settings → General → Keyboard → Dictation & Privacy → Speech Recognition) or tap 🎙️ Whisper.";
+        voiceStatus.textContent = "⚠ Blocked by iOS Chrome / Siri settings. Open in Apple Safari or use 🎙️ Whisper.";
       } else if (ev.error === "not-allowed") {
         voiceStatus.textContent = "❌ Microphone permission denied in browser settings.";
       } else {
@@ -1388,22 +1425,49 @@
       }
     };
     speechRec.onend = () => {
-      isDictating = false;
-      voiceWebBtn.textContent = "🎙️ Voice";
-      voiceWebBtn.className = "secondary";
-      voiceWhisperBtn.disabled = false;
+      if (sessionFinal) {
+        committedVoiceText = (committedVoiceText + sessionFinal).trim() + " ";
+        sessionFinal = "";
+      }
+      if (userWantsVoiceActive && voiceRestartCount < 40) {
+        voiceRestartCount++;
+        setTimeout(() => { if (userWantsVoiceActive) launchSpeechSession(); }, 120);
+      } else {
+        userWantsVoiceActive = false;
+        setVoiceButtonUI(false);
+        if (!voiceStatus.textContent.startsWith("⚠") && !voiceStatus.textContent.startsWith("❌")) {
+          voiceStatus.textContent = "✓ Voice dictation stopped.";
+        }
+      }
     };
 
-    try {
-      speechRec.start();
-    } catch (err) {
-      isDictating = false;
-      voiceWhisperBtn.disabled = false;
+    try { speechRec.start(); }
+    catch (err) {
+      userWantsVoiceActive = false;
+      setVoiceButtonUI(false);
       voiceStatus.textContent = "⚠ Could not start Web Speech: " + err.message;
     }
+  }
+
+  voiceWebBtn.addEventListener("click", () => {
+    const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+    if (!SR) { voiceStatus.textContent = "⚠ Web Speech API is not supported in this browser. Use 🎙️ Whisper."; return; }
+    if (userWantsVoiceActive) {
+      userWantsVoiceActive = false;
+      setVoiceButtonUI(false);
+      try { if (speechRec) speechRec.stop(); } catch {}
+      voiceStatus.textContent = "✓ Voice dictation stopped.";
+      return;
+    }
+    userWantsVoiceActive = true;
+    voiceRestartCount = 0;
+    committedVoiceText = promptEl.value ? promptEl.value.trimEnd() + " " : "";
+    setVoiceButtonUI(true);
+    voiceStatus.textContent = "🎤 Starting continuous English dictation...";
+    launchSpeechSession();
   });
 
-  // B) Offline Whisper Mic (Immediate getUserMedia + Direct PCM + MediaRecorder Backup)
+  // B) Low-RAM Offline Whisper Mic (q8 WASM ~41 MB)
   let pcmRec = null;
 
   async function stopWhisperRecording() {
@@ -1428,7 +1492,7 @@
     let mrBlob = null;
     if (st.mr && st.mr.state !== "inactive") {
       mrBlob = await new Promise((resolve) => {
-        const timer = setTimeout(() => resolve(st.mrChunks.length ? new Blob(st.mrChunks, { type: st.mr.mimeType || "audio/mp4" }) : null), 450);
+        const timer = setTimeout(() => resolve(st.mrChunks.length ? new Blob(st.mrChunks, { type: st.mr.mimeType || "audio/mp4" }) : null), 400);
         st.mr.onstop = () => {
           clearTimeout(timer);
           resolve(st.mrChunks.length ? new Blob(st.mrChunks, { type: st.mr.mimeType || "audio/mp4" }) : null);
@@ -1439,7 +1503,7 @@
     st.stream.getTracks().forEach(t => t.stop());
 
     try {
-      voiceStatus.textContent = "Processing recorded audio...";
+      voiceStatus.textContent = "Preparing audio...";
       let pcm16k = null;
       const totalPcm = st.chunks.reduce((acc, c) => acc + c.length, 0);
       if (totalPcm >= st.sampleRate * 0.25) {
@@ -1450,13 +1514,20 @@
         const decoded = await decodeAudioTo16k(await mrBlob.arrayBuffer());
         pcm16k = decoded.pcm16k;
       }
+      st.chunks.length = 0;
+      st.mrChunks.length = 0;
 
       if (!pcm16k || pcm16k.length < 4000) {
         throw new Error("No audio captured — tap 🎙️ Whisper, speak 1–2s+, then tap Stop Mic.");
       }
 
+      if (janusModel && typeof janusModel.dispose === "function") {
+        await janusModel.dispose().catch(() => {});
+        janusModel = null; janusProcessor = null;
+      }
+
       const asr = await ensureWhisper((pct, msg) => { voiceStatus.textContent = msg; });
-      voiceStatus.textContent = "Transcribing offline...";
+      voiceStatus.textContent = "Transcribing offline (q8 WASM)...";
       const out = await asr(pcm16k);
       const txt = (out?.text || "").trim();
       if (txt) {
@@ -1507,9 +1578,7 @@
           meterRaf = requestAnimationFrame(drawMeter);
         };
         meterRaf = requestAnimationFrame(drawMeter);
-      } catch (audioErr) {
-        console.warn("PCM capture warning:", audioErr);
-      }
+      } catch (audioErr) { console.warn("PCM capture warning:", audioErr); }
 
       let mr = null;
       const mrChunks = [];
