@@ -1,21 +1,4 @@
-ඔබ හඳුනාගත්ත ප්‍රශ්න 3 ම දැන් 100% පැහැදිලියි — ඒවා සියල්ලටම නිවැරදි Fix ටික දාලා **`v8.0`** සම්පූර්ණ Code එක හැදුවා:
 
-1. **`🎙️ Voice` එකෙන් සිංහල (`SI`) ඉවත් කළා + එක දිගට Record වෙන්න හැදුවා:**
-   * `EN / SI` Dropdown එක ඉවත් කර **`en-US` (English)** පමණක් තැබුවා.
-   * කලින් Code එකේ `continuous = false` තිබුණු නිසයි එක වචනයකින් නතර වුණේ! දැන් **`continuous = true` + Auto-Restart Loop** එකක් දැම්මා — ඒ නිසා ඔබ **`⏹ Stop Voice`** ඔබනකම්ම Pause වුණත් නොනවත්වා දිගටම Record වෙනවා!
-
-2. **ඇයි Whisper Download/Transcribe වෙද්දී `"Can't open this page"` ලෙස Crash වුණේ? (දෙයාකාරයකට Fix කළා):**
-   * **හේතුව 1 (151MB FP32 + WebGPU Crash):** කලින් Whisper Load වුණේ **`WebGPU + Full FP32 (~151 MB + විශාල GPU Shaders)`** විදියටයි — iPhone Safari/Chrome වල Tab Memory සීමාව පැනලා Jetsam Crash වුණේ ඒ නිසයි[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQEHSWzYQJOq2itoD-h83JBNeo4x9X7usPetcUI_Tn88n1AwVxstAd_B1F-Bi7eHSDXhor-69qT2NTZ_Epmj7isrmiUil3lYFS0KBARWoZKpY1pRObNzopkulDMTMbTrA3j_BCPrBQGZW7yJmYf5kX7_wxnaFEbQmiUrw86dZm0TTd2oq_EnVY7N)][[2](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQFhYOaU2p66KBs8YpfkD1b6CjcReM-ZPmr_ZbdVJ_7mAU3h8IRN27nbEn192n36_B2QIY0cuxikq9weU-bG-WuzFSyQU5hnxKh0_6H44awnGBj8oU-ffoT5j1w_f2ttI5HKdFX8uQUA7UcaPKNMTw%3D%3D)][[3](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQGXgLDUerPEJQxNADiVuX6hiQCZrNpuC4hVjVw8VNKOCGTnNp8G01RQS89qGBMT_ljvB8-GyobiQWhYxMUVbrFSFCP0C0Kmpv3XXENXCqFRz_0ZM7uYErKnXVI9tAYuy6AZRCHWflqjzsALJuLGYAP3HS6tgWTeCFyLGreXVChx5qmdY7GWfckYUva0OpF0Oy0ct4agUmzD61JqnMKJbti3DsoqVvpYQP6WayhWTwus_T6Bb6IPagNOqVjAtHRAOoNDBr2BxlkMQUlLxzbdC3fTX5eCx_aOP3zE6KhiP5zqSvSTfxyZcikfCcz5)]. දැන් **`onnx-community/whisper-tiny.en` (`dtype: "q8"`, `device: "wasm"` — මුළු Size එකම ~41 MB!)** ලෙස වෙනස් කළා[[1](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQEHSWzYQJOq2itoD-h83JBNeo4x9X7usPetcUI_Tn88n1AwVxstAd_B1F-Bi7eHSDXhor-69qT2NTZ_Epmj7isrmiUil3lYFS0KBARWoZKpY1pRObNzopkulDMTMbTrA3j_BCPrBQGZW7yJmYf5kX7_wxnaFEbQmiUrw86dZm0TTd2oq_EnVY7N)][[2](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQFhYOaU2p66KBs8YpfkD1b6CjcReM-ZPmr_ZbdVJ_7mAU3h8IRN27nbEn192n36_B2QIY0cuxikq9weU-bG-WuzFSyQU5hnxKh0_6H44awnGBj8oU-ffoT5j1w_f2ttI5HKdFX8uQUA7UcaPKNMTw%3D%3D)][[4](https://www.google.com/url?sa=E&q=https%3A%2F%2Fvertexaisearch.cloud.google.com%2Fgrounding-api-redirect%2FAUZIYQF9T_pYF2j1fIVN6zHG0WmG3Cv44qCU7aVSUelnNE_uhSfSqbNt8CpCMyjPYVq1c5_XX6Q2eH2U2pa-PbyuTlD5-YCNi_3ZUxum8NEG5xiKlRubx7tUBklACndUHGL1A5GyBJmzuYDC42cq6pKqI8zw19cbtz15QnJ7HlKqM8Y4T_zffSnHdjyFZQShnNQJwp_y6QZ6oPMK5bnCI1btnrKgNcUcgb4l)]!
-   * **හේතුව 2 (IndexedDB RAM Leak):** කලින් Cache size ගණන් කරන්න `getAll()` call කළාම Save වෙලා තියෙන 40–350 MB files සියල්ල ආපහු RAM එකට Load වෙලා Phone එක Crash වුණා! දැන් **IndexedDB v2 (`meta` store)** එකක් දාලා **0 MB RAM** වලින් Cache status බලන්න හැදුවා.
-   * *(උපදෙසක්: Whisper පළමු වර Download කරද්දී **`📦 Offline Models` Tab** එකෙන් Download කරගන්න — එවිට Chat model RAM එක නැති නිසා Crash වෙන්නෙම නැතුව Save වෙනවා!)*
-
----
-
-### සම්පූර්ණ Fixed `index.html` (`v8.0` වෙනස් නොකර)
-
-මෙය සම්පූර්ණයෙන් Copy කර GitHub හි `index.html` Replace කර **Commit** කරන්න:
-
-```html
 <!DOCTYPE html>
 <html lang="en">
 <head>
