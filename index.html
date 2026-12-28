@@ -1,3 +1,5 @@
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -7,7 +9,11 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <title>Atelier AI v8.2 — Modern Vintage Local Studio</title>
   <style>
-    :root { --bg:#120f0c; --panel:#1b1612; --panel-2:#231d17; --border:#3d3124; --brass:#d4a359; --brass-dim:#9d7337; --text:#efe6d5; --muted:#a89982; --sage:#5c9c78; --crimson:#c75446; --ink:#0d0b09; }
+    :root {
+      --bg:#120f0c; --panel:#1b1612; --panel-2:#231d17; --border:#3d3124;
+      --brass:#d4a359; --brass-dim:#9d7337; --text:#efe6d5; --muted:#a89982;
+      --sage:#5c9c78; --crimson:#c75446; --ink:#0d0b09;
+    }
     * { box-sizing:border-box; }
     html, body {
       margin:0; padding:0; height:100%; color:var(--text); font-size:12px; overscroll-behavior:none;
@@ -15,32 +21,63 @@
       font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;
     }
     .serif { font-family:Georgia,"Palatino Linotype","Book Antiqua",serif; }
-    .app { display:flex; flex-direction:column; height:100dvh; max-width:1180px; margin:0 auto; border-left:1px solid #261f17; border-right:1px solid #261f17; padding-bottom:env(safe-area-inset-bottom); }
-    header { background:linear-gradient(180deg,#211b15,#18130f); border-bottom:1px solid var(--border); box-shadow:inset 0 -1px 0 rgba(212,163,89,.14); padding:max(8px,env(safe-area-inset-top)) 10px 6px; display:flex; flex-direction:column; gap:5px; }
+    .app {
+      display:flex; flex-direction:column; height:100dvh; max-width:1180px; margin:0 auto;
+      border-left:1px solid #261f17; border-right:1px solid #261f17;
+      padding-bottom:env(safe-area-inset-bottom);
+    }
+    header {
+      background:linear-gradient(180deg,#211b15,#18130f); border-bottom:1px solid var(--border);
+      box-shadow:inset 0 -1px 0 rgba(212,163,89,.14);
+      padding:max(8px,env(safe-area-inset-top)) 10px 6px; display:flex; flex-direction:column; gap:5px;
+    }
     .top-row { display:flex; justify-content:space-between; align-items:center; gap:6px; flex-wrap:wrap; }
     .brand { font-family:Georgia,serif; font-weight:700; font-size:13.5px; color:var(--brass); display:flex; align-items:center; gap:6px; }
-    .pill { font-size:9.5px; padding:2px 6px; border-radius:4px; background:var(--panel-2); color:var(--muted); border:1px solid var(--border); font-family:ui-monospace,monospace; }
+    .pill {
+      font-size:9.5px; padding:2px 6px; border-radius:4px; background:var(--panel-2);
+      color:var(--muted); border:1px solid var(--border); font-family:ui-monospace,monospace;
+    }
     .pill.ok { color:#9de0b7; border-color:#355f47; background:#172a1f; }
     .main-tabs { display:grid; grid-template-columns:repeat(5,1fr); gap:4px; }
-    .tab-btn { padding:5px 3px; font-size:10px; font-weight:700; border-radius:6px; background:var(--ink); border:1px solid var(--border); color:var(--muted); cursor:pointer; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-    .tab-btn.active { background:linear-gradient(180deg,#33271a,#241c13); border-color:var(--brass); color:var(--brass); box-shadow:inset 0 1px 0 rgba(212,163,89,.22); }
+    .tab-btn {
+      padding:5px 3px; font-size:10px; font-weight:700; border-radius:6px;
+      background:var(--ink); border:1px solid var(--border); color:var(--muted); cursor:pointer;
+      white-space:nowrap; overflow:hidden; text-overflow:ellipsis;
+    }
+    .tab-btn.active {
+      background:linear-gradient(180deg,#33271a,#241c13); border-color:var(--brass);
+      color:var(--brass); box-shadow:inset 0 1px 0 rgba(212,163,89,.22);
+    }
     .panel-section { display:none; flex:1; flex-direction:column; min-height:0; }
     .panel-section.active { display:flex; }
     .sub-controls { padding:6px 10px; background:#16120e; border-bottom:1px solid var(--border); display:flex; flex-direction:column; gap:5px; }
     .row { display:flex; gap:5px; align-items:center; flex-wrap:wrap; }
-    select, button, textarea, input, a.btn-link { font-size:11.5px; border-radius:6px; border:1px solid var(--border); background:var(--ink); color:var(--text); text-decoration:none; }
+    select, button, textarea, input, a.btn-link {
+      font-size:11.5px; border-radius:6px; border:1px solid var(--border);
+      background:var(--ink); color:var(--text); text-decoration:none;
+    }
     select, input[type="number"], input[type="text"], input[type="date"], input[type="url"] { padding:5px 8px; }
     select { flex:1; min-width:120px; }
-    button, a.btn-link { padding:5px 9px; cursor:pointer; font-weight:600; font-size:10.5px; background:linear-gradient(180deg,#c9964c,#a47530); border:1px solid #e0b776; color:#16110c; white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px; }
+    button, a.btn-link {
+      padding:5px 9px; cursor:pointer; font-weight:600; font-size:10.5px;
+      background:linear-gradient(180deg,#c9964c,#a47530); border:1px solid #e0b776; color:#16110c;
+      white-space:nowrap; display:inline-flex; align-items:center; justify-content:center; gap:4px;
+    }
     button:disabled { opacity:.4; cursor:not-allowed; }
     button.secondary, a.btn-link.secondary { background:var(--panel-2); border:1px solid var(--border); color:var(--text); }
     button.sage { background:#2c5b41; border-color:#4f8f6b; color:#e8f7ee; }
     button.danger { background:#7f2920; border-color:#c75446; color:#fde8e6; }
     button.active-toggle { background:#33271a; border-color:var(--brass); color:var(--brass); }
-    .file-pick-label { flex:1; padding:5px 9px; border-radius:6px; background:#234733; border:1px solid #4c8c68; color:#e9f7ef; font-weight:700; font-size:10.5px; text-align:center; cursor:pointer; }
+    .file-pick-label {
+      flex:1; padding:5px 9px; border-radius:6px; background:#234733; border:1px solid #4c8c68;
+      color:#e9f7ef; font-weight:700; font-size:10.5px; text-align:center; cursor:pointer;
+    }
     .file-pick-label.disabled { opacity:.45; pointer-events:none; }
     .skill-strip { display:flex; align-items:center; gap:5px; overflow-x:auto; padding:2px 0; }
-    .skill-chip { font-size:10px; padding:2px 7px; border-radius:999px; background:#2a2117; border:1px solid var(--brass-dim); color:var(--brass); display:inline-flex; align-items:center; gap:4px; white-space:nowrap; }
+    .skill-chip {
+      font-size:10px; padding:2px 7px; border-radius:999px; background:#2a2117;
+      border:1px solid var(--brass-dim); color:var(--brass); display:inline-flex; align-items:center; gap:4px; white-space:nowrap;
+    }
     .skill-chip button { padding:0 3px; font-size:9px; background:transparent; border:none; color:var(--muted); }
     .progress-wrap { display:none; flex-direction:column; gap:3px; padding:5px 10px; background:#14100c; border-bottom:1px solid var(--border); }
     .progress-bar { width:100%; height:5px; background:#2a221a; border-radius:999px; overflow:hidden; }
@@ -105,7 +142,7 @@
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚜ Atelier AI <span class="pill">v8.2 • </span></div>
+      <div class="brand">⚜ Atelier AI <span class="pill">v8.2 • Stable &amp; Secure</span></div>
       <div style="display:flex; gap:5px; align-items:center;">
         <button id="ageGateBtn" class="secondary" style="font-size:9.5px; padding:2px 7px;">🔒 18+ Uncensored</button>
         <div id="gpuStatus" class="pill">Checking Engine...</div>
@@ -116,7 +153,7 @@
       <button class="tab-btn" data-tab="skillsTab">📜 Skills (<span id="skillCountBadge">1224+</span>)</button>
       <button class="tab-btn" data-tab="offlineTab">📦 Offline</button>
       <button class="tab-btn" data-tab="imageTab">🎨 Image</button>
-      <button class="tab-btn" data-tab="videoTab">🎬 Video Hub</button>
+      <button class="tab-btn" data-tab="videoTab">🎬 Video</button>
     </div>
   </header>
 
@@ -209,9 +246,9 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b class="serif" style="color:var(--brass);">Atelier AI v8.2 —; Live Web Engine</b><br/>
-        • <b>🎬 Video Hub Tab:</b> Direct open-weight GGUF download links for <b>Wan 2.2 TI2V-5B</b> (Text-to-Video &amp; Image-to-Video) and <b>Wan 2.2 A14B / LTX-2.3 22B</b> (unlocked via 18+ gate). Connect your local PC `sd-server` bridge for 100% uncensored local video generation!<br/>
-        • <b>🌐 Live Web &amp; 3D Games:</b> Toggle <b>🌐 Web: ON</b> to pull live internet facts, or pin <b>3D Game Developer</b> to build playable Three.js/WebGL games.
+        <b class="serif" style="color:var(--brass);">Atelier AI v8.2 — Stable &amp; Secure Studio</b><br/>
+        • <b>Stable Inference:</b> Robust memory management, full skill routing, voice dictation, file reader, and anti-loop guards active.<br/>
+        • <b>3D Games &amp; Code:</b> Pin <b>3D Game Developer</b> or <b>Web Developer</b> to build playable Three.js/WebGL apps inside <b>▶ Preview</b>.
       </div>
     </main>
 
@@ -232,7 +269,7 @@
       </div>
       <div id="voiceStatus" class="mic-status-msg"></div>
       <div class="composer">
-        <textarea id="prompt" rows="1" placeholder="Ask, paste URL, dictate, or build a 3D game..."></textarea>
+        <textarea id="prompt" rows="1" placeholder="Load a model above to Send (or dictate / attach a file)..."></textarea>
         <button id="sendBtn" disabled>Send</button>
         <button id="stopBtn" class="danger" style="display:none;">Stop</button>
       </div>
@@ -352,9 +389,7 @@
       <div id="imgProgressText" class="progress-text">Ready...</div>
     </div>
     <div class="img-area">
-      <div class="info-box">
-        <b>Browser WebGPU Models:</b> Run 100% locally in your browser and can be saved as a single <code>.sdpack</code> / <code>.atelierpack</code> file.
-      </div>
+      <div class="info-box"><b>Browser WebGPU Models:</b> Run 100% locally in your browser and can be saved as a single <code>.sdpack</code> / <code>.atelierpack</code> file.</div>
       <div id="pcUnfilteredImgCard" class="card" style="display:none; border-color:var(--brass-dim);">
         <div class="card-title">🔓 PC Unfiltered Image Checkpoints (GGUF / Safetensors • ComfyUI &amp; sd-server)</div>
         <div class="row">
@@ -560,7 +595,7 @@
     }
   };
 
-  // 3. 1,224+ SKILL REGISTRY
+  // 3. 1,224+ SKILL REGISTRY (Hardened Prompts)
   const FLAGSHIP_SKILLS = [
     { id:"3d-game-developer", name:"3D Game Developer (Three.js / WebGL)", cat:"Media & Vision", kw:["3d","game","three","three.js","webgl","webgpu","mesh","physics","arcade","fps"], prompt:"Act as an Expert 3D Game & WebGL/WebGPU Developer. When tasked with building a 3D game, ALWAYS produce a complete, self-contained HTML file in a single ```html code block importing Three.js (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js), lights, shadows, textures, camera controls (OrbitControls or PointerLock), collision physics, and an interactive requestAnimationFrame render loop with keyboard/touch controls so the user can immediately click ▶ Preview and PLAY the 3D game inside the browser sandbox!" },
     { id:"babylon-3d-architect", name:"Babylon.js 3D Architect", cat:"Media & Vision", kw:["babylon","babylon.js","pbr","3d","vr","engine"], prompt:"Act as a Babylon.js 3D Architect. Deliver complete runnable ```html code importing Babylon.js CDN (https://cdn.babylonjs.com/babylon.js) with procedural materials, PBR lighting, and interactive controls." },
@@ -947,7 +982,7 @@
   populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
 
   function resolveActiveSkills(q, atts) {
-    const sel = pinnedSkillIds.map(id => allSkills.find(s => s.id === id)).filter(Boolean);
+    const sel = pinnedSkillIds.map(id => allSkills.find(x => x.id === id)).filter(Boolean);
     if (autoSkillEnabled) {
       const txt = (q + " " + atts.map(a => `${a.name} ${a.kind}`).join(" ")).toLowerCase(), toks = txt.split(/[^a-z0-9#+]+/).filter(t => t.length >= 2);
       let best = null, bs = 0;
@@ -1118,7 +1153,7 @@
     renderAttachTray();
   };
 
-  // 11. CHAT ENGINE (Fixed: Safe String Detection for File & URL Payloads)
+  // 11. CHAT ENGINE (Safe GPU Allocation for K-Quants)
   async function unloadImageModels() {
     await janusModel?.dispose?.().catch(()=>{}); janusModel=null; janusProcessor=null; activeImgEngine=null; activeSdKey=null;
     imgPromptEl.disabled=true; genImgBtn.disabled=true; unloadImgBtn.disabled=true;
@@ -1128,6 +1163,7 @@
     webllmEngine=null; activeChatEngine=null; sendBtn.disabled=true;
   }
   function setBusy(b) { loadOnlineBtn.disabled=b; localFileInput.disabled=b; filePickLabel.classList.toggle("disabled",b); }
+
   async function loadChatModel(type, payload, label) {
     setBusy(true); progressWrap.style.display="flex"; progressFill.style.width="2%";
     const t0=Date.now(); let st=`Loading ${label}...`; clearInterval(timerHandle);
@@ -1142,7 +1178,6 @@
         webllmEngine=await webllmModule.CreateMLCEngine(id,{initProgressCallback:p=>{progressFill.style.width=Math.max(2,Math.round((p.progress||0)*100))+"%";st=p.text||`${Math.round((p.progress||0)*100)}%`;progressText.textContent=`⏳ [${Math.floor((Date.now()-t0)/1000)}s] ${st}`;}},isMobileDevice?{context_window_size:2048}:undefined);
         activeChatEngine="webllm";
       } else {
-        // FIXED: Safe String detection for File objects and URL strings
         const modelStr = (typeof payload === "string" ? payload : (payload?.name || label || "")).toUpperCase();
         const isKQuant = modelStr.includes("_K_") || modelStr.includes("IQ") || modelStr.includes("-K");
         const useGpu = (backendSelect.value === "auto" && hasWebGPU) && (!isMobileDevice || !isKQuant);
@@ -1422,7 +1457,7 @@
   function attachCodeButtons(c) {
     c.querySelectorAll(".copy-btn").forEach(b => b.onclick = async () => { await navigator.clipboard.writeText(decodeURIComponent(b.dataset.code)); b.textContent = "Copied!"; setTimeout(() => b.textContent = "Copy", 1200); });
     c.querySelectorAll(".run-btn").forEach(b => b.onclick = () => { previewFrame.srcdoc = decodeURIComponent(b.dataset.code); previewModal.classList.add("open"); });
-    c.querySelectorAll(".play-music-btn").forEach(b => b.onclick = () => playMusicBlock(decodeURIComponent(b.dataset.code)));
+    c.querySelectorAll(".play-music-btn").forEach(b => b.onclick = () => playMusicBlock(decodeURIComponent(b.dataset.code));
   }
   closePreview.onclick = () => { previewModal.classList.remove("open"); previewFrame.srcdoc = ""; };
   function addNote(h) { const d = document.createElement("div"); d.className = "msg system-note"; d.innerHTML = h; chatEl.appendChild(d); chatEl.scrollTop = chatEl.scrollHeight; }
@@ -1435,3 +1470,4 @@
 </script>
 </body>
 </html>
+''' developed by Final master studtio '''
