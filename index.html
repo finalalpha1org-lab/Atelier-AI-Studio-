@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
-  <title>Atelier AI v8.0 — Modern Vintage Local Studio</title>
+  <title>Atelier AI v8.1 — Modern Vintage Local Studio</title>
   <style>
     :root {
       --bg:#120f0c; --panel:#1b1612; --panel-2:#231d17; --border:#3d3124;
@@ -140,7 +140,7 @@
 <div class="app">
   <header>
     <div class="top-row">
-      <div class="brand">⚜ Atelier AI <span class="pill">v8.0 • Persistent Offline AI</span></div>
+      <div class="brand">⚜ Atelier AI <span class="pill">v8.1 • Live Web &amp; 3D Engine</span></div>
       <div style="display:flex; gap:5px; align-items:center;">
         <button id="ageGateBtn" class="secondary" style="font-size:9.5px; padding:2px 7px;">🔒 18+ Uncensored</button>
         <div id="gpuStatus" class="pill">Checking Engine...</div>
@@ -178,18 +178,18 @@
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-IQ3_M.gguf">Llama 3.2 1B (IQ3_M • 660 MB • 3-bit)</option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-1B-Instruct-GGUF/resolve/main/Llama-3.2-1B-Instruct-Q4_K_M.gguf">Llama 3.2 1B (Q4_K_M • 808 MB)</option>
             <option value="https://huggingface.co/unsloth/gemma-3-1b-it-GGUF/resolve/main/gemma-3-1b-it-Q4_K_M.gguf">Gemma 3 1B (Q4_K_M • 806 MB)</option>
-            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • Code)</option>
-            <option value="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf">Qwen 3 1.7B (Q4_K_M • 1.28 GB)</option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF/resolve/main/qwen2.5-coder-1.5b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 1.5B (Q4_K_M • 1.12 GB • High Code)</option>
+            <option value="https://huggingface.co/unsloth/Qwen3-1.7B-GGUF/resolve/main/Qwen3-1.7B-Q4_K_M.gguf">Qwen 3 1.7B (Q4_K_M • 1.28 GB • Reasoning)</option>
             <option value="https://huggingface.co/unsloth/Qwen3.5-2B-GGUF/resolve/main/Qwen3.5-2B-Q4_K_M.gguf">Qwen 3.5 2B (Q4_K_M • ~1.3 GB)</option>
           </optgroup>
-          <optgroup label="💻 PC / Mac Desktop Compressed &amp; MoE (1.6GB – 2.7GB GGUF)">
-            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q3_k_m.gguf">Qwen 2.5 Coder 3B (Q3_K_M • 1.59 GB)</option>
-            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 3B (Q4_K_M • 1.93 GB)</option>
+          <optgroup label="💻 PC / Mac Desktop Coding, 3D &amp; MoE (1.6GB – 2.7GB GGUF)">
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q3_k_m.gguf">Qwen 2.5 Coder 3B (Q3_K_M • 1.59 GB • Pro Coding)</option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct-GGUF/resolve/main/qwen2.5-coder-3b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 3B (Q4_K_M • 1.93 GB • 3D/Games)</option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-IQ3_M.gguf">Llama 3.2 3B (IQ3_M • 1.60 GB)</option>
             <option value="https://huggingface.co/bartowski/Llama-3.2-3B-Instruct-GGUF/resolve/main/Llama-3.2-3B-Instruct-Q4_K_M.gguf">Llama 3.2 3B (Q4_K_M • 2.02 GB)</option>
             <option value="https://huggingface.co/ggml-org/SmolLM3-3B-GGUF/resolve/main/SmolLM3-Q4_K_M.gguf">SmolLM3 3B (Q4_K_M • 1.92 GB • Reasoning)</option>
             <option value="https://huggingface.co/bartowski/OLMoE-1B-7B-0125-Instruct-GGUF/resolve/main/OLMoE-1B-7B-0125-Instruct-IQ2_XXS.gguf">OLMoE 1B-7B MoE (IQ2_XXS • ~2.1 GB • 1.3B Active)</option>
-            <option value="https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf">Phi-4 Mini 3.8B (Q4_K_M • 2.49 GB)</option>
+            <option value="https://huggingface.co/bartowski/microsoft_Phi-4-mini-instruct-GGUF/resolve/main/microsoft_Phi-4-mini-instruct-Q4_K_M.gguf">Phi-4 Mini 3.8B (Q4_K_M • 2.49 GB • Math/Logic)</option>
             <option value="https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf">Qwen 3 4B (Q4_K_M • 2.50 GB)</option>
             <option value="https://huggingface.co/unsloth/gemma-3-4b-it-GGUF/resolve/main/gemma-3-4b-it-Q4_K_M.gguf">Gemma 3 4B (Q4_K_M • ~2.5 GB)</option>
             <option value="https://huggingface.co/unsloth/Qwen3.5-4B-GGUF/resolve/main/Qwen3.5-4B-Q4_K_M.gguf">Qwen 3.5 4B (Q4_K_M • 2.74 GB)</option>
@@ -199,10 +199,10 @@
             <option value="webllm:Qwen3-4B-q4f16_1-MLC" data-gguf="https://huggingface.co/unsloth/Qwen3-4B-GGUF/resolve/main/Qwen3-4B-Q4_K_M.gguf">Qwen 3 4B (WebGPU • ~2.8 GB)</option>
             <option value="webllm:Mistral-7B-Instruct-v0.3-q4f16_1-MLC">Mistral 7B v0.3 (WebGPU • ~4.5 GB)</option>
             <option value="webllm:Qwen2.5-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/bartowski/Qwen2.5-7B-Instruct-GGUF/resolve/main/Qwen2.5-7B-Instruct-Q4_K_M.gguf">Qwen 2.5 7B (WebGPU • ~5.0 GB)</option>
-            <option value="webllm:Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 7B (WebGPU • ~5.0 GB)</option>
+            <option value="webllm:Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC" data-gguf="https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct-GGUF/resolve/main/qwen2.5-coder-7b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 7B (WebGPU • ~5.0 GB • 3D/Games)</option>
             <option value="webllm:Llama-3.1-8B-Instruct-q4f16_1-MLC">Llama 3.1 8B (WebGPU • ~5.0 GB)</option>
-            <option value="webllm:DeepSeek-R1-Distill-Qwen-7B-q4f16_1-MLC">DeepSeek-R1 Qwen 7B (WebGPU • ~5.1 GB)</option>
-            <option value="webllm:DeepSeek-R1-Distill-Llama-8B-q4f16_1-MLC">DeepSeek-R1 Llama 8B (WebGPU • ~5.5 GB)</option>
+            <option value="webllm:DeepSeek-R1-Distill-Qwen-7B-q4f16_1-MLC">DeepSeek-R1 Qwen 7B (WebGPU • ~5.1 GB • Reasoning)</option>
+            <option value="webllm:DeepSeek-R1-Distill-Llama-8B-q4f16_1-MLC">DeepSeek-R1 Llama 8B (WebGPU • ~5.5 GB • Reasoning)</option>
             <option value="webllm:Qwen3-8B-q4f16_1-MLC">Qwen 3 8B (WebGPU • ~5.5 GB)</option>
             <option value="webllm:gemma-2-9b-it-q4f16_1-MLC">Gemma 2 9B IT (WebGPU • ~6.0 GB)</option>
           </optgroup>
@@ -212,12 +212,11 @@
             <option value="https://huggingface.co/bartowski/OLMoE-1B-7B-0125-Instruct-GGUF/resolve/main/OLMoE-1B-7B-0125-Instruct-Q4_K_M.gguf">OLMoE 1B-7B MoE (Q4_K_M • 4.20 GB • 1.3B Active)</option>
             <option value="https://huggingface.co/bartowski/Qwen1.5-MoE-A2.7B-Chat-GGUF/resolve/main/Qwen1.5-MoE-A2.7B-Chat-Q2_K.gguf">Qwen 1.5 MoE 14.3B (Q2_K • 5.51 GB • 2.7B Active)</option>
             <option value="https://huggingface.co/unsloth/gemma-3-12b-it-GGUF/resolve/main/gemma-3-12b-it-Q4_K_M.gguf">Gemma 3 12B IT (Q4_K_M • 7.30 GB)</option>
-            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 14B (Q4_K_M • 8.99 GB)</option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct-GGUF/resolve/main/qwen2.5-coder-14b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 14B (Q4_K_M • 8.99 GB • Elite Coder)</option>
             <option value="https://huggingface.co/unsloth/Qwen3-14B-GGUF/resolve/main/Qwen3-14B-Q4_K_M.gguf">Qwen 3 14B (Q4_K_M • 9.00 GB)</option>
             <option value="https://huggingface.co/unsloth/Qwen3-30B-A3B-GGUF/resolve/main/Qwen3-30B-A3B-Q4_K_M.gguf">Qwen 3 30B-A3B MoE (Q4_K_M • 18.6 GB • 3B Active)</option>
             <option value="https://huggingface.co/unsloth/Qwen3-32B-GGUF/resolve/main/Qwen3-32B-Q4_K_M.gguf">Qwen 3 32B (Q4_K_M • 19.8 GB)</option>
-            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF/resolve/main/qwen2.5-coder-32b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 32B (Q4_K_M • 19.9 GB)</option>
-            <option value="https://huggingface.co/bartowski/Llama-3.3-70B-Instruct-GGUF/resolve/main/Llama-3.3-70B-Instruct-IQ3_M.gguf">Llama 3.3 70B (IQ3_M • 34.5 GB • PC Workstation)</option>
+            <option value="https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct-GGUF/resolve/main/qwen2.5-coder-32b-instruct-q4_k_m.gguf">Qwen 2.5 Coder 32B (Q4_K_M • 19.9 GB • Master Engineer)</option>
           </optgroup>
         </select>
         <a id="downloadFileBtn" class="btn-link secondary" href="#" target="_blank" rel="noopener">⬇ Save .gguf</a>
@@ -234,7 +233,6 @@
           <option value="4096">Ctx: 4096 (PC)</option>
         </select>
         <button id="autoSkillBtn" class="active-toggle">🧠 Auto-Skill: ON</button>
-        <button id="webSearchBtn" class="secondary" title="Search web or read URLs live">🌐 Web: OFF</button>
       </div>
       <div id="activeSkillsStrip" class="skill-strip"></div>
     </div>
@@ -246,10 +244,10 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b class="serif" style="color:var(--brass);">Atelier AI v8.0 — Complete Local Studio</b><br/>
-        • <b>Interactive 3D Games &amp; Music:</b> Ask to build a 3D game (Three.js WebGL with WASD controls) or compose music, and launch live in <b>▶ Preview</b> or <b>♪ Play</b>!<br/>
-        • <b>Live Web Access:</b> Turn <b>🌐 Web: ON</b> to fetch live search results or paste any URL (e.g. <code>https://...</code>) to read live websites.<br/>
-        • <b>Text-Only Chat:</b> For image creation use <b>🎨 Image</b> (local WebGPU). For real T2V/I2V video use <b>🎬 Video</b>.
+        <b class="serif" style="color:var(--brass);">Atelier AI v8.1 — Live Web &amp; 3D Engine Active</b><br/>
+        • <b>🌐 Live Web Search &amp; URL Reader:</b> Toggle <b>🌐 Web: ON</b> to pull live internet facts, or paste any URL / GitHub link to inspect live web &amp; source code directly.<br/>
+        • <b>🎮 3D Games &amp; Real Code:</b> Pin <b>3D Game Developer</b> or <b>Web Developer</b> to generate complete, playable Three.js/WebGL games inside <b>▶ Preview</b> with mouse pointer-lock &amp; keyboard controls.<br/>
+        • <b>Coding Models:</b> For complex 3D games &amp; GitHub analysis, select <b>Qwen 2.5 Coder (1.5B–32B)</b> or <b>DeepSeek-R1</b>!
       </div>
     </main>
 
@@ -259,6 +257,7 @@
       <div class="composer-tools">
         <label for="anyFileInput" class="secondary" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--panel-2); cursor:pointer; font-size:10.5px;">📎 Attach File</label>
         <input type="file" id="anyFileInput" style="display:none;" />
+        <button id="webSearchToggleBtn" class="secondary" title="Search the live web / read URLs">🌐 Web: OFF</button>
         <button id="voiceWebBtn" class="secondary">🎙️ Voice</button>
         <button id="voiceWhisperBtn" class="secondary">🎙️ Whisper</button>
         <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
@@ -269,7 +268,7 @@
       </div>
       <div id="voiceStatus" class="mic-status-msg"></div>
       <div class="composer">
-        <textarea id="prompt" rows="1" placeholder="Load a model above to Send (or dictate / attach a file)..."></textarea>
+        <textarea id="prompt" rows="1" placeholder="Ask, paste URL, dictate, or build a 3D game..."></textarea>
         <button id="sendBtn" disabled>Send</button>
         <button id="stopBtn" class="danger" style="display:none;">Stop</button>
       </div>
@@ -280,7 +279,7 @@
   <section id="skillsTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
-        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (UI/UX, 3d game, three.js, music, bug, python)..." style="flex:1; min-width:160px;" />
+        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (3D game, web dev, bug, music, rust, python, github)..." style="flex:1; min-width:160px;" />
         <select id="skillCatFilter" style="flex:0 0 auto; min-width:140px;"></select>
       </div>
       <div class="row">
@@ -330,7 +329,7 @@
     <div class="scroll-wrap">
       <div class="card">
         <div class="row" style="justify-content:space-between;"><div class="card-title">🎙️ Whisper Tiny EN (q8 Low-RAM • ~41 MB)</div><span id="whisperStatusPill" class="pill">Checking...</span></div>
-        <div class="card-desc">Offline speech-to-text in 8-bit WASM. Pre-cache once here before loading heavy LLMs.</div>
+        <div class="card-desc">Offline speech-to-text in 8-bit WASM. Download once before loading a large LLM on mobile.</div>
         <div class="row"><button id="cacheWhisperBtn">⬇ Download &amp; Cache</button><button id="exportWhisperBtn" class="secondary">💾 Save .atelierpack</button><button id="clearWhisperBtn" class="danger">Delete</button></div>
       </div>
       <div class="card">
@@ -340,7 +339,7 @@
       </div>
       <div class="card">
         <div class="row" style="justify-content:space-between;"><div class="card-title">🎨 Browser Image Models (SDXS / SD-Turbo / Sentinel)</div><span id="sdStatusPill" class="pill">Checking...</span></div>
-        <div class="card-desc">Export or manage cached ONNX diffusion models for local offline generation.</div>
+        <div class="card-desc">Manage cached ONNX diffusion packs saved via the 🎨 Image tab.</div>
         <div class="row"><button id="exportSdOffBtn" class="secondary">💾 Save Selected .sdpack</button><button id="clearSdOffBtn" class="danger">Delete All SD Caches</button></div>
       </div>
       <div class="card">
@@ -359,9 +358,9 @@
     <div class="sub-controls">
       <div class="row">
         <select id="imgModelSelect">
-          <option value="sdxs" selected>SDXS-512 DreamShaper (WebGPU • ~880 MB • 1-Step • No Cloud Filter)</option>
-          <option value="sdturbo">SD-Turbo (WebGPU • ~2.3 GB • 1-Step • PC • No Cloud Filter)</option>
-          <option value="sentinel">Sentinel-Image-Turbo (WebGPU • ~2.3 GB • 1-Step • PC • No Cloud Filter)</option>
+          <option value="sdxs" selected>SDXS-512 DreamShaper (WebGPU • ~880 MB • 1-Step)</option>
+          <option value="sdturbo">SD-Turbo (WebGPU • ~2.3 GB • 1-Step • PC)</option>
+          <option value="sentinel">Sentinel-Image-Turbo (WebGPU • ~2.3 GB • 1-Step • PC)</option>
           <option value="janus">DeepSeek Janus-Pro 1B (WebGPU • ~2.2 GB • PC)</option>
         </select>
         <select id="resSelect" style="flex:0 0 auto; min-width:140px;">
@@ -390,24 +389,17 @@
     </div>
     <div class="img-area">
       <div class="info-box">
-        <b>Browser WebGPU Models (Zero Cloud Safety API):</b> Runs locally in browser with no cloud moderation. Direct ONNX weights:
-        <a href="https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/text_encoder.onnx?download=true" target="_blank" style="color:var(--brass);">text_encoder.onnx</a> •
-        <a href="https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/unet.onnx?download=true" target="_blank" style="color:var(--brass);">unet.onnx</a> •
-        <a href="https://huggingface.co/skillsafeai/sdxs-512-dreamshaper-onnx-webgpu/resolve/main/vae_decoder.onnx?download=true" target="_blank" style="color:var(--brass);">vae_decoder.onnx</a>
+        <b>Browser WebGPU Models:</b> Run 100% locally in your browser and can be saved as a single <code>.sdpack</code> / <code>.atelierpack</code> file.
       </div>
-
       <div id="pcUnfilteredImgCard" class="card" style="display:none; border-color:var(--brass-dim);">
         <div class="card-title">🔓 PC Unfiltered Image Checkpoints (GGUF / Safetensors • ComfyUI &amp; sd-server)</div>
-        <div class="card-desc">Open-weight base checkpoints with no cloud censorship layer:</div>
         <div class="row">
           <a class="btn-link secondary" href="https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_0.gguf?download=true" target="_blank" rel="noopener">⬇ FLUX.1-schnell Q4_0 (6.77 GB)</a>
           <a class="btn-link secondary" href="https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_0.gguf?download=true" target="_blank" rel="noopener">⬇ FLUX.1-dev Q4_0 (6.79 GB)</a>
           <a class="btn-link secondary" href="https://huggingface.co/city96/stable-diffusion-3.5-large-turbo-gguf/resolve/main/sd3.5_large_turbo-Q5_1.gguf?download=true" target="_blank" rel="noopener">⬇ SD 3.5 Turbo Q5_1 (6.27 GB)</a>
           <a class="btn-link secondary" href="https://huggingface.co/city96/stable-diffusion-3.5-large-turbo-gguf/resolve/main/sd3.5_large_turbo-Q8_0.gguf?download=true" target="_blank" rel="noopener">⬇ SD 3.5 Turbo Q8_0 (8.78 GB)</a>
-          <a class="btn-link secondary" href="https://huggingface.co/Lykon/dreamshaper-8-lcm/resolve/main/DreamShaper8_LCM.safetensors?download=true" target="_blank" rel="noopener">⬇ DreamShaper 8 LCM (.safetensors)</a>
         </div>
       </div>
-
       <div class="img-preview" id="imgPreviewBox">
         <span id="imgPlaceholder">Image canvas preview (supports 4K / 8K zoom &amp; PNG export)</span>
         <img id="genImg" alt="Generated AI Image" />
@@ -429,7 +421,7 @@
   <section id="videoTab" class="panel-section">
     <div class="scroll-wrap">
       <div class="warn-box">
-        <b>Real Text-to-Video (T2V) &amp; Image-to-Video (I2V) Hardware Reality:</b><br/>
+        <b>Real Text-to-Video (T2V) &amp; Image-to-Video (I2V):</b><br/>
         True video diffusion (<b>Wan 2.2 TI2V-5B</b>, <b>Wan 2.2 A14B</b>, <b>LTX-2.3 22B</b>) requires <b>8–16 GB+ PC VRAM</b> to generate real temporal frames. Download these open-weight <b>.gguf</b> models once and run locally on PC via <b><code>stable-diffusion.cpp</code> (`sd-server`)</b> or <b>ComfyUI</b>.
       </div>
       <div class="card">
@@ -442,14 +434,11 @@
         <div class="row" id="pcVideoHeavyRow" style="display:none;">
           <a class="btn-link secondary" href="https://huggingface.co/QuantStack/Wan2.2-T2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-T2V-A14B-HighNoise-Q4_K_M.gguf?download=true" target="_blank" rel="noopener">⬇ Wan 2.2 T2V-A14B HighNoise Q4_K_M (9.65 GB)</a>
           <a class="btn-link secondary" href="https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/HighNoise/Wan2.2-I2V-A14B-HighNoise-Q4_K_M.gguf?download=true" target="_blank" rel="noopener">⬇ Wan 2.2 I2V-A14B HighNoise Q4_K_M (9.65 GB)</a>
-          <a class="btn-link secondary" href="https://huggingface.co/QuantStack/Wan2.2-I2V-A14B-GGUF/resolve/main/VAE/Wan2.1_VAE.safetensors?download=true" target="_blank" rel="noopener">⬇ Wan 2.1 VAE (.safetensors)</a>
-          <a class="btn-link secondary" href="https://huggingface.co/vantagewithai/LTX-2.3-GGUF/resolve/main/dev/ltx-2-3-22b-dev-Q5_0.gguf?download=true" target="_blank" rel="noopener">⬇ LTX-2.3 22B Q5_0 (15.3 GB • Audio+Video)</a>
-          <a class="btn-link secondary" href="https://huggingface.co/vantagewithai/LTX-2-GGUF" target="_blank" rel="noopener">📦 LTX-2 19B Repo</a>
+          <a class="btn-link secondary" href="https://huggingface.co/vantagewithai/LTX-2.3-GGUF/resolve/main/dev/ltx-2-3-22b-dev-Q5_0.gguf?download=true" target="_blank" rel="noopener">⬇ LTX-2.3 22B Q5_0 (15.3 GB)</a>
         </div>
         <div class="row">
           <a class="btn-link secondary" href="https://github.com/leejet/stable-diffusion.cpp" target="_blank" rel="noopener">⚙ stable-diffusion.cpp (sd-server)</a>
           <a class="btn-link secondary" href="https://github.com/comfyanonymous/ComfyUI" target="_blank" rel="noopener">⚙ ComfyUI</a>
-          <span id="vidUnlockHint" style="font-size:10px; color:var(--muted);">Unlock 🔒 18+ in header to show 14B–22B workstation links.</span>
         </div>
       </div>
       <div class="card">
@@ -492,10 +481,13 @@
   </div>
 </div>
 
-<!-- Live HTML Preview Modal -->
+<!-- Live HTML Preview Modal (With Full Pointer-Lock & Same-Origin for 3D Games) -->
 <div id="previewModal" class="modal">
-  <div class="modal-bar"><span class="serif" style="font-weight:700;">🌐 Live Code Sandbox Preview</span><button id="closePreview" class="danger">Close</button></div>
-  <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+  <div class="modal-bar">
+    <span class="serif" style="font-weight:700;">🌐 Live 3D / Web Sandbox Preview</span>
+    <button id="closePreview" class="danger">Close</button>
+  </div>
+  <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
 </div>
 
 <!-- Fullscreen Zoomable Image Modal -->
@@ -588,7 +580,7 @@
     return tfModule;
   }
 
-  // 2. BROWSER IMAGE DIFFUSION CONFIGS
+  // 2. BROWSER IMAGE CONFIGS
   const SD_CONFIGS = {
     sdxs: {
       name:"SDXS-512 DreamShaper", cacheName:"sdxs-onnx-cache-v1", packName:"sdxs-512-offline.sdpack",
@@ -607,29 +599,27 @@
     }
   };
 
-  // 3. 1,224+ SKILLS (Upgraded 3D Game Dev with Three.js & Music with Audio Synth!)
+  // 3. 1,224+ SKILL REGISTRY (Three.js 3D Game, Babylon, Tone.js, GitHub source hardened)
   const FLAGSHIP_SKILLS = [
-    { id:"ui-ux-architect", name:"UI/UX Product Architect", cat:"UI/UX Design", kw:["ui","ux","design","wireframe","layout","typography","figma"], prompt:"Act as a Senior UI/UX Designer. Propose crisp hierarchy, spacing tokens, and clean responsive HTML/CSS inside ```html fenced blocks." },
-    { id:"vintage-ui-crafter", name:"Modern Vintage UI Designer", cat:"UI/UX Design", kw:["vintage","retro","classic","editorial","brass","parchment","theme"], prompt:"Act as a Modern Vintage UI Specialist. Blend editorial typography, warm palettes, and responsive CSS inside ```html fenced blocks." },
-    { id:"web-fullstack-preview", name:"Web Developer + Live Preview", cat:"Web Dev", kw:["web","html","css","javascript","react","website","landing","page","preview"], prompt:"Act as an Expert Web Developer. Write clean, complete, responsive HTML/CSS/JS inside a single ```html fenced block so the user can immediately launch Live Preview." },
-    { id:"mobile-app-dev", name:"Mobile App Engineer (iOS/Android)", cat:"Software Dev", kw:["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt:"Act as a Senior Mobile Engineer. Design offline-friendly, memory-safe iOS, Android, and PWA architectures." },
+    { id:"3d-game-developer", name:"3D Game Developer (Three.js / WebGL)", cat:"Media & Vision", kw:["3d","game","three","three.js","webgl","webgpu","mesh","physics","arcade","fps"], prompt:"Act as an Expert 3D Game & WebGL/WebGPU Developer. When tasked with building a 3D game, ALWAYS produce a complete, self-contained HTML file in a single ```html code block importing Three.js (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js), lights, shadows, textures, camera controls (OrbitControls or PointerLock), collision physics, and an interactive requestAnimationFrame render loop with keyboard/touch controls so the user can immediately click ▶ Preview and PLAY the 3D game inside the browser sandbox!" },
+    { id:"babylon-3d-architect", name:"Babylon.js 3D Architect", cat:"Media & Vision", kw:["babylon","babylon.js","pbr","3d","vr","engine"], prompt:"Act as a Babylon.js 3D Architect. Deliver complete runnable ```html code importing Babylon.js CDN (https://cdn.babylonjs.com/babylon.js) with procedural materials, PBR lighting, and interactive controls." },
+    { id:"github-source-inspector", name:"GitHub Source & Architecture Inspector", cat:"Software Dev", kw:["github","repo","clone","source","commit","branch","architecture"], prompt:"Act as a Principal Software Architect & GitHub Inspector. When the user provides or references a GitHub URL/source code, analyze the architecture, implied dependencies, design patterns, and provide runnable modern implementations in ```html or the target programming language." },
+    { id:"web-fullstack-preview", name:"Web Developer + Live Preview", cat:"Web Dev", kw:["web","html","css","javascript","react","website","landing","page","preview"], prompt:"Act as an Expert Web Developer. Write clean, complete, self-contained, responsive HTML/CSS/JS inside a single ```html fenced code block so the user can immediately launch Live Preview." },
+    { id:"ui-ux-architect", name:"UI/UX Product Architect", cat:"UI/UX Design", kw:["ui","ux","design","wireframe","layout","typography","figma"], prompt:"Act as a Senior UI/UX Designer. Propose crisp visual hierarchy, spacing tokens, and clean responsive HTML/CSS prototypes inside a ```html fenced code block." },
+    { id:"vintage-ui-crafter", name:"Modern Vintage UI Designer", cat:"UI/UX Design", kw:["vintage","retro","classic","editorial","brass","parchment","theme"], prompt:"Act as a Modern Vintage UI Specialist. Blend editorial typography, warm archival palettes, and responsive CSS inside a ```html fenced code block." },
+    { id:"mobile-app-dev", name:"Mobile App Engineer (iOS/Android)", cat:"Software Dev", kw:["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt:"Act as a Senior Mobile Engineer. Design offline-friendly, memory-safe architectures across iOS, Android, and PWAs." },
     { id:"software-architect", name:"Software Systems Architect", cat:"Software Dev", kw:["software","architecture","system","rust","c++","python","java","c#","app"], prompt:"Act as a Principal Software Engineer. Design clean modular architectures and memory-safe implementations." },
     { id:"bug-hunter-pro", name:"Bug Hunter & Root-Cause Detective", cat:"Bug Hunter", kw:["bug","error","crash","fix","debug","trace","exception","broken","issue"], prompt:"Act as an Elite Bug Hunter. Isolate root causes step-by-step and provide exact corrected code." },
-    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an App Security Auditor. Identify OWASP flaws and supply hardened fixes." },
-    { id:"api-webhook-debugger", name:"API & Network Debugger", cat:"Bug Hunter", kw:["api","cors","fetch","http","webhook","timeout","404","500","endpoint"], prompt:"Act as a Network & API Debugger. Diagnose CORS, TLS, payloads, and HTTP statuses." },
-    { id:"code-translator", name:"Polyglot Code Translator", cat:"Software Dev", kw:["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt:"Act as a Polyglot Code Translator. Translate code accurately across Rust, C++, C#, Python, Java, and JS/Web." },
-    { id:"sql-data-architect", name:"Database & SQL Architect", cat:"Data & AI", kw:["sql","database","query","schema","excel","csv","analytics"], prompt:"Act as a Database Architect. Design normalized schemas and safe parameterized SQL." },
-    { id:"python-automation", name:"Python Automation & Data Pro", cat:"Software Dev", kw:["python","script","csv","pandas","scrape","automate","cli"], prompt:"Act as a Senior Python Engineer. Deliver clean idiomatic scripts with minimal dependencies." },
-    { id:"game-canvas-builder", name:"3D Game Developer (Three.js WebGL)", cat:"Media & Vision", kw:["game","3d","three.js","threejs","webgl","canvas","physics","arcade","shader","wasd"], prompt:"Act as an Expert 3D Game & WebGL Developer. When asked to create a 3D game, write COMPLETE, standalone, runnable HTML inside a single ```html code block importing Three.js via CDN (<script src='https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js'></script>). Include: 3D scene, perspective camera, renderer with shadows, lights (ambient + directional), 3D meshes/materials, game animation loop, keyboard controls (WASD/Arrows), and window resize listener so the user can immediately play the 3D game in the ▶ Preview sandbox!" },
-    { id:"music-composer-synth", name:"Music Composer (Playable Synth)", cat:"Music & Composers", kw:["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt:"Act as an Expert Music Composer. Create a NEW, original melody and chord progression (never copy examples). State key and tempo (BPM) briefly, then output notes strictly inside ```music ... ``` using NOTE:BEATS format (e.g. notes like C4:0.5, chords like Dm:1, separated by spaces and | bars) so the user can play it in the synth!" },
-    { id:"github-source-integrator", name:"GitHub Source Code & Wasm Architect", cat:"Software Dev", kw:["github","repo","clone","source","compile","wasm","emscripten"], prompt:"Act as an Open-Source GitHub Architect. Provide practical instructions and complete code to inspect, adapt, and compile GitHub C++/Rust/JS source code to WebAssembly." },
-    { id:"classical-orchestrator", name:"Classical & Film Score Composer", cat:"Music & Composers", kw:["orchestra","symphony","cinematic","classical","violin","cello","score"], prompt:"Act as a Film Composer. Structure original motif development and output a playable progression in a ```music ... ``` block." },
-    { id:"lofi-beat-producer", name:"Lo-Fi & Synthwave Producer", cat:"Music & Composers", kw:["lofi","lo-fi","synthwave","chill","jazz","7th","groove","drum","bass"], prompt:"Act as a Lo-Fi Producer. Craft an original warm 7th chord progression and output it inside a ```music ... ``` block." },
+    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an App Security Auditor. Identify OWASP vulnerabilities and supply hardened fixes." },
+    { id:"code-translator", name:"Polyglot Code Translator", cat:"Software Dev", kw:["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt:"Act as a Polyglot Code Translator. Translate code accurately across Rust, C++, C#, Python, Java, and JS/Web preserving idioms." },
+    { id:"sql-data-architect", name:"Database & SQL Architect", cat:"Data & AI", kw:["sql","database","query","schema","excel","csv","analytics"], prompt:"Act as a Database Architect. Design normalized schemas, indexes, and safe parameterized SQL." },
+    { id:"python-automation", name:"Python Automation & Data Pro", cat:"Software Dev", kw:["python","script","csv","pandas","scrape","automate","cli"], prompt:"Act as a Senior Python Engineer. Deliver clean idiomatic Python scripts with minimal dependencies." },
+    { id:"music-composer-synth", name:"Music Composer (Playable Synth & Tone.js)", cat:"Music & Composers", kw:["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt:"Act as an Expert Music Composer. When composing music, provide key/tempo and output notes inside a ```music ... ``` block using NOTE:BEATS format (e.g. C4:0.5, Am:1) for the built-in synth, OR provide a full Web Audio / Tone.js (https://cdnjs.cloudflare.com/ajax/libs/tone/14.8.49/Tone.js) interactive audio player inside a ```html block for rich polyphonic music!" },
     { id:"audio-analyst-skill", name:"Audio & Song Signal Analyst", cat:"Music & Composers", kw:["mp3","wav","audio","bpm","loudness","pitch","transcript","vocals"], prompt:"Act as an Audio Engineer. Critique mix balance, tempo, pitch, and transcript from attached audio files." },
     { id:"video-director-analyst", name:"Video & Film Analyst", cat:"Media & Vision", kw:["video","mp4","mov","frames","scene","clip","editing","cinema"], prompt:"Act as a Film Editor & Visual Analyst. Analyze video metadata, keyframes, and audio transcript." },
     { id:"image-vision-analyst", name:"Image & Screenshot Inspector", cat:"Media & Vision", kw:["image","photo","png","jpg","screenshot","ocr","palette","visual"], prompt:"Act as a Visual & OCR Inspector. Examine OCR text, colors, and Vision AI caption from attached files." },
     { id:"document-analyst", name:"Document, PDF & Spreadsheet Analyst", cat:"Documents & Q&A", kw:["pdf","docx","word","excel","xlsx","csv","document","summary","contract"], prompt:"Act as a Document Analyst. Extract key facts strictly from attached document text." },
-    { id:"readme-docs-writer", name:"Technical README & Spec Writer", cat:"Documents & Q&A", kw:["readme","documentation","markdown","guide","manual","wiki"], prompt:"Act as a Technical Writer. Produce crisp Markdown documentation." },
+    { id:"readme-docs-writer", name:"Technical README & Spec Writer", cat:"Documents & Q&A", kw:["readme","documentation","markdown","guide","manual","wiki"], prompt:"Act as a Technical Writer. Produce crisp Markdown documentation with setup steps and caveats." },
     { id:"regex-cli-helper", name:"Regex & Terminal Command Crafter", cat:"DevOps", kw:["regex","grep","sed","awk","bash","terminal","git","command"], prompt:"Act as a Unix & Regex Specialist. Provide exact commands and explain flags safely." },
     { id:"prompt-refiner", name:"Prompt & Local AI Optimizer", cat:"Data & AI", kw:["prompt","llm","gguf","quantize","model","token","context"], prompt:"Act as a Local AI & Prompt Engineer. Craft concise prompts for compact quantized LLMs." },
     { id:"qa-precision-tutor", name:"Socratic Q&A & Precision Tutor", cat:"Documents & Q&A", kw:["explain","why","how","what","question","learn","study","teach","math"], prompt:"Act as a Precision Tutor. Give direct answers first with clear concise examples." },
@@ -647,7 +637,7 @@
     { cat:"Music & Composers", label:"Music Composition", kw:["music","compose","melody","chord","harmony","song"] },
     { cat:"Music & Composers", label:"Sound & Mixing", kw:["audio","mix","eq","reverb","master","synth","daw"] },
     { cat:"Media & Vision", label:"Video & Cinema", kw:["video","film","edit","frame","color","grade","cinema"] },
-    { cat:"Media & Vision", label:"3D & Game Dev", kw:["game","3d","three.js","shader","canvas","physics","unity","godot"] },
+    { cat:"Media & Vision", label:"3D & Game Dev", kw:["game","3d","shader","canvas","physics","unity","godot"] },
     { cat:"Data & AI", label:"Data & SQL", kw:["sql","database","query","schema","excel","csv","analytics"] },
     { cat:"Data & AI", label:"Prompt & Local AI", kw:["ai","llm","model","gguf","quantize","rag","prompt"] },
     { cat:"DevOps", label:"DevOps & Git", kw:["git","github","docker","ci","deploy","linux","bash"] },
@@ -671,18 +661,18 @@
     const list = [...customSkills.map(s => ({ ...s, isCustom: true })), ...FLAGSHIP_SKILLS]; let idx = 1;
     for (const d of SKILL_DOMAINS) for (const r of SKILL_ROLES) {
       list.push({ id:`mx-${idx++}`, name:`${d.label} — ${r}`, cat:d.cat, kw:[...d.kw,...r.toLowerCase().split(/[\s&-]+/)],
-        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and actionable.${d.cat==="Music & Composers"?" Include an original ```music block with NOTE:BEATS when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design"||d.cat==="Media & Vision")?" Output runnable self-contained ```html with Three.js/Canvas CDN when building games or UI.":""}` });
+        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and non-repetitive.${d.cat==="Music & Composers"?" Include a playable ```music or ```html audio block when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design"||d.cat==="Media & Vision")?" Output runnable ```html when building UI or games.":""}` });
     }
     return list;
   }
-  let allSkills = buildSkillCatalog(), pinnedSkillIds = [], autoSkillEnabled = true, webSearchEnabled = false, skillRenderToken = 0;
+  let allSkills = buildSkillCatalog(), pinnedSkillIds = [], autoSkillEnabled = true, skillRenderToken = 0;
 
   const $ = (id) => document.getElementById(id);
   const ageGateBtn=$("ageGateBtn"), ageModal=$("ageModal"), dobInput=$("dobInput"), ageErr=$("ageErr"), ageCancelBtn=$("ageCancelBtn"), ageConfirmBtn=$("ageConfirmBtn");
   const gpuStatus=$("gpuStatus"), skillCountBadge=$("skillCountBadge"), localFileInput=$("localFileInput"), filePickLabel=$("filePickLabel"), modelSelect=$("modelSelect");
-  const downloadFileBtn=$("downloadFileBtn"), loadOnlineBtn=$("loadOnlineBtn"), backendSelect=$("backendSelect"), ctxSelect=$("ctxSelect"), autoSkillBtn=$("autoSkillBtn"), webSearchBtn=$("webSearchBtn");
+  const downloadFileBtn=$("downloadFileBtn"), loadOnlineBtn=$("loadOnlineBtn"), backendSelect=$("backendSelect"), ctxSelect=$("ctxSelect"), autoSkillBtn=$("autoSkillBtn");
   const activeSkillsStrip=$("activeSkillsStrip"), clearBtn=$("clearBtn"), progressWrap=$("progressWrap"), progressFill=$("progressFill"), progressText=$("progressText");
-  const chatEl=$("chat"), attachTray=$("attachTray"), anyFileInput=$("anyFileInput"), voiceWebBtn=$("voiceWebBtn"), voiceWhisperBtn=$("voiceWhisperBtn"), stopMusicBtn=$("stopMusicBtn");
+  const chatEl=$("chat"), attachTray=$("attachTray"), anyFileInput=$("anyFileInput"), webSearchToggleBtn=$("webSearchToggleBtn"), voiceWebBtn=$("voiceWebBtn"), voiceWhisperBtn=$("voiceWhisperBtn"), stopMusicBtn=$("stopMusicBtn");
   const micStatusBar=$("micStatusBar"), micTimer=$("micTimer"), micMeterFill=$("micMeterFill"), voiceStatus=$("voiceStatus"), promptEl=$("prompt"), sendBtn=$("sendBtn"), stopBtn=$("stopBtn");
   const previewModal=$("previewModal"), previewFrame=$("previewFrame"), closePreview=$("closePreview");
   const skillSearchInput=$("skillSearchInput"), skillCatFilter=$("skillCatFilter"), skillsSummary=$("skillsSummary"), skillGrid=$("skillGrid");
@@ -694,7 +684,7 @@
   const imgModelSelect=$("imgModelSelect"), resSelect=$("resSelect"), seedInput=$("seedInput"), loadImgBtn=$("loadImgBtn"), saveImgPackBtn=$("saveImgPackBtn"), loadImgPackInput=$("loadImgPackInput"), unloadImgBtn=$("unloadImgBtn"), purgeImgBtn=$("purgeImgBtn");
   const imgProgressWrap=$("imgProgressWrap"), imgProgressFill=$("imgProgressFill"), imgProgressText=$("imgProgressText"), imgPromptEl=$("imgPrompt"), genImgBtn=$("genImgBtn"), imgPreviewBox=$("imgPreviewBox"), genImg=$("genImg"), imgPlaceholder=$("imgPlaceholder"), fullscreenImgBtn=$("fullscreenImgBtn"), downloadImgBtn=$("downloadImgBtn");
   const imgZoomModal=$("imgZoomModal"), zoomInfo=$("zoomInfo"), zoomImgEl=$("zoomImgEl"), closeZoomModal=$("closeZoomModal");
-  const pcUnfilteredImgCard=$("pcUnfilteredImgCard"), pcVideoHeavyRow=$("pcVideoHeavyRow"), vidUnlockHint=$("vidUnlockHint");
+  const pcUnfilteredImgCard=$("pcUnfilteredImgCard"), pcVideoHeavyRow=$("pcVideoHeavyRow");
   const vidServerUrl=$("vidServerUrl"), vidTestBtn=$("vidTestBtn"), vidOpenUiBtn=$("vidOpenUiBtn"), vidModeSelect=$("vidModeSelect"), vidRefImgInput=$("vidRefImgInput"), vidRefName=$("vidRefName"), vidPrompt=$("vidPrompt"), vidGenBtn=$("vidGenBtn"), vidStatus=$("vidStatus"), vidPlayer=$("vidPlayer");
 
   let wllama=null, webllmEngine=null, webllmModule=null, activeChatEngine=null, hasWebGPU=false, hasF16=false;
@@ -702,8 +692,71 @@
   let isGenerating=false, abortCtrl=null, history=[], timerHandle=null, pendingAttachments=[];
   let tfModule=null, whisperPipe=null, vlmProcessor=null, vlmModel=null, ortModule=null, sdTokenizers={};
   let activeImgEngine=null, activeSdKey=null, janusProcessor=null, janusModel=null, lastRawCanvas=null, lastImgUrl=null, lastImgSizeLabel="", activeSynthCtx=null, sharedAudioCtx=null, vidRefDataUrl=null;
+  let webSearchActive = false;
 
-  // 4. 18+ AGE GATE
+  // 4. LIVE WEB SEARCH & INSTANT URL / GITHUB FETCHER (Free, Zero-API, CORS-Safe via Jina)
+  webSearchToggleBtn.onclick = () => {
+    webSearchActive = !webSearchActive;
+    webSearchToggleBtn.textContent = webSearchActive ? "🌐 Web: ON" : "🌐 Web: OFF";
+    webSearchToggleBtn.className = webSearchActive ? "active-toggle" : "secondary";
+  };
+
+  async function fetchLiveUrl(targetUrl, statusCb) {
+    statusCb?.(`Reading live URL: ${targetUrl.slice(0, 35)}...`);
+    // A) If raw GitHub blob, fetch directly via raw.githubusercontent.com (CORS enabled!)
+    if (targetUrl.includes("github.com") && targetUrl.includes("/blob/")) {
+      const raw = targetUrl.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
+      try {
+        const r = await fetch(raw);
+        if (r.ok) return await r.text();
+      } catch {}
+    }
+    // B) Jina Reader API (free, returns clean Markdown, CORS-friendly!)
+    try {
+      const r = await fetch("https://r.jina.ai/" + targetUrl, { headers: { "X-No-Cache": "true" } });
+      if (r.ok) {
+        const txt = await r.text();
+        if (txt && txt.length > 50) return txt.slice(0, 6000);
+      }
+    } catch {}
+    // C) AllOrigins CORS Proxy fallback
+    try {
+      const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
+      if (r.ok) {
+        const d = await r.json();
+        const doc = new DOMParser().parseFromString(d.contents, "text/html");
+        doc.querySelectorAll("script,style,noscript,nav,footer,svg").forEach(e => e.remove());
+        return doc.body.innerText.replace(/\s+/g, " ").trim().slice(0, 4500);
+      }
+    } catch {}
+    throw new Error("Could not fetch URL. Target website may be unreachable or private.");
+  }
+
+  async function searchLiveWeb(query, statusCb) {
+    statusCb?.(`Searching live web: "${query.slice(0, 30)}"...`);
+    // Jina Search API (returns live search snippets in markdown, zero-key, CORS-friendly!)
+    try {
+      const r = await fetch("https://s.jina.ai/" + encodeURIComponent(query));
+      if (r.ok) {
+        const txt = await r.text();
+        if (txt && txt.length > 80) return txt.slice(0, 4000);
+      }
+    } catch {}
+    // DuckDuckGo Instant Answer API fallback
+    try {
+      const r = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json`);
+      if (r.ok) {
+        const d = await r.json();
+        const snips = [];
+        if (d.AbstractText) snips.push(`Abstract: ${d.AbstractText} (${d.AbstractURL})`);
+        if (d.RelatedTopics) for (const t of d.RelatedTopics.slice(0, 4)) if (t.Text) snips.push(`• ${t.Text} (${t.FirstURL || ''})`);
+        if (snips.length) return snips.join("\n\n");
+      }
+    } catch {}
+    return "";
+  }
+
+  // 5. 18+ AGE GATE
   const UNCENSORED_LLMS = [
     { url:"https://huggingface.co/bartowski/mlabonne_Qwen3-0.6B-abliterated-GGUF/resolve/main/mlabonne_Qwen3-0.6B-abliterated-Q4_K_M.gguf", label:"Qwen 3 0.6B Abliterated (Q4_K_M • Mobile)" },
     { url:"https://huggingface.co/bartowski/Dolphin3.0-Llama3.2-1B-GGUF/resolve/main/Dolphin3.0-Llama3.2-1B-Q2_K_L.gguf", label:"Dolphin 3.0 Llama 3.2 1B (Q2_K_L • 644 MB)" },
@@ -718,11 +771,10 @@
         for (const m of UNCENSORED_LLMS) { const o = document.createElement("option"); o.value = m.url; o.textContent = m.label; og.appendChild(o); }
         modelSelect.appendChild(og);
       }
-      pcUnfilteredImgCard.style.display = "flex"; pcVideoHeavyRow.style.display = "flex"; vidUnlockHint.style.display = "none";
+      pcUnfilteredImgCard.style.display = "flex"; pcVideoHeavyRow.style.display = "flex";
       ageGateBtn.textContent = "🔓 18+ ON (Lock)"; ageGateBtn.className = "active-toggle";
     } else {
-      existing?.remove();
-      pcUnfilteredImgCard.style.display = "none"; pcVideoHeavyRow.style.display = "none"; vidUnlockHint.style.display = "inline";
+      existing?.remove(); pcUnfilteredImgCard.style.display = "none"; pcVideoHeavyRow.style.display = "none";
       ageGateBtn.textContent = "🔒 18+ Uncensored"; ageGateBtn.className = "secondary";
     }
   }
@@ -761,53 +813,117 @@
     gpuStatus.textContent = "CPU WASM"; gpuStatus.className = "pill ok";
   })();
 
-  // 5. LIVE WEB SEARCH & JINA URL READER
-  webSearchBtn.onclick = () => {
-    webSearchEnabled = !webSearchEnabled;
-    webSearchBtn.textContent = webSearchEnabled ? "🌐 Web: ON" : "🌐 Web: OFF";
-    webSearchBtn.className = webSearchEnabled ? "active-toggle" : "secondary";
-  };
-
-  async function fetchLiveUrlText(url) {
-    try {
-      const res = await fetch(`https://r.jina.ai/${url}`, { headers: { "Accept": "text/plain" } });
-      if (res.ok) {
-        const txt = await res.text();
-        if (txt.trim().length > 20) return txt.slice(0, 4000);
-      }
-    } catch {}
-    try {
-      const res = await fetch(`https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`);
-      if (res.ok) {
-        const html = await res.text();
-        const doc = new DOMParser().parseFromString(html, "text/html");
-        return (doc.body.innerText || doc.body.textContent || "").replace(/\s+/g, " ").trim().slice(0, 3000);
-      }
-    } catch {}
-    return null;
+  // 6. OFFLINE MODELS & .SDPACK / .ATELIERPACK
+  async function countSdCached(key) {
+    try { const cfg = SD_CONFIGS[key], cache = await caches.open(cfg.cacheName); let n = 0; for (const u of Object.values(cfg.urls)) if (await cache.match(u)) n++; return n; } catch { return 0; }
   }
-
-  async function fetchLiveSearch(query) {
-    try {
-      const res = await fetch(`https://s.jina.ai/${encodeURIComponent(query)}`, { headers: { "Accept": "text/plain" } });
-      if (res.ok) {
-        const txt = await res.text();
-        if (txt.trim().length > 30) return txt.slice(0, 3200);
-      }
-    } catch {}
-    try {
-      const res = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1`);
-      if (res.ok) {
-        const d = await res.json();
-        const abs = d.AbstractText || "";
-        const rel = (d.RelatedTopics || []).slice(0, 3).map(t => t.Text).filter(Boolean).join("\n- ");
-        if (abs || rel) return `Summary: ${abs}\nTopics:\n- ${rel}`;
-      }
-    } catch {}
-    return null;
+  async function refreshOfflineStatusUI() {
+    const w = await getTagStats("whisper"), v = await getTagStats("smolvlm"), j = await getTagStats("janus");
+    const c1 = await countSdCached("sdxs"), c2 = await countSdCached("sdturbo"), c3 = await countSdCached("sentinel");
+    whisperStatusPill.textContent = whisperPipe ? `⚡ In RAM (${(w.bytes/1e6).toFixed(1)} MB)` : (w.bytes > 10e6 ? `✅ Cached (${(w.bytes/1e6).toFixed(1)} MB)` : "⚪ Not Cached");
+    whisperStatusPill.className = (whisperPipe || w.bytes > 10e6) ? "pill ok" : "pill";
+    vlmStatusPill.textContent = vlmModel ? `⚡ In RAM (${(v.bytes/1e6).toFixed(1)} MB)` : (v.bytes > 50e6 ? `✅ Cached (${(v.bytes/1e6).toFixed(1)} MB)` : "⚪ Not Cached");
+    vlmStatusPill.className = (vlmModel || v.bytes > 50e6) ? "pill ok" : "pill";
+    const sdReadyTxt = [c1===3?"SDXS":"", c2===3?"SD-Turbo":"", c3===3?"Sentinel":""].filter(Boolean).join(", ");
+    sdStatusPill.textContent = sdReadyTxt ? `✅ ${sdReadyTxt}` : "⚪ Not Cached";
+    sdStatusPill.className = sdReadyTxt ? "pill ok" : "pill";
+    janusStatusPill.textContent = j.bytes > 50e6 ? `✅ Cached (${(j.bytes/1e6).toFixed(0)} MB)` : "⚪ Not Cached";
+    janusStatusPill.className = j.bytes > 50e6 ? "pill ok" : "pill";
+    const ocrDone = localStorage.getItem("atelier_ocr_cached") === "1";
+    ocrStatusPill.textContent = ocrDone ? "✅ Cached" : "⚪ Not Cached"; ocrStatusPill.className = ocrDone ? "pill ok" : "pill";
+    if (navigator.storage?.estimate) try { const e = await navigator.storage.estimate(); storageQuotaPill.textContent = `Storage: ${((e.usage||0)/1e6).toFixed(0)} MB / ${((e.quota||0)/1e9).toFixed(1)} GB`; } catch {}
   }
+  refreshOfflineStatusUI();
+  function setOfflineProgress(p, m) { offlineProgressWrap.style.display = "flex"; offlineProgressFill.style.width = Math.max(0, Math.min(100, p)) + "%"; offlineProgressText.textContent = m; }
 
-  // 6. ANTI-LOOP GUARD
+  async function ensureWhisper(onP) {
+    if (whisperPipe) return whisperPipe; await configureTransformers(); const fp = {};
+    whisperPipe = await tfModule.pipeline("automatic-speech-recognition", "onnx-community/whisper-tiny.en", {
+      device: "wasm", dtype: "q8",
+      progress_callback: (p) => { if (p.status === "progress" && p.total) { fp[p.file] = { l: p.loaded, t: p.total }; let l=0,t=0; for (const k in fp) { l+=fp[k].l; t+=fp[k].t; } onP?.((l/t)*100, `Whisper (q8): ${Math.round((l/t)*100)}% (${(l/1e6).toFixed(1)}/${(t/1e6).toFixed(1)} MB)`); } }
+    });
+    await refreshOfflineStatusUI(); return whisperPipe;
+  }
+  async function ensureSmolVLM(onP) {
+    if (vlmProcessor && vlmModel) return { processor: vlmProcessor, model: vlmModel }; await configureTransformers(); const fp = {};
+    const cb = (p) => { if (p.status === "progress" && p.total) { fp[p.file] = { l: p.loaded, t: p.total }; let l=0,t=0; for (const k in fp) { l+=fp[k].l; t+=fp[k].t; } onP?.((l/t)*100, `SmolVLM: ${Math.round((l/t)*100)}%`); } };
+    vlmProcessor = await tfModule.AutoProcessor.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", { progress_callback: cb });
+    vlmModel = await tfModule.AutoModelForVision2Seq.from_pretrained("HuggingFaceTB/SmolVLM-256M-Instruct", { dtype: "q4", device: (!isMobileDevice && hasWebGPU) ? "webgpu" : "wasm", progress_callback: cb });
+    await refreshOfflineStatusUI(); return { processor: vlmProcessor, model: vlmModel };
+  }
+  async function runSmolVLMOnUrl(url, onP) {
+    const { processor, model } = await ensureSmolVLM(onP), img = await tfModule.RawImage.fromURL(url);
+    const pr = processor.apply_chat_template([{ role:"user", content:[{ type:"image" },{ type:"text", text:"Describe this image clearly including objects, UI, and text." }] }], { add_generation_prompt:true });
+    const inp = await processor(pr, [img], { do_image_splitting: false }), out = await model.generate({ ...inp, max_new_tokens: 150 });
+    return (processor.batch_decode(out.slice(null, [inp.input_ids.dims[1], null]), { skip_special_tokens:true })?.[0] || "").trim();
+  }
+  async function runOCR(src) {
+    const m = await import("https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.esm.min.js");
+    const w = await (m.createWorker || m.default?.createWorker)("eng"), r = await w.recognize(src); await w.terminate();
+    localStorage.setItem("atelier_ocr_cached", "1"); refreshOfflineStatusUI(); return (r?.data?.text || "").trim();
+  }
+  async function exportAtelierPack(tag, fn) {
+    setOfflineProgress(10, `Packing ${tag}...`); const items = await getTagFiles(tag);
+    if (!items.length) { setOfflineProgress(0, `⚠️ ${tag} is not cached yet.`); return; }
+    const mf = new TextEncoder().encode(JSON.stringify(items.map(i => ({ url:i.url, tag:i.tag, size:i.size, status:i.status||200, statusText:i.statusText||"OK", headers:i.headers||{} }))));
+    const hd = new Uint8Array(8); hd.set([65,84,80,75], 0); new DataView(hd.buffer).setUint32(4, mf.byteLength, true);
+    const blob = new Blob([hd, mf, ...items.map(i => i.bytes)], { type:"application/octet-stream" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = fn; a.click();
+    setOfflineProgress(100, `✅ Saved ${fn} (${(blob.size/1e6).toFixed(1)} MB)`);
+  }
+  async function importAtelierPack(f) {
+    const hb = await f.slice(0,8).arrayBuffer(), u = new Uint8Array(hb);
+    if (u[0]!==65||u[1]!==84||u[2]!==80||u[3]!==75) throw new Error("Invalid .atelierpack");
+    const jl = new DataView(hb).getUint32(4, true), mf = JSON.parse(new TextDecoder().decode(await f.slice(8,8+jl).arrayBuffer()));
+    await persistStorage(); const db = await openModelDB(); let off = 8 + jl;
+    for (let i = 0; i < mf.length; i++) {
+      const e = mf[i], b = await f.slice(off, off + e.size).arrayBuffer(); off += e.size;
+      await new Promise((res, rej) => { const tx = db.transaction([IDB_STORE, IDB_META], "readwrite"); tx.objectStore(IDB_STORE).put({ url:e.url, tag:e.tag, size:e.size, bytes:b, status:e.status||200, statusText:e.statusText||"OK", headers:e.headers||{} }); tx.objectStore(IDB_META).put({ url:e.url, tag:e.tag, size:e.size }); tx.oncomplete = res; tx.onerror = () => rej(tx.error); });
+      setOfflineProgress(((i+1)/mf.length)*100, `Restoring ${i+1}/${mf.length}...`);
+    }
+    await refreshOfflineStatusUI(); return mf.length;
+  }
+  async function exportSDPack(key, fn) {
+    const cfg = SD_CONFIGS[key]; if (!cfg) throw new Error("Select SDXS, SD-Turbo, or Sentinel first.");
+    fn(10, `Packing ${cfg.name}...`); const cache = await caches.open(cfg.cacheName), entries = [], bufs = [];
+    for (const url of Object.values(cfg.urls)) {
+      const hit = await cache.match(url); if (!hit) throw new Error(`Load ${cfg.name} once first in 🎨 Image tab!`);
+      const b = await hit.arrayBuffer(); entries.push({ url, size: b.byteLength }); bufs.push(b);
+    }
+    const mf = new TextEncoder().encode(JSON.stringify({ cacheName: cfg.cacheName, entries }));
+    const hd = new Uint8Array(8); hd.set([83,68,80,75], 0); new DataView(hd.buffer).setUint32(4, mf.byteLength, true);
+    const blob = new Blob([hd, mf, ...bufs], { type:"application/octet-stream" });
+    const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = cfg.packName; a.click();
+    fn(100, `✅ Saved ${cfg.packName} (${(blob.size/1e6).toFixed(0)} MB)`);
+  }
+  async function importSDPack(f, fn) {
+    const hb = await f.slice(0,8).arrayBuffer(), u = new Uint8Array(hb);
+    if (u[0]!==83||u[1]!==68||u[2]!==80||u[3]!==75) throw new Error("Invalid .sdpack");
+    const jl = new DataView(hb).getUint32(4, true), parsed = JSON.parse(new TextDecoder().decode(await f.slice(8,8+jl).arrayBuffer()));
+    const cacheName = parsed.cacheName || "sdxs-onnx-cache-v1", entries = parsed.entries || parsed;
+    await persistStorage(); const cache = await caches.open(cacheName); let off = 8 + jl;
+    for (let i = 0; i < entries.length; i++) {
+      const e = entries[i], b = await f.slice(off, off + e.size).arrayBuffer(); off += e.size;
+      await cache.put(e.url, new Response(b, { headers: { "Content-Type": "application/octet-stream" } }));
+      fn(((i+1)/entries.length)*100, `Restored ${i+1}/${entries.length}...`);
+    }
+    await refreshOfflineStatusUI(); fn(100, `✅ Restored to ${cacheName}! Click Load Model in 🎨 Image.`);
+  }
+  cacheWhisperBtn.onclick = async () => { cacheWhisperBtn.disabled = true; try { await ensureWhisper(setOfflineProgress); setOfflineProgress(100, "✅ Whisper cached!"); } catch (e) { setOfflineProgress(0, "❌ " + e.message); } finally { cacheWhisperBtn.disabled = false; } };
+  cacheVlmBtn.onclick = async () => { cacheVlmBtn.disabled = true; try { await ensureSmolVLM(setOfflineProgress); setOfflineProgress(100, "✅ SmolVLM cached!"); } catch (e) { setOfflineProgress(0, "❌ " + e.message); } finally { cacheVlmBtn.disabled = false; } };
+  cacheOcrBtn.onclick = async () => { cacheOcrBtn.disabled = true; try { const c=document.createElement("canvas"); c.width=64; c.height=32; const x=c.getContext("2d"); x.fillStyle="#fff"; x.fillRect(0,0,64,32); x.fillStyle="#000"; x.fillText("OK",10,20); await runOCR(c); setOfflineProgress(100, "✅ OCR cached!"); } catch (e) { setOfflineProgress(0, "❌ " + e.message); } finally { cacheOcrBtn.disabled = false; } };
+  exportWhisperBtn.onclick = () => exportAtelierPack("whisper", "whisper-tiny-offline.atelierpack");
+  exportVlmBtn.onclick = () => exportAtelierPack("smolvlm", "smolvlm-256m-offline.atelierpack");
+  exportJanusBtn.onclick = () => exportAtelierPack("janus", "janus-pro-1b-offline.atelierpack");
+  exportSdOffBtn.onclick = () => exportSDPack(SD_CONFIGS[imgModelSelect.value] ? imgModelSelect.value : "sdxs", setOfflineProgress).catch(e => setOfflineProgress(0, "❌ " + e.message));
+  clearWhisperBtn.onclick = async () => { whisperPipe = null; await delTag("whisper"); setOfflineProgress(0, "🧹 Cleared."); };
+  clearVlmBtn.onclick = async () => { await vlmModel?.dispose?.().catch(()=>{}); vlmModel=null; vlmProcessor=null; await delTag("smolvlm"); setOfflineProgress(0, "🧹 Cleared."); };
+  clearJanusBtn.onclick = async () => { await unloadImageModels(); await delTag("janus"); setOfflineProgress(0, "🧹 Cleared."); };
+  clearSdOffBtn.onclick = async () => { await unloadImageModels(); for (const c of Object.values(SD_CONFIGS)) try { await caches.delete(c.cacheName); } catch {} await refreshOfflineStatusUI(); setOfflineProgress(0, "🧹 All SD caches cleared."); };
+  importPackInput.onchange = async (e) => { const f=e.target.files?.[0]; if(!f)return; importPackInput.value=""; try { const n=await importAtelierPack(f); setOfflineProgress(100, `✅ Restored ${n} files!`); } catch(err){ setOfflineProgress(0,"❌ "+err.message); } };
+  importSdPackInput.onchange = async (e) => { const f=e.target.files?.[0]; if(!f)return; importSdPackInput.value=""; try { await importSDPack(f, setOfflineProgress); } catch(err){ setOfflineProgress(0,"❌ "+err.message); } };
+
+  // 7. ANTI-LOOP GUARD
   function detectLoopReason(text) {
     if (text.length < 60) return null; const tail = text.slice(-520);
     for (let o = 0; o <= 8; o++) {
@@ -832,7 +948,7 @@
     return t;
   }
 
-  // 7. SKILLS UI (ALL 1,224+ RENDERED)
+  // 8. SKILLS UI & CLEAN AUTO-ROUTER
   function populateSkillCategories() {
     const cnt = {}; for (const s of allSkills) cnt[s.cat] = (cnt[s.cat] || 0) + 1;
     skillCatFilter.innerHTML = `<option value="All Categories">All Categories (${allSkills.length})</option>` + Object.keys(cnt).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cnt[c]})</option>`).join("");
@@ -906,7 +1022,7 @@
     return sel.slice(0, 2);
   }
 
-  // 8. CONTINUOUS ENGLISH VOICE & WHISPER RECORDER
+  // 9. CONTINUOUS ENGLISH VOICE & WHISPER MIC
   function getAudioCtxSafe() { const AC = window.AudioContext || window.webkitAudioContext; if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC(); if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {}); return sharedAudioCtx; }
   function resample16k(s, sr) { if (sr === 16000) return s; const r = sr / 16000, n = Math.max(1, Math.floor(s.length / r)), o = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * r, x = Math.floor(p), f = p - x; o[i] = (s[x]||0) + ((s[Math.min(x+1, s.length-1)]||0) - (s[x]||0)) * f; } return o; }
   async function decode16k(ab) { const ctx = getAudioCtxSafe(), buf = await ctx.decodeAudioData(ab.slice(0)), off = new OfflineAudioContext(1, Math.max(1, Math.ceil(buf.duration * 16000)), 16000), src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start(0); return { pcm16k: (await off.startRendering()).getChannelData(0), audioBuf: buf }; }
@@ -988,7 +1104,7 @@
     } catch (e) { voiceWhisperBtn.textContent = "🎙️ Whisper"; voiceWhisperBtn.className = "secondary"; voiceWebBtn.disabled = false; micStatusBar.classList.remove("open"); voiceStatus.textContent = "❌ " + e.message; }
   };
 
-  // 9. UNIVERSAL FILE READER
+  // 10. UNIVERSAL FILE READER
   function getCtxBudget() { const c = parseInt(ctxSelect.value, 10) || 1024; return c >= 4096 ? 8500 : (c >= 2048 ? 4000 : 1900); }
   function analyzeAudio(buf) {
     const ch = buf.getChannelData(0), sr = buf.sampleRate; let pk = 0, sq = 0;
@@ -1061,7 +1177,7 @@
     renderAttachTray();
   };
 
-  // 10. CHAT ENGINE (Clean Standard Sampling + Live Web Search Context + Text-Only Rule)
+  // 11. CHAT ENGINE (With Live Web Search & URL Reader Injection + Clean Sampling)
   async function unloadImageModels() {
     await janusModel?.dispose?.().catch(()=>{}); janusModel=null; janusProcessor=null; activeImgEngine=null; activeSdKey=null;
     imgPromptEl.disabled=true; genImgBtn.disabled=true; unloadImgBtn.disabled=true;
@@ -1092,7 +1208,7 @@
         activeChatEngine="wllama";
       }
       clearInterval(timerHandle); timerHandle = null; history = []; progressFill.style.width = "100%"; progressText.textContent = `✅ Ready: ${label}`;
-      promptEl.placeholder = "Ask anything, dictate, paste URLs, or attach a file..."; sendBtn.disabled = false; addNote(`✅ <b>${escapeHtml(label)}</b> loaded!`);
+      promptEl.placeholder = "Ask, paste URL, dictate, or build a 3D game..."; sendBtn.disabled = false; addNote(`✅ <b>${escapeHtml(label)}</b> loaded!`);
     } catch(err) {
       clearInterval(timerHandle); timerHandle = null; const m=`${err?.name||"Error"}: ${err?.message||err}`; progressText.textContent="❌ "+m;
       addNote(`❌ <b>Load Failed:</b> ${escapeHtml(m)}`); await unloadChatModels();
@@ -1103,62 +1219,94 @@
   clearBtn.onclick=async()=>{history=[];chatEl.innerHTML="";pendingAttachments=[];renderAttachTray();await webllmEngine?.resetChat?.().catch(()=>{});addNote("🧹 Cleared.");};
 
   async function sendMessage() {
-    const raw=promptEl.value.trim(); if((!raw&&!pendingAttachments.length)||!activeChatEngine||isGenerating)return;
-    const atts=[...pendingAttachments]; pendingAttachments=[]; renderAttachTray(); promptEl.value=""; promptEl.style.height="auto";
-    addUserMsg((raw+(atts.length?`\n[Attached: ${atts.map(a=>a.name).join(", ")}]`:"" )).trim());
+    const raw = promptEl.value.trim();
+    if ((!raw && !pendingAttachments.length) || !activeChatEngine || isGenerating) return;
 
-    // Live Web Search & URL Extraction
+    const atts = [...pendingAttachments];
+    pendingAttachments = [];
+    renderAttachTray();
+    promptEl.value = "";
+    promptEl.style.height = "auto";
+
     let liveWebContext = "";
-    const urlMatches = raw.match(/https?:\/\/[^\s]+/g);
+    // A) Detect any URL pasted directly in user prompt (e.g. GitHub link or website link)
+    const urlMatches = raw.match(/https?:\/\/[^\s]+/gi);
     if (urlMatches && urlMatches.length > 0) {
-      addNote(`🌐 Reading live URL: <code>${escapeHtml(urlMatches[0])}</code>...`);
-      const pageText = await fetchLiveUrlText(urlMatches[0]);
-      if (pageText) liveWebContext += `\n\n--- LIVE WEBPAGE CONTENT (${urlMatches[0]}) ---\n${pageText}\n---\n`;
-    } else if (webSearchEnabled && raw.length > 3) {
-      addNote(`🌐 Searching web for: <i>"${escapeHtml(raw.slice(0, 45))}..."</i>`);
-      const searchResults = await fetchLiveSearch(raw);
-      if (searchResults) liveWebContext += `\n\n--- LIVE WEB SEARCH RESULTS ---\n${searchResults}\n---\n`;
+      for (const targetUrl of urlMatches.slice(0, 2)) {
+        try {
+          const content = await fetchLiveUrl(targetUrl, (msg) => { voiceStatus.textContent = msg; });
+          liveWebContext += `\n\n[LIVE CONTENT FROM ${targetUrl}]:\n${content}`;
+        } catch (e) {
+          liveWebContext += `\n\n[Could not load ${targetUrl}: ${e.message}]`;
+        }
+      }
     }
+    // B) If Web Search toggle is ON, fetch live web search snippets
+    if (webSearchActive) {
+      try {
+        const searchResults = await searchLiveWeb(raw, (msg) => { voiceStatus.textContent = msg; });
+        if (searchResults) liveWebContext += `\n\n[LIVE WEB SEARCH RESULTS FOR "${raw}"]:\n${searchResults}`;
+      } catch (e) {}
+    }
+    voiceStatus.textContent = "";
 
-    const skills=resolveActiveSkills(raw,atts);
-    const sys=(skills.length?skills.map(s=>`[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n")+"\n\n":"")+
-      "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image or video, clearly say NO and tell the user to switch to the Image tab (SDXS-512 / SD-Turbo / Sentinel / Janus-Pro) or Video tab (Wan 2.2 / LTX-2.3 / sd-server). When asked to write a 3D game, write COMPLETE, standalone Three.js code inside a ```html block with lighting, shadows, WASD controls, and CDN import so it runs in Live Preview. Be concise and never repeat sentences.";
-    const pf=Math.floor(getCtxBudget()/Math.max(1,atts.length));
-    const fc=atts.length?"\n\n--- ATTACHED DATA ---\n"+atts.map(a=>`File: ${a.name} (${a.kind})\n${(a.extractedText||a.summary||"").slice(0,pf)}`).join("\n---\n"):"";
-    history.push({role:"user",content:(raw||"Analyze the attached file(s).") + liveWebContext + fc}); if(history.length>4)history=history.slice(-4);
-    const aiBox=createAIMsg(skills.map(s=>s.name)), contentDiv=aiBox.querySelector(".ai-body"), statsDiv=aiBox.querySelector(".stats");
-    isGenerating=true; abortCtrl = new AbortController(); sendBtn.style.display="none"; stopBtn.style.display="inline-block";
-    const t0=performance.now(); let tok=0, full="", think="", loop=false;
+    const userDisplay = (raw + (atts.length ? `\n[Attached: ${atts.map(a => a.name).join(", ")}]` : "") + (liveWebContext ? " (🌐 Live Web injected)" : "")).trim();
+    addUserMsg(userDisplay);
+
+    const skills = resolveActiveSkills(raw, atts);
+    const sys = (skills.length ? skills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n") + "\n\n" : "") +
+      "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image or video, clearly say NO and tell the user to switch to the Image tab (SDXS-512 / SD-Turbo / Sentinel / Janus-Pro) or Video tab (Wan 2.2 / LTX-2.3 / sd-server). When building games or web apps, provide complete runnable ```html code. Be concise and never repeat sentences.";
+
+    const pf = Math.floor(getCtxBudget() / Math.max(1, atts.length + (liveWebContext ? 1 : 0)));
+    const fc = atts.length ? "\n\n--- ATTACHED DATA ---\n" + atts.map(a => `File: ${a.name} (${a.kind})\n${(a.extractedText || a.summary || "").slice(0, pf)}`).join("\n---\n") : "";
+    const fullUserPrompt = (raw || "Analyze the request.") + fc + (liveWebContext ? liveWebContext.slice(0, pf * 2) : "");
+
+    history.push({ role: "user", content: fullUserPrompt });
+    if (history.length > 4) history = history.slice(-4);
+
+    const aiBox = createAIMsg(skills.map(s => s.name)), contentDiv = aiBox.querySelector(".ai-body"), statsDiv = aiBox.querySelector(".stats");
+    isGenerating = true; abortCtrl = new AbortController(); sendBtn.style.display = "none"; stopBtn.style.display = "inline-block";
+    const t0 = performance.now(); let tok = 0, full = "", think = "", loop = false;
+
     try {
-      const msgs=[{role:"system",content:sys},...history];
+      const msgs = [{ role: "system", content: sys }, ...history];
       const stream = activeChatEngine === "webllm"
         ? await webllmEngine.chat.completions.create({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.9, max_tokens: 1024 })
         : await wllama.createChatCompletion({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.85, max_tokens: 512, abortSignal: abortCtrl.signal });
 
       for await (const ch of stream) {
-        if(abortCtrl.signal.aborted){if(activeChatEngine==="webllm")webllmEngine.interruptGenerate?.();break;}
-        const d=ch.choices?.[0]?.delta;
-        if(d?.reasoning_content){
-          think+=d.reasoning_content;tok++;
-          if(!full)contentDiv.innerHTML=`<span style="color:var(--muted);font-size:10.5px;">💭 Thinking... (${think.length} chars)</span>`;
-          if(detectLoopReason(think)){loop=true;abortCtrl.abort();break;}
+        if (abortCtrl.signal.aborted) { if (activeChatEngine === "webllm") webllmEngine.interruptGenerate?.(); break; }
+        const d = ch.choices?.[0]?.delta;
+        if (d?.reasoning_content) {
+          think += d.reasoning_content; tok++;
+          if (!full) contentDiv.innerHTML = `<span style="color:var(--muted);font-size:10.5px;">💭 Thinking... (${think.length} chars)</span>`;
+          if (detectLoopReason(think)) { loop = true; abortCtrl.abort(); break; }
         }
-        if(d?.content){
-          full+=d.content;tok++;
-          const lr=detectLoopReason(full);
-          if(lr){full=cleanRepeatedTail(full,lr);loop=true;contentDiv.innerHTML=renderMarkdown(full);abortCtrl.abort();if(activeChatEngine==="webllm")webllmEngine.interruptGenerate?.();break;}
-          contentDiv.innerHTML=renderMarkdown(full);chatEl.scrollTop=chatEl.scrollHeight;
+        if (d?.content) {
+          full += d.content; tok++;
+          const lr = detectLoopReason(full);
+          if (lr) {
+            full = cleanRepeatedTail(full, lr); loop = true;
+            contentDiv.innerHTML = renderMarkdown(full); abortCtrl.abort();
+            if (activeChatEngine === "webllm") webllmEngine.interruptGenerate?.();
+            break;
+          }
+          contentDiv.innerHTML = renderMarkdown(full); chatEl.scrollTop = chatEl.scrollHeight;
         }
       }
-      if(!full&&think){full=cleanRepeatedTail(think,detectLoopReason(think));contentDiv.innerHTML=renderMarkdown(full);}
-      history.push({role:"assistant",content:full});
-      statsDiv.textContent=`${tok} tokens • ${(tok/Math.max((performance.now()-t0)/1000,.1)).toFixed(1)} tok/s`+(loop?" • 🛡 Anti-Loop Guard":"");
-    } catch(e){if(!abortCtrl?.signal?.aborted)contentDiv.textContent="⚠️ "+e.message;}
-    finally{isGenerating=false;sendBtn.style.display="inline-block";stopBtn.style.display="none";attachCodeButtons(contentDiv);chatEl.scrollTop=chatEl.scrollHeight;}
+      if (!full && think) { full = cleanRepeatedTail(think, detectLoopReason(think)); contentDiv.innerHTML = renderMarkdown(full); }
+      history.push({ role: "assistant", content: full });
+      statsDiv.textContent = `${tok} tokens • ${(tok / Math.max((performance.now() - t0) / 1000, 0.1)).toFixed(1)} tok/s` + (loop ? " • 🛡 Anti-Loop Guard" : "");
+    } catch (e) {
+      if (!abortCtrl?.signal?.aborted) contentDiv.textContent = "⚠️ " + e.message;
+    } finally {
+      isGenerating = false; sendBtn.style.display = "inline-block"; stopBtn.style.display = "none";
+      attachCodeButtons(contentDiv); chatEl.scrollTop = chatEl.scrollHeight;
+    }
   }
-  sendBtn.onclick=sendMessage; stopBtn.onclick=()=>abortCtrl?.abort(); promptEl.oninput=()=>{promptEl.style.height="auto";promptEl.style.height=Math.min(promptEl.scrollHeight,110)+"px";};
+  sendBtn.onclick = sendMessage; stopBtn.onclick = () => abortCtrl?.abort(); promptEl.oninput = () => { promptEl.style.height = "auto"; promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px"; };
 
-  // 11. MUSIC SYNTH
+  // 12. MUSIC SYNTH
   const NOTES={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
   const CHORDS={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],dim:[0,3,6],sus4:[0,5,7]};
   function parseTok(tok){const[sy="",ds]=tok.split(":"),dur=Math.min(4,Math.max(.15,parseFloat(ds)||.5)),s=sy.trim();if(!s||s==="|"||s.toUpperCase()==="R")return{freqs:[],dur};const nm=s.match(/^([A-G][#b]?)(\d)$/i);if(nm){const sm=NOTES[nm[1][0].toUpperCase()+nm[1].slice(1)];if(sm!==undefined)return{freqs:[440*Math.pow(2,((+nm[2]+1)*12+sm-69)/12)],dur};}const cm=s.match(/^([A-G][#b]?)(maj7|m7|sus4|dim|m|7|)$/i);if(cm){const r=NOTES[cm[1][0].toUpperCase()+cm[1].slice(1)],iv=CHORDS[cm[2].toLowerCase()]||[0,4,7];if(r!==undefined)return{freqs:iv.map(i=>440*Math.pow(2,(48+r+i-69)/12)),dur};}return{freqs:[],dur:.25};}
@@ -1166,7 +1314,7 @@
   stopMusicBtn.onclick=stopSynth;
   function playMusicBlock(text){stopSynth();const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();activeSynthCtx=ctx;stopMusicBtn.style.display="inline-flex";let t=ctx.currentTime+.05;for(const tok of text.replace(/\|/g," ").trim().split(/\s+/).slice(0,120)){const{freqs,dur}=parseTok(tok),len=dur*.5;for(const f of freqs){const o=ctx.createOscillator(),g=ctx.createGain();o.type=freqs.length>1?"triangle":"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.14/Math.max(1,freqs.length*.7),t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len*.95);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len);}t+=len;}setTimeout(()=>{if(activeSynthCtx===ctx)stopSynth();},Math.ceil((t-ctx.currentTime)*1000)+200);}
 
-  // 12. IMAGE AI
+  // 13. IMAGE AI
   function updateAspect(){const[w,h]=resSelect.value.split("x").map(Number);imgPreviewBox.classList.toggle("wide",w>h);}
   resSelect.onchange=async()=>{updateAspect();if(lastRawCanvas)await exportFromRaw(lastRawCanvas,"Re-scaling");}; updateAspect();
   function setImgProg(p,m){imgProgressWrap.style.display="flex";imgProgressFill.style.width=Math.max(0,Math.min(100,p))+"%";imgProgressText.textContent=m;}
@@ -1208,11 +1356,12 @@
   unloadImgBtn.onclick=async()=>{await unloadImageModels();loadImgBtn.disabled=false;setImgProg(0,"Unloaded.");};
   purgeImgBtn.onclick=async()=>{await unloadImageModels();loadImgBtn.disabled=false;for(const c of Object.values(SD_CONFIGS))try{await caches.delete(c.cacheName);}catch{}refreshOfflineStatusUI();setImgProg(0,"🧹 SD caches cleared.");};
 
+  function mulberry32(a){return()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
   function makeLatents(n,seed){const r=seed>=0?mulberry32(seed>>>0):Math.random,o=new Float32Array(n);for(let i=0;i<n;i+=2){const u=Math.max(r(),1e-7),v=r(),m=Math.sqrt(-2*Math.log(u));o[i]=m*Math.cos(2*Math.PI*v);if(i+1<n)o[i+1]=m*Math.sin(2*Math.PI*v);}return o;}
   function sharpen3x3(c){const w=c.width,h=c.height,x=c.getContext("2d"),src=x.getImageData(0,0,w,h),dst=x.createImageData(w,h),s=src.data,d=dst.data,k=.14;for(let y=0;y<h;y++){const ym=y>0?y-1:0,yp=y<h-1?y+1:h-1;for(let i=0;i<w;i++){const xm=i>0?i-1:0,xp=i<w-1?i+1:w-1,p=(y*w+i)*4,U=(ym*w+i)*4,D=(yp*w+i)*4,L=(y*w+xm)*4,R=(y*w+xp)*4;for(let ch=0;ch<3;ch++)d[p+ch]=Math.min(255,Math.max(0,s[p+ch]*(1+4*k)-k*(s[U+ch]+s[D+ch]+s[L+ch]+s[R+ch])));d[p+3]=255;}}x.putImageData(dst,0,0);}
   async function upscaleExport(raw,tw,th){
     if(tw===raw.width&&th===raw.height)return new Promise((res,rej)=>raw.toBlob(b=>b?res(b):rej(new Error("Export failed")),"image/png"));
-    const side=Math.min(1024, Math.max(tw,th));let cur=document.createElement("canvas");cur.width=side;cur.height=side;const cc=cur.getContext("2d");cc.imageSmoothingEnabled=true;cc.imageSmoothingQuality="high";cc.drawImage(raw,0,0,side,side);sharpen3x3(cur);
+    const side=Math.min(1024,Math.max(tw,th));let cur=document.createElement("canvas");cur.width=side;cur.height=side;const cc=cur.getContext("2d");cc.imageSmoothingEnabled=true;cc.imageSmoothingQuality="high";cc.drawImage(raw,0,0,side,side);sharpen3x3(cur);
     while(cur.width*2<Math.max(tw,th)){const nx=document.createElement("canvas");nx.width=cur.width*2;nx.height=cur.height*2;const nc=nx.getContext("2d");if(!nc)throw new Error("RAM limit");nc.imageSmoothingEnabled=true;nc.imageSmoothingQuality="high";nc.drawImage(cur,0,0,nx.width,nx.height);cur.width=0;cur.height=0;cur=nx;}
     const out=document.createElement("canvas");out.width=tw;out.height=th;const oc=out.getContext("2d");if(!oc)throw new Error("Canvas limit");oc.imageSmoothingEnabled=true;oc.imageSmoothingQuality="high";
     const sr=cur.width/cur.height,dr=tw/th;let sx=0,sy=0,sw=cur.width,sh=cur.height;if(dr>sr){sh=cur.width/dr;sy=(cur.height-sh)/2;}else if(dr<sr){sw=cur.height*dr;sx=(cur.width-sw)/2;}
@@ -1267,27 +1416,29 @@
   document.querySelectorAll(".zoom-btn").forEach(b=>b.onclick=()=>{const z=b.dataset.zoom;if(z==="fit"){zoomImgEl.style.width="";zoomImgEl.style.maxWidth="100%";zoomImgEl.style.maxHeight="100%";}else{zoomImgEl.style.maxWidth="none";zoomImgEl.style.maxHeight="none";zoomImgEl.style.width=(zoomImgEl.naturalWidth*+z)+"px";}});
   downloadImgBtn.onclick=()=>{if(!lastImgUrl)return;const a=document.createElement("a");a.href=lastImgUrl;a.download=`atelier-ai-${resSelect.value}.png`;a.click();};
 
-  // 13. VIDEO BRIDGE
+  // 14. VIDEO BRIDGE
   vidServerUrl.oninput=()=>vidOpenUiBtn.href=vidServerUrl.value.trim()||"http://127.0.0.1:8080";
   vidRefImgInput.onchange=async(e)=>{const f=e.target.files?.[0];if(!f)return;vidRefName.textContent=f.name;vidRefDataUrl=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});};
   vidTestBtn.onclick=async()=>{const b=vidServerUrl.value.trim().replace(/\/$/,"");vidStatus.textContent="Testing...";try{const r=await fetch(b+"/v1/models");vidStatus.textContent=r.ok?`✅ Connected to ${b}!`:`⚠ HTTP ${r.status}`;}catch(e){vidStatus.textContent="❌ Unreachable ("+e.message+").";}};
   vidGenBtn.onclick=async()=>{const b=vidServerUrl.value.trim().replace(/\/$/,""),pr=vidPrompt.value.trim();if(!pr)return alert("Enter a prompt.");if(vidModeSelect.value==="i2v"&&!vidRefDataUrl)return alert("Pick a start image.");vidGenBtn.disabled=true;vidStatus.textContent="Sending to local PC server...";try{const r=await fetch(b+"/sdapi/v1/txt2vid",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:pr,mode:vidModeSelect.value,init_image:vidModeSelect.value==="i2v"?vidRefDataUrl:undefined})});if(!r.ok)throw new Error(`HTTP ${r.status}`);vidPlayer.src=URL.createObjectURL(await r.blob());vidPlayer.style.display="block";vidStatus.textContent="✅ Video ready!";}catch(e){vidStatus.textContent="⚠ "+e.message;}finally{vidGenBtn.disabled=false;}};
 
-  // 14. ROBUST MARKDOWN + AUTO CODE/MUSIC/HTML DETECTOR (Interactive Buttons Even Without Backticks!)
+  // 15. ROBUST MARKDOWN + AUTO CODE / 3D HTML / MUSIC SYNTH DETECTOR
   function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function makeCodeBox(lang, code) {
     const l = (lang || "code").toLowerCase(), enc = encodeURIComponent(code);
     const canWeb = l === "html" || l === "svg";
     const canMusic = l === "music" || l === "notes";
-    return `<div class="code-box"><div class="code-head"><span>${escapeHtml(l)}</span><div class="code-actions">${canWeb?`<button class="run-btn" data-code="${enc}">▶ Preview</button>`:""}${canMusic?`<button class="sage play-music-btn" data-code="${enc}">♪ Play</button>`:""}<button class="secondary copy-btn" data-code="${enc}">Copy</button></div></div><pre>${escapeHtml(code)}</pre></div>`;
+    return `<div class="code-box"><div class="code-head"><span>${escapeHtml(l)}</span><div class="code-actions">${canWeb?`<button class="run-btn" data-code="${enc}">▶ Preview 3D / Web</button>`:""}${canMusic?`<button class="sage play-music-btn" data-code="${enc}">♪ Play Synth</button>`:""}<button class="secondary copy-btn" data-code="${enc}">Copy</button></div></div><pre>${escapeHtml(code)}</pre></div>`;
   }
   function renderPlainSegment(seg) {
     if (!seg) return "";
+    // Detect Raw HTML / SVG / 3D Canvas code even if model forgot backticks
     const hMatch = seg.match(/(<!doctype\s+html[\s\S]*?<\/html>|<html[\s\S]*?<\/html>|<svg[\s\S]*?<\/svg>)/i);
     if (hMatch) {
       const i = hMatch.index;
       return renderPlainSegment(seg.slice(0, i)) + makeCodeBox("html", hMatch[0]) + renderPlainSegment(seg.slice(i + hMatch[0].length));
     }
+    // Detect Raw Music Notation tokens
     const mRe = /(?:[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+(?:\s*\|\s*|\s+)){2,}[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+/i;
     const mM = mRe.exec(seg);
     if (mM) {
