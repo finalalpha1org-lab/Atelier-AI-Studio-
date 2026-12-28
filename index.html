@@ -1132,12 +1132,11 @@
   }
   function renderActiveSkillsStrip() {
     const pinned = pinnedSkillIds.map(id => allSkills.find(s => s.id === id)).filter(Boolean);
-    if (!pinned.length) { activeSkillsStrip.innerHTML = `<span style="font-size:10px; color:var(--muted);">No pinned skills (Auto-Router active)</span>`; return; }
-    activeSkillsStrip.innerHTML = pinned.map(s => `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}">✕</button></span>`).join("");
-    activeSkillsStrip.querySelectorAll("[data-unpin]").forEach(b => {
-      b.onclick = () => { pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin); renderActiveSkillsStrip(); syncPinnedCardsUI(); };
-    });
-  }
+    if (!pinned.length) {
+      activeSkillsStrip.innerHTML = `<span style="font-size:10px; color:var(--muted);">${autoSkillEnabled ? "No pinned skills (Auto-Router active)" : "No skills active (Raw model)"}</span>`;
+      return;
+    }
+    }
   function syncPinnedCardsUI() {
     skillGrid.querySelectorAll("[data-pin]").forEach(btn => {
       const isP = pinnedSkillIds.includes(btn.dataset.pin);
@@ -1222,6 +1221,8 @@
     if (!sel.length) sel.push(allSkills.find(s => s.id === "qa-precision-tutor"));
     return sel.slice(0, 2);
   }
+  if (!sel.length && autoSkillEnabled) sel.push(allSkills.find(s => s.id === "qa-precision-tutor"));
+    return sel.slice(0, 2);
 
   // 7. CONTINUOUS ENGLISH VOICE + LOW-RAM WHISPER MIC
   function getAudioContextSafe() {
@@ -1536,6 +1537,8 @@
     addUserMsg((raw + (atts.length ? `\n[Attached: ${atts.map(a => a.name).join(", ")}]` : "")).trim());
     const skills = resolveActiveSkills(raw, atts);
     const sys = skills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n") + "\n\nRule: Be concise. Never repeat sentences.";
+    const sys = (skills.length ? skills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n") + "\n\n" : "") +
+      "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image/video, say NO and tell the user to switch to the Image tab (SDXS-512 / Janus-Pro) or Video tab (Wan 2.2 / sd-server). Be concise and never repeat sentences.";
     const perFile = Math.floor(getCtxCharBudget() / Math.max(1, atts.length));
     const fc = atts.length ? "\n\n--- ATTACHED DATA ---\n" + atts.map(a => `File: ${a.name} (${a.kind})\n${(a.extractedText || a.summary || "").slice(0, perFile)}`).join("\n---\n") : "";
     history.push({ role: "user", content: (raw || "Analyze the attached file(s).") + fc });
