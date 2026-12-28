@@ -481,7 +481,7 @@
   </div>
 </div>
 
-<!-- Live HTML Preview Modal (Pointer-Lock Enabled for 3D Games) -->
+<!-- Live HTML Preview Modal -->
 <div id="previewModal" class="modal">
   <div class="modal-bar"><span class="serif" style="font-weight:700;">🌐 Live 3D / Web Sandbox Preview</span><button id="closePreview" class="danger">Close</button></div>
   <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
@@ -577,7 +577,7 @@
     return tfModule;
   }
 
-  // 2. BROWSER IMAGE DIFFUSION CONFIGS
+  // 2. BROWSER IMAGE CONFIGS
   const SD_CONFIGS = {
     sdxs: {
       name:"SDXS-512 DreamShaper", cacheName:"sdxs-onnx-cache-v1", packName:"sdxs-512-offline.sdpack",
@@ -596,7 +596,7 @@
     }
   };
 
-  // 3. 1,224+ SKILL REGISTRY (Hardened Prompts)
+  // 3. 1,224+ SKILL REGISTRY (Clean, Hardened Prompts)
   const FLAGSHIP_SKILLS = [
     { id:"3d-game-developer", name:"3D Game Developer (Three.js / WebGL)", cat:"Media & Vision", kw:["3d","game","three","three.js","webgl","webgpu","mesh","physics","arcade","fps"], prompt:"Act as an Expert 3D Game & WebGL/WebGPU Developer. When tasked with building a 3D game, ALWAYS produce a complete, self-contained HTML file in a single ```html code block importing Three.js (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js), lights, shadows, textures, camera controls (OrbitControls or PointerLock), collision physics, and an interactive requestAnimationFrame render loop with keyboard/touch controls so the user can immediately click ▶ Preview and PLAY the 3D game inside the browser sandbox!" },
     { id:"babylon-3d-architect", name:"Babylon.js 3D Architect", cat:"Media & Vision", kw:["babylon","babylon.js","pbr","3d","vr","engine"], prompt:"Act as a Babylon.js 3D Architect. Deliver complete runnable ```html code importing Babylon.js CDN (https://cdn.babylonjs.com/babylon.js) with procedural materials, PBR lighting, and interactive controls." },
@@ -658,7 +658,7 @@
     const list = [...customSkills.map(s => ({ ...s, isCustom: true })), ...FLAGSHIP_SKILLS]; let idx = 1;
     for (const d of SKILL_DOMAINS) for (const r of SKILL_ROLES) {
       list.push({ id:`mx-${idx++}`, name:`${d.label} — ${r}`, cat:d.cat, kw:[...d.kw,...r.toLowerCase().split(/[\s&-]+/)],
-        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and non-repetitive.${d.cat==="Music & Composers"?" Include a playable ```music or ```html audio block when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design"||d.cat==="Media & Vision")?" Output runnable ```html when building UI or games.":""}` });
+        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and non-repetitive.${d.cat==="Music & Composers"?" Include an original ```music block with NOTE:BEATS when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design"||d.cat==="Media & Vision")?" Output runnable ```html when building UI or games.":""}` });
     }
     return list;
   }
@@ -691,7 +691,7 @@
   let activeImgEngine=null, activeSdKey=null, janusProcessor=null, janusModel=null, lastRawCanvas=null, lastImgUrl=null, lastImgSizeLabel="", activeSynthCtx=null, sharedAudioCtx=null, vidRefDataUrl=null;
   let webSearchActive = false;
 
-  // 4. LIVE WEB SEARCH & INSTANT URL / GITHUB FETCHER (CORS-Safe via Jina)
+  // 4. LIVE WEB SEARCH & INSTANT URL / GITHUB FETCHER
   webSearchToggleBtn.onclick = () => {
     webSearchActive = !webSearchActive;
     webSearchToggleBtn.textContent = webSearchActive ? "🌐 Web: ON" : "🌐 Web: OFF";
@@ -1126,7 +1126,7 @@
       else if (mime.startsWith("image/")||["png","jpg","jpeg","webp","gif","bmp"].includes(ext)) {
         att.kind="Image"; const url=URL.createObjectURL(file); att.thumbUrl=url;
         const img=await new Promise((res,rej)=>{const i=new Image();i.onload=()=>res(i);i.onerror=rej;i.src=url;});
-        const c=document.createElement("canvas"); c.width=img.width; c.height=img.height; c.getContext("2d").drawImage(img,0,0);
+        const c = document.createElement("canvas"); c.width=img.width; c.height=img.height; c.getContext("2d").drawImage(img,0,0);
         const col=domColors(c); let ocr=""; try{ocr=await runOCR(c);}catch{}
         att.extractedText=`Image ${img.width}x${img.height}, Colors: ${col}`+(ocr?`\nOCR:\n${ocr}`:"");
         const vs=await getTagStats("smolvlm");
@@ -1154,7 +1154,7 @@
     renderAttachTray();
   };
 
-  // 11. CHAT ENGINE (Safe Smart GPU Allocation & Clean Standard Sampling)
+  // 11. CHAT ENGINE (Fixed: Safe String Detection for File & URL Payloads)
   async function unloadImageModels() {
     await janusModel?.dispose?.().catch(()=>{}); janusModel=null; janusProcessor=null; activeImgEngine=null; activeSdKey=null;
     imgPromptEl.disabled=true; genImgBtn.disabled=true; unloadImgBtn.disabled=true;
@@ -1179,8 +1179,9 @@
         webllmEngine=await webllmModule.CreateMLCEngine(id,{initProgressCallback:p=>{progressFill.style.width=Math.max(2,Math.round((p.progress||0)*100))+"%";st=p.text||`${Math.round((p.progress||0)*100)}%`;progressText.textContent=`⏳ [${Math.floor((Date.now()-t0)/1000)}s] ${st}`;}},isMobileDevice?{context_window_size:2048}:undefined);
         activeChatEngine="webllm";
       } else {
-        // Smart GPU Allocation: K-quants (Q4_K_M) on mobile devices have float16 dequantization bugs in WebGPU shaders. Auto WebGPU safely uses CPU SIMD for K-quants on mobile, while allowing Q4_0 and desktop PC GPUs.
-        const isKQuant = payload.includes("_K_") || payload.includes("IQ") || payload.includes("-K");
+        // Safe Model Name detection (works for BOTH File objects and String URLs)
+        const modelStr = (typeof payload === "string" ? payload : (payload?.name || label || "")).toUpperCase();
+        const isKQuant = modelStr.includes("_K_") || modelStr.includes("IQ") || modelStr.includes("-K");
         const useGpu = (backendSelect.value === "auto" && hasWebGPU) && (!isMobileDevice || !isKQuant);
         const params = {
           n_ctx: parseInt(ctxSelect.value, 10) || 1024,
@@ -1215,7 +1216,6 @@
     promptEl.style.height = "auto";
 
     let liveWebContext = "";
-    // Detect URLs pasted in prompt (e.g. GitHub link)
     const urlMatches = raw.match(/https?:\/\/[^\s]+/gi);
     if (urlMatches && urlMatches.length > 0) {
       for (const targetUrl of urlMatches.slice(0, 2)) {
@@ -1227,7 +1227,6 @@
         }
       }
     }
-    // Only search the web if Web: ON and prompt is not a single greeting word
     const isTrivialGreeting = /^(hi|hello|hey|test|sup|yo|gm|gn)\b/i.test(raw.trim());
     if (webSearchActive && !isTrivialGreeting && raw.trim().length > 3) {
       try {
@@ -1260,7 +1259,6 @@
 
     try {
       const msgs = [{ role: "system", content: sys }, ...history];
-      // Clean, standard sampling parameters without logit-destroying additive penalties
       const stream = activeChatEngine === "webllm"
         ? await webllmEngine.chat.completions.create({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.9, max_tokens: 1024 })
         : await wllama.createChatCompletion({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.85, max_tokens: 512, abortSignal: abortCtrl.signal });
