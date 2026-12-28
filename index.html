@@ -244,9 +244,10 @@
 
     <main id="chat" class="chat">
       <div class="msg system-note">
-        <b class="serif" style="color:var(--brass);">Atelier AI v8.0 — Complete Local Studio</b><br/>
-        • <b>Chat tab = Text-Only LLMs.</b> To generate images use <b>🎨 Image</b> (local WebGPU, no cloud filter). For real T2V/I2V video use <b>🎬 Video</b> (PC `Wan 2.2` / `LTX-2.3` / `sd-server`).<br/>
-        • <b>18+ Uncensored Gate:</b> Tap <b>🔒 18+ Uncensored</b> in the top bar to unlock unfiltered/abliterated GGUFs &amp; local PC image/video links.
+        <b class="serif" style="color:var(--brass);">Atelier AI v8.0 — Live Web Connected Studio</b><br/>
+        • <b>Live Web Search:</b> Toggle <b>🌐 Search: ON</b> in the composer to search the live web automatically before answering.<br/>
+        • <b>Live URL Reader:</b> Paste any <code>http://</code> or <code>https://</code> link in your prompt—the app reads its full live article into the context window.<br/>
+        • <b>Interactive 3D Games &amp; Code:</b> Models can generate complete <b>Three.js, WebGL, Babylon.js</b> games—click <b>▶ Preview</b> to launch immediately in the live sandbox!
       </div>
     </main>
 
@@ -256,6 +257,7 @@
       <div class="composer-tools">
         <label for="anyFileInput" class="secondary" style="padding:4px 8px; border-radius:6px; border:1px solid var(--border); background:var(--panel-2); cursor:pointer; font-size:10.5px;">📎 Attach File</label>
         <input type="file" id="anyFileInput" style="display:none;" />
+        <button id="webSearchToggleBtn" class="secondary" title="Search the live internet for answers">🌐 Search: OFF</button>
         <button id="voiceWebBtn" class="secondary">🎙️ Voice</button>
         <button id="voiceWhisperBtn" class="secondary">🎙️ Whisper</button>
         <button id="stopMusicBtn" class="secondary" style="display:none;">⏹ Stop Synth</button>
@@ -266,7 +268,7 @@
       </div>
       <div id="voiceStatus" class="mic-status-msg"></div>
       <div class="composer">
-        <textarea id="prompt" rows="1" placeholder="Load a model above to Send (or dictate / attach a file)..."></textarea>
+        <textarea id="prompt" rows="1" placeholder="Type, paste a URL, search the web, or attach any file..."></textarea>
         <button id="sendBtn" disabled>Send</button>
         <button id="stopBtn" class="danger" style="display:none;">Stop</button>
       </div>
@@ -277,7 +279,7 @@
   <section id="skillsTab" class="panel-section">
     <div class="sub-controls">
       <div class="row">
-        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (UI/UX, bug, music, composer, rust, python, sql)..." style="flex:1; min-width:160px;" />
+        <input id="skillSearchInput" type="text" placeholder="Search 1,224+ skills (UI/UX, 3D game, bug, music, rust, python, sql)..." style="flex:1; min-width:160px;" />
         <select id="skillCatFilter" style="flex:0 0 auto; min-width:140px;"></select>
       </div>
       <div class="row">
@@ -327,7 +329,7 @@
     <div class="scroll-wrap">
       <div class="card">
         <div class="row" style="justify-content:space-between;"><div class="card-title">🎙️ Whisper Tiny EN (q8 Low-RAM • ~41 MB)</div><span id="whisperStatusPill" class="pill">Checking...</span></div>
-        <div class="card-desc">Offline speech-to-text in 8-bit WASM. Download once before loading a large LLM on mobile.</div>
+        <div class="card-desc">Offline speech-to-text in 8-bit WASM. Pre-cache once here to transcribe without redownloading.</div>
         <div class="row"><button id="cacheWhisperBtn">⬇ Download &amp; Cache</button><button id="exportWhisperBtn" class="secondary">💾 Save .atelierpack</button><button id="clearWhisperBtn" class="danger">Delete</button></div>
       </div>
       <div class="card">
@@ -387,12 +389,11 @@
     </div>
     <div class="img-area">
       <div class="info-box">
-        <b>Browser WebGPU Models (Zero Cloud Safety API):</b> All 4 models above run 100% locally in your browser without external moderation servers, and can be saved as a single <code>.sdpack</code> / <code>.atelierpack</code> file.
+        <b>Browser WebGPU Models (Zero Cloud Safety API):</b> All 4 models run 100% locally in your browser without external moderation servers, and can be saved as a single <code>.sdpack</code> / <code>.atelierpack</code> file.
       </div>
-
       <div id="pcUnfilteredImgCard" class="card" style="display:none; border-color:var(--brass-dim);">
         <div class="card-title">🔓 PC Unfiltered Image Checkpoints (GGUF / Safetensors • ComfyUI &amp; sd-server)</div>
-        <div class="card-desc">Open-weight base checkpoints with no cloud censorship layer (download once for PC GPU):</div>
+        <div class="card-desc">Open-weight base checkpoints with no cloud censorship layer:</div>
         <div class="row">
           <a class="btn-link secondary" href="https://huggingface.co/city96/FLUX.1-schnell-gguf/resolve/main/flux1-schnell-Q4_0.gguf?download=true" target="_blank" rel="noopener">⬇ FLUX.1-schnell Q4_0 (6.77 GB)</a>
           <a class="btn-link secondary" href="https://huggingface.co/city96/FLUX.1-dev-gguf/resolve/main/flux1-dev-Q4_0.gguf?download=true" target="_blank" rel="noopener">⬇ FLUX.1-dev Q4_0 (6.79 GB)</a>
@@ -401,7 +402,6 @@
           <a class="btn-link secondary" href="https://huggingface.co/Lykon/dreamshaper-8-lcm/resolve/main/DreamShaper8_LCM.safetensors?download=true" target="_blank" rel="noopener">⬇ DreamShaper 8 LCM (.safetensors)</a>
         </div>
       </div>
-
       <div class="img-preview" id="imgPreviewBox">
         <span id="imgPlaceholder">Image canvas preview (supports 4K / 8K zoom &amp; PNG export)</span>
         <img id="genImg" alt="Generated AI Image" />
@@ -486,10 +486,10 @@
   </div>
 </div>
 
-<!-- Live HTML Preview Modal -->
+<!-- Live HTML / 3D Game Preview Modal -->
 <div id="previewModal" class="modal">
-  <div class="modal-bar"><span class="serif" style="font-weight:700;">🌐 Live Code Sandbox Preview</span><button id="closePreview" class="danger">Close</button></div>
-  <iframe id="previewFrame" sandbox="allow-scripts"></iframe>
+  <div class="modal-bar"><span class="serif" style="font-weight:700;">🌐 Live Code / 3D Sandbox Preview</span><button id="closePreview" class="danger">Close</button></div>
+  <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-modals allow-forms"></iframe>
 </div>
 
 <!-- Fullscreen Zoomable Image Modal -->
@@ -512,7 +512,7 @@
   const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  // 1. PERSISTENT INDEXEDDB v2
+  // 1. PERSISTENT INDEXEDDB v2 (Zero-RAM Meta Store)
   const IDB_NAME = "atelier_ai_models_v1", IDB_STORE = "files", IDB_META = "meta";
   function openModelDB() {
     return new Promise((res, rej) => {
@@ -601,22 +601,22 @@
     }
   };
 
-  // 3. 1,224+ SKILL REGISTRY (Hardened Prompts Without Verbatim Leaks)
+  // 3. 1,224+ SKILL REGISTRY (Clean Prompts with CDN 3D Game Guidance)
   const FLAGSHIP_SKILLS = [
-    { id:"ui-ux-architect", name:"UI/UX Product Architect", cat:"UI/UX Design", kw:["ui","ux","design","wireframe","layout","typography","figma"], prompt:"Act as a Senior UI/UX Designer. Propose crisp visual hierarchy, spacing tokens, and clean responsive HTML/CSS prototypes inside a ```html fenced code block." },
-    { id:"vintage-ui-crafter", name:"Modern Vintage UI Designer", cat:"UI/UX Design", kw:["vintage","retro","classic","editorial","brass","parchment","theme"], prompt:"Act as a Modern Vintage UI Specialist. Blend editorial typography, warm archival palettes, and responsive CSS inside a ```html fenced code block." },
-    { id:"web-fullstack-preview", name:"Web Developer + Live Preview", cat:"Web Dev", kw:["web","html","css","javascript","react","website","landing","page","preview"], prompt:"Act as an Expert Web Developer. Write clean, complete, self-contained, responsive HTML/CSS/JS inside a single ```html fenced code block so the user can immediately launch Live Preview." },
-    { id:"mobile-app-dev", name:"Mobile App Engineer (iOS/Android)", cat:"Software Dev", kw:["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt:"Act as a Senior Mobile Engineer. Design offline-friendly, memory-safe architectures across iOS, Android, and PWAs." },
+    { id:"ui-ux-architect", name:"UI/UX Product Architect", cat:"UI/UX Design", kw:["ui","ux","design","wireframe","layout","typography","figma"], prompt:"Act as a Senior UI/UX Designer. Propose crisp hierarchy, spacing tokens, and clean responsive HTML/CSS inside ```html fenced blocks." },
+    { id:"vintage-ui-crafter", name:"Modern Vintage UI Designer", cat:"UI/UX Design", kw:["vintage","retro","classic","editorial","brass","parchment","theme"], prompt:"Act as a Modern Vintage UI Specialist. Blend editorial typography, warm palettes, and responsive CSS inside ```html fenced blocks." },
+    { id:"web-fullstack-preview", name:"Web Developer + Live Preview", cat:"Web Dev", kw:["web","html","css","javascript","react","website","landing","page","preview"], prompt:"Act as an Expert Web Developer. Write clean, complete, responsive HTML/CSS/JS inside a single ```html fenced block so the user can immediately launch Live Preview." },
+    { id:"mobile-app-dev", name:"Mobile App Engineer (iOS/Android)", cat:"Software Dev", kw:["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt:"Act as a Senior Mobile Engineer. Design offline-friendly, memory-safe iOS, Android, and PWA architectures." },
     { id:"software-architect", name:"Software Systems Architect", cat:"Software Dev", kw:["software","architecture","system","rust","c++","python","java","c#","app"], prompt:"Act as a Principal Software Engineer. Design clean modular architectures and memory-safe implementations." },
     { id:"bug-hunter-pro", name:"Bug Hunter & Root-Cause Detective", cat:"Bug Hunter", kw:["bug","error","crash","fix","debug","trace","exception","broken","issue"], prompt:"Act as an Elite Bug Hunter. Isolate root causes step-by-step and provide exact corrected code." },
-    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an Application Security Auditor. Identify OWASP vulnerabilities and supply hardened fixes." },
-    { id:"api-webhook-debugger", name:"API & Network Debugger", cat:"Bug Hunter", kw:["api","cors","fetch","http","webhook","timeout","404","500","endpoint"], prompt:"Act as a Network & API Debugger. Diagnose CORS, TLS, payload schemas, and HTTP status issues." },
+    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an App Security Auditor. Identify OWASP flaws and supply hardened fixes." },
+    { id:"api-webhook-debugger", name:"API & Network Debugger", cat:"Bug Hunter", kw:["api","cors","fetch","http","webhook","timeout","404","500","endpoint"], prompt:"Act as a Network & API Debugger. Diagnose CORS, TLS, payloads, and HTTP statuses." },
     { id:"code-translator", name:"Polyglot Code Translator", cat:"Software Dev", kw:["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt:"Act as a Polyglot Code Translator. Translate code accurately across Rust, C++, C#, Python, Java, and JS/Web." },
-    { id:"sql-data-architect", name:"Database & SQL Architect", cat:"Data & AI", kw:["sql","database","query","schema","excel","csv","analytics"], prompt:"Act as a Database Architect. Design normalized schemas, indexes, and safe parameterized SQL." },
-    { id:"python-automation", name:"Python Automation & Data Pro", cat:"Software Dev", kw:["python","script","csv","pandas","scrape","automate","cli"], prompt:"Act as a Senior Python Engineer. Deliver clean idiomatic Python scripts with minimal dependencies." },
-    { id:"game-canvas-builder", name:"HTML5 Game & Canvas Builder", cat:"Media & Vision", kw:["game","canvas","sprite","physics","arcade","2d","animation"], prompt:"Act as an Indie Game Developer. Build playable HTML5 Canvas games with smooth requestAnimationFrame loops inside a single ```html code block." },
-    { id:"music-composer-synth", name:"Music Composer (Playable Synth)", cat:"Music & Composers", kw:["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt:"Act as a Music Composer. Create a NEW, original melody & chord progression (never copy examples). State key & BPM briefly, then output notes inside a ```music ... ``` block using NOTE:BEATS format (e.g. notes like C4:0.5, chords like Dm:1, separated by spaces and | bars) so the user can play it in the synth!" },
-    { id:"classical-orchestrator", name:"Classical & Film Score Composer", cat:"Music & Composers", kw:["orchestra","symphony","cinematic","classical","violin","cello","score"], prompt:"Act as a Classical Film Composer. Structure original motif development and output a playable progression in a ```music ... ``` block." },
+    { id:"sql-data-architect", name:"Database & SQL Architect", cat:"Data & AI", kw:["sql","database","query","schema","excel","csv","analytics"], prompt:"Act as a Database Architect. Design normalized schemas and safe parameterized SQL." },
+    { id:"python-automation", name:"Python Automation & Data Pro", cat:"Software Dev", kw:["python","script","csv","pandas","scrape","automate","cli"], prompt:"Act as a Senior Python Engineer. Deliver clean idiomatic scripts with minimal dependencies." },
+    { id:"game-canvas-builder", name:"3D & HTML5 Game Developer", cat:"Media & Vision", kw:["game","3d","three.js","babylon","canvas","webgl","webgpu","arcade","physics"], prompt:"Act as an Expert 3D Game & WebGL/WebGPU Developer. When building games or 3D scenes, write a single complete, self-contained, working ```html block with CDN scripts (e.g. Three.js: `https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js`), complete scene setup, camera, lights, meshes, keyboard/touch controls, and requestAnimationFrame render loop so the user can immediately play it in Live Preview." },
+    { id:"music-composer-synth", name:"Music Composer (Playable Synth)", cat:"Music & Composers", kw:["music","compose","melody","chord","song","piano","beat","tempo","harmony","notes"], prompt:"Act as an Expert Music Composer. Create a NEW, original melody and chord progression (never copy examples). State key and tempo (BPM) briefly, then output notes strictly inside ```music ... ``` using NOTE:BEATS format (e.g. notes like C4:0.5, chords like Dm:1, separated by spaces and | bars) so the user can play it in the synth!" },
+    { id:"classical-orchestrator", name:"Classical & Film Score Composer", cat:"Music & Composers", kw:["orchestra","symphony","cinematic","classical","violin","cello","score"], prompt:"Act as a Film Composer. Structure original motif development and output a playable progression in a ```music ... ``` block." },
     { id:"lofi-beat-producer", name:"Lo-Fi & Synthwave Producer", cat:"Music & Composers", kw:["lofi","lo-fi","synthwave","chill","jazz","7th","groove","drum","bass"], prompt:"Act as a Lo-Fi Producer. Craft an original warm 7th chord progression and output it inside a ```music ... ``` block." },
     { id:"audio-analyst-skill", name:"Audio & Song Signal Analyst", cat:"Music & Composers", kw:["mp3","wav","audio","bpm","loudness","pitch","transcript","vocals"], prompt:"Act as an Audio Engineer. Critique mix balance, tempo, pitch, and transcript from attached audio files." },
     { id:"video-director-analyst", name:"Video & Film Analyst", cat:"Media & Vision", kw:["video","mp4","mov","frames","scene","clip","editing","cinema"], prompt:"Act as a Film Editor & Visual Analyst. Analyze video metadata, keyframes, and audio transcript." },
@@ -664,7 +664,7 @@
     const list = [...customSkills.map(s => ({ ...s, isCustom: true })), ...FLAGSHIP_SKILLS]; let idx = 1;
     for (const d of SKILL_DOMAINS) for (const r of SKILL_ROLES) {
       list.push({ id:`mx-${idx++}`, name:`${d.label} — ${r}`, cat:d.cat, kw:[...d.kw,...r.toLowerCase().split(/[\s&-]+/)],
-        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and non-repetitive.${d.cat==="Music & Composers"?" Include an original ```music block with NOTE:BEATS when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design")?" Output runnable ```html when building UI.":""}` });
+        prompt:`Operate with "${d.label} — ${r}" skill. Be concise and non-repetitive.${d.cat==="Music & Composers"?" Include an original ```music block with NOTE:BEATS when composing.":""}${(d.cat==="Web Dev"||d.cat==="UI/UX Design"||d.cat==="Media & Vision")?" Output runnable ```html when building UI or games.":""}` });
     }
     return list;
   }
@@ -675,7 +675,8 @@
   const gpuStatus=$("gpuStatus"), skillCountBadge=$("skillCountBadge"), localFileInput=$("localFileInput"), filePickLabel=$("filePickLabel"), modelSelect=$("modelSelect");
   const downloadFileBtn=$("downloadFileBtn"), loadOnlineBtn=$("loadOnlineBtn"), backendSelect=$("backendSelect"), ctxSelect=$("ctxSelect"), autoSkillBtn=$("autoSkillBtn");
   const activeSkillsStrip=$("activeSkillsStrip"), clearBtn=$("clearBtn"), progressWrap=$("progressWrap"), progressFill=$("progressFill"), progressText=$("progressText");
-  const chatEl=$("chat"), attachTray=$("attachTray"), anyFileInput=$("anyFileInput"), voiceWebBtn=$("voiceWebBtn"), voiceWhisperBtn=$("voiceWhisperBtn"), stopMusicBtn=$("stopMusicBtn");
+  const chatEl=$("chat"), attachTray=$("attachTray"), anyFileInput=$("anyFileInput");
+  const webSearchToggleBtn=$("webSearchToggleBtn"), voiceWebBtn=$("voiceWebBtn"), voiceWhisperBtn=$("voiceWhisperBtn"), stopMusicBtn=$("stopMusicBtn");
   const micStatusBar=$("micStatusBar"), micTimer=$("micTimer"), micMeterFill=$("micMeterFill"), voiceStatus=$("voiceStatus"), promptEl=$("prompt"), sendBtn=$("sendBtn"), stopBtn=$("stopBtn");
   const previewModal=$("previewModal"), previewFrame=$("previewFrame"), closePreview=$("closePreview");
   const skillSearchInput=$("skillSearchInput"), skillCatFilter=$("skillCatFilter"), skillsSummary=$("skillsSummary"), skillGrid=$("skillGrid");
@@ -695,6 +696,7 @@
   let isGenerating=false, abortCtrl=null, history=[], timerHandle=null, pendingAttachments=[];
   let tfModule=null, whisperPipe=null, vlmProcessor=null, vlmModel=null, ortModule=null, sdTokenizers={};
   let activeImgEngine=null, activeSdKey=null, janusProcessor=null, janusModel=null, lastRawCanvas=null, lastImgUrl=null, lastImgSizeLabel="", activeSynthCtx=null, sharedAudioCtx=null, vidRefDataUrl=null;
+  let webSearchEnabled = false;
 
   // 4. 18+ AGE GATE
   const UNCENSORED_LLMS = [
@@ -754,7 +756,64 @@
     gpuStatus.textContent = "CPU WASM"; gpuStatus.className = "pill ok";
   })();
 
-  // 5. OFFLINE MODELS & .SDPACK / .ATELIERPACK
+  // 5. LIVE WEB SEARCH & INSTANT URL READER ENGINE
+  webSearchToggleBtn.onclick = () => {
+    webSearchEnabled = !webSearchEnabled;
+    webSearchToggleBtn.textContent = webSearchEnabled ? "🌐 Search: ON" : "🌐 Search: OFF";
+    webSearchToggleBtn.className = webSearchEnabled ? "sage" : "secondary";
+  };
+
+  async function fetchLiveUrlMarkdown(url) {
+    try {
+      const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 9000);
+      const res = await fetch(`https://r.jina.ai/${url}`, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok) {
+        const text = await res.text();
+        if (text && text.length > 50) return text.slice(0, 7000);
+      }
+    } catch (e) { console.warn("Jina reader fallback:", e); }
+
+    try {
+      const res = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(url)}`);
+      if (res.ok) {
+        const data = await res.json(), parser = new DOMParser();
+        const doc = parser.parseFromString(data.contents, "text/html");
+        doc.querySelectorAll("script, style, noscript, nav, footer, header").forEach(el => el.remove());
+        const clean = doc.body.innerText.replace(/\s+/g, " ").trim();
+        if (clean.length > 50) return clean.slice(0, 7000);
+      }
+    } catch (e) {}
+    throw new Error("Could not fetch URL content (CORS or server offline)");
+  }
+
+  async function performLiveWebSearch(query) {
+    try {
+      const ctrl = new AbortController(), tid = setTimeout(() => ctrl.abort(), 9000);
+      const res = await fetch(`https://s.jina.ai/${encodeURIComponent(query)}`, { signal: ctrl.signal });
+      clearTimeout(tid);
+      if (res.ok) {
+        const text = await res.text();
+        if (text && text.length > 60) return text.slice(0, 5000);
+      }
+    } catch (e) { console.warn("Jina search fallback:", e); }
+
+    try {
+      const res = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json&no_html=1&skip_disambig=1`);
+      if (res.ok) {
+        const data = await res.json();
+        let summary = data.AbstractText || "";
+        if (data.RelatedTopics?.length) {
+          const topics = data.RelatedTopics.slice(0, 4).map(t => t.Text).filter(Boolean).join("\n- ");
+          if (topics) summary += "\n\nRelated Topics:\n- " + topics;
+        }
+        if (summary) return summary;
+      }
+    } catch (e) {}
+    return "(No live web search results found or offline)";
+  }
+
+  // 6. OFFLINE MODELS & .SDPACK / .ATELIERPACK
   async function countSdCached(key) {
     try { const cfg = SD_CONFIGS[key], cache = await caches.open(cfg.cacheName); let n = 0; for (const u of Object.values(cfg.urls)) if (await cache.match(u)) n++; return n; } catch { return 0; }
   }
@@ -864,7 +923,7 @@
   importPackInput.onchange = async (e) => { const f=e.target.files?.[0]; if(!f)return; importPackInput.value=""; try { const n=await importAtelierPack(f); setOfflineProgress(100, `✅ Restored ${n} files!`); } catch(err){ setOfflineProgress(0,"❌ "+err.message); } };
   importSdPackInput.onchange = async (e) => { const f=e.target.files?.[0]; if(!f)return; importSdPackInput.value=""; try { await importSDPack(f, setOfflineProgress); } catch(err){ setOfflineProgress(0,"❌ "+err.message); } };
 
-  // 6. ANTI-LOOP GUARD
+  // 7. ANTI-LOOP GUARD
   function detectLoopReason(text) {
     if (text.length < 60) return null; const tail = text.slice(-520);
     for (let o = 0; o <= 8; o++) {
@@ -889,7 +948,7 @@
     return t;
   }
 
-  // 7. SKILLS UI (ALL 1,224+ VIRTUALIZED) & CLEAN AUTO-ROUTER
+  // 8. SKILLS UI (ALL 1,224+ VIRTUALIZED) & CLEAN AUTO-ROUTER
   function populateSkillCategories() {
     const cnt = {}; for (const s of allSkills) cnt[s.cat] = (cnt[s.cat] || 0) + 1;
     skillCatFilter.innerHTML = `<option value="All Categories">All Categories (${allSkills.length})</option>` + Object.keys(cnt).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cnt[c]})</option>`).join("");
@@ -952,7 +1011,7 @@
       const txt = (q + " " + atts.map(a => `${a.name} ${a.kind}`).join(" ")).toLowerCase(), toks = txt.split(/[^a-z0-9#+]+/).filter(t => t.length >= 2);
       let best = null, bs = 0;
       for (const s of allSkills) {
-        if (sel.some(p => p.id === s.id || (p.cat === s.cat))) continue; // Deduplicate same category
+        if (sel.some(p => p.id === s.id || (p.cat === s.cat))) continue;
         let sc = 0; for (const k of s.kw) { if (toks.includes(k)) sc += 3; else if (k.length > 3 && txt.includes(k)) sc += 2; }
         if (s.id.startsWith("mx-")) sc *= .85;
         if (sc > bs) { bs = sc; best = s; }
@@ -963,7 +1022,7 @@
     return sel.slice(0, 2);
   }
 
-  // 8. CONTINUOUS ENGLISH VOICE + LOW-RAM q8 WHISPER MIC
+  // 9. CONTINUOUS ENGLISH VOICE + LOW-RAM q8 WHISPER MIC
   function getAudioCtxSafe() { const AC = window.AudioContext || window.webkitAudioContext; if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC(); if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {}); return sharedAudioCtx; }
   function resample16k(s, sr) { if (sr === 16000) return s; const r = sr / 16000, n = Math.max(1, Math.floor(s.length / r)), o = new Float32Array(n); for (let i = 0; i < n; i++) { const p = i * r, x = Math.floor(p), f = p - x; o[i] = (s[x]||0) + ((s[Math.min(x+1, s.length-1)]||0) - (s[x]||0)) * f; } return o; }
   async function decode16k(ab) { const ctx = getAudioCtxSafe(), buf = await ctx.decodeAudioData(ab.slice(0)), off = new OfflineAudioContext(1, Math.max(1, Math.ceil(buf.duration * 16000)), 16000), src = off.createBufferSource(); src.buffer = buf; src.connect(off.destination); src.start(0); return { pcm16k: (await off.startRendering()).getChannelData(0), audioBuf: buf }; }
@@ -1045,12 +1104,12 @@
     } catch (e) { voiceWhisperBtn.textContent = "🎙️ Whisper"; voiceWhisperBtn.className = "secondary"; voiceWebBtn.disabled = false; micStatusBar.classList.remove("open"); voiceStatus.textContent = "❌ " + e.message; }
   };
 
-  // 9. UNIVERSAL FILE READER
+  // 10. UNIVERSAL FILE READER
   function getCtxBudget() { const c = parseInt(ctxSelect.value, 10) || 1024; return c >= 4096 ? 8500 : (c >= 2048 ? 4000 : 1900); }
   function analyzeAudio(buf) {
     const ch = buf.getChannelData(0), sr = buf.sampleRate; let pk = 0, sq = 0;
     for (let i = 0; i < ch.length; i += 4) { const v = Math.abs(ch[i]); if (v > pk) pk = v; sq += v * v; }
-    const hop = Math.floor(sr * .02), env = []; for (let i = 0; i + hop < ch.length && env.length < 1500; i += hop) { let e = 0; for (let j = 0; j < hop; j += 4) e += Math.abs(ch[i+j]); env.push(e/(hop/4)); }
+    const rms = Math.sqrt(sumSq / Math.max(1, ch.length / 4)), hop = Math.floor(sr * .02), env = []; for (let i = 0; i + hop < ch.length && env.length < 1500; i += hop) { let e = 0; for (let j = 0; j < hop; j += 4) e += Math.abs(ch[i+j]); env.push(e/(hop/4)); }
     let bl = 0, bc = -1; for (let l = Math.round((60/180)/.02); l <= Math.round((60/60)/.02) && l < env.length/2; l++) { let c = 0; for (let i = 0; i < env.length - l; i++) c += env[i]*env[i+l]; if (c > bc) { bc = c; bl = l; } }
     const bpm = bl > 0 ? Math.round(60 / (bl * .02)) : 0, ws = Math.max(0, Math.floor(ch.length/2)-2048), N = Math.min(2048, ch.length-ws); let mm = 0, df = 0;
     for (let k = 4; k < N/4; k++) { const f = k*sr/N; if (f < 65 || f > 1400) continue; let re = 0, im = 0; for (let n = 0; n < N; n += 2) { const a = 2*Math.PI*k*n/N; re += ch[ws+n]*Math.cos(a); im -= ch[ws+n]*Math.sin(a); } if (re*re+im*im > mm) { mm = re*re+im*im; df = f; } }
@@ -1118,7 +1177,7 @@
     renderAttachTray();
   };
 
-  // 10. CHAT ENGINE (Fixed Text-Only Honesty Rule + Auto-Skill OFF Support)
+  // 11. CHAT ENGINE (With Live URL Auto-Reader & Live Web Search)
   async function unloadImageModels() {
     await janusModel?.dispose?.().catch(()=>{}); janusModel=null; janusProcessor=null; activeImgEngine=null; activeSdKey=null;
     imgPromptEl.disabled=true; genImgBtn.disabled=true; unloadImgBtn.disabled=true;
@@ -1143,15 +1202,15 @@
         activeChatEngine="webllm";
       } else {
         const params={n_ctx:parseInt(ctxSelect.value,10)||1024,n_gpu_layers:(backendSelect.value==="auto"&&hasWebGPU)?9999:0,cache_ram_mib:128,jinja:true};
-        wllama=new Wllama(WLLAMA_PATHS); wllama.setCompat(WLLAMA_COMPAT);
+        wllama = new Wllama(WLLAMA_PATHS); wllama.setCompat(WLLAMA_COMPAT);
         if(type==="file"){progressFill.style.width="40%";await wllama.loadModel([payload],params);}
         else await wllama.loadModelFromUrl(payload,{...params,progressCallback:({loaded,total})=>{if(total>0){progressFill.style.width=Math.max(2,Math.round((loaded/total)*100))+"%";st=`${Math.round((loaded/total)*100)}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;}else st=`${(loaded/1e6).toFixed(1)} MB...`;progressText.textContent=`⏳ [${Math.floor((Date.now()-t0)/1000)}s] ${st}`;}});
         activeChatEngine="wllama";
       }
-      clearInterval(timerHandle); timerHandle=null; history=[]; progressFill.style.width="100%"; progressText.textContent=`✅ Ready: ${label}`;
-      promptEl.placeholder="Ask anything, dictate, or attach a file..."; sendBtn.disabled=false; addNote(`✅ <b>${escapeHtml(label)}</b> loaded!`);
+      clearInterval(timerHandle); timerHandle = null; history = []; progressFill.style.width = "100%"; progressText.textContent = `✅ Ready: ${label}`;
+      promptEl.placeholder = "Ask anything, dictate, paste a URL, or attach a file..."; sendBtn.disabled = false; addNote(`✅ <b>${escapeHtml(label)}</b> loaded!`);
     } catch(err) {
-      clearInterval(timerHandle); timerHandle=null; const m=`${err?.name||"Error"}: ${err?.message||err}`; progressText.textContent="❌ "+m;
+      clearInterval(timerHandle); timerHandle = null; const m=`${err?.name||"Error"}: ${err?.message||err}`; progressText.textContent="❌ "+m;
       addNote(`❌ <b>Load Failed:</b> ${escapeHtml(m)}`); await unloadChatModels();
     } finally { setBusy(false); }
   }
@@ -1163,25 +1222,66 @@
     const raw=promptEl.value.trim(); if((!raw&&!pendingAttachments.length)||!activeChatEngine||isGenerating)return;
     const atts=[...pendingAttachments]; pendingAttachments=[]; renderAttachTray(); promptEl.value=""; promptEl.style.height="auto";
     addUserMsg((raw+(atts.length?`\n[Attached: ${atts.map(a=>a.name).join(", ")}]`:"" )).trim());
+
+    // 1. Live URL Reader (Extract any http/https links mentioned)
+    const detectedUrls = raw.match(/https?:\/\/[^\s<>"'()]+/gi) || [];
+    let liveUrlContext = "";
+    if (detectedUrls.length > 0) {
+      for (const u of detectedUrls.slice(0, 2)) {
+        try {
+          addNote(`🌐 Fetching live web article: <code>${escapeHtml(u)}</code>...`);
+          const body = await fetchLiveUrlMarkdown(u);
+          liveUrlContext += `\n\n--- LIVE WEB PAGE CONTENT (${u}) ---\n${body}\n--- END WEB PAGE ---\n`;
+        } catch (e) {
+          addNote(`⚠️ Could not read ${escapeHtml(u)}: ${e.message}`);
+        }
+      }
+    }
+
+    // 2. Live Web Search (if toggled ON)
+    let liveSearchContext = "";
+    if (webSearchEnabled && raw) {
+      try {
+        addNote(`🔍 Searching live web for: <i>"${escapeHtml(raw)}"</i>...`);
+        const searchResults = await performLiveWebSearch(raw);
+        liveSearchContext = `\n\n--- LIVE INTERNET SEARCH RESULTS ---\n${searchResults}\n--- END SEARCH RESULTS ---\n`;
+      } catch (e) {
+        addNote(`⚠️ Live search error: ${e.message}`);
+      }
+    }
+
     const skills=resolveActiveSkills(raw,atts);
     const sys=(skills.length?skills.map(s=>`[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n")+"\n\n":"")+
-      "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image or video, clearly say NO and tell the user to switch to the Image tab (SDXS-512 / SD-Turbo / Sentinel / Janus-Pro) or Video tab (Wan 2.2 / LTX-2.3 / sd-server). Be concise and never repeat sentences.";
+      "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image or video, clearly say NO and tell the user to switch to the Image tab (SDXS-512 / SD-Turbo / Sentinel / Janus-Pro) or Video tab (Wan 2.2 / LTX-2.3 / sd-server). When given web articles or search results, cite and use them directly. Be concise and never repeat sentences.";
     const pf=Math.floor(getCtxBudget()/Math.max(1,atts.length));
     const fc=atts.length?"\n\n--- ATTACHED DATA ---\n"+atts.map(a=>`File: ${a.name} (${a.kind})\n${(a.extractedText||a.summary||"").slice(0,pf)}`).join("\n---\n"):"";
-    history.push({role:"user",content:(raw||"Analyze the attached file(s).")+fc}); if(history.length>4)history=history.slice(-4);
+    
+    const combinedPrompt = (raw || "Analyze the attached file(s).") + liveUrlContext + liveSearchContext + fc;
+    history.push({role:"user",content:combinedPrompt}); if(history.length>4)history=history.slice(-4);
+    
     const aiBox=createAIMsg(skills.map(s=>s.name)), contentDiv=aiBox.querySelector(".ai-body"), statsDiv=aiBox.querySelector(".stats");
-    isGenerating=true; abortCtrl=new AbortController(); sendBtn.style.display="none"; stopBtn.style.display="inline-block";
+    isGenerating=true; abortCtrl = new AbortController(); sendBtn.style.display="none"; stopBtn.style.display="inline-block";
     const t0=performance.now(); let tok=0, full="", think="", loop=false;
     try {
       const msgs=[{role:"system",content:sys},...history];
-      const stream=activeChatEngine==="webllm"
-        ? await webllmEngine.chat.completions.create({messages:msgs,stream:true,temperature:.65,top_p:.9,repetition_penalty:1.15,frequency_penalty:.35,presence_penalty:.25,max_tokens:1024})
-        : await wllama.createChatCompletion({messages:msgs,stream:true,temperature:.65,top_p:.9,top_k:40,min_p:.05,penalty_repeat:1.18,frequency_penalty:.35,presence_penalty:.25,max_tokens:512,abortSignal:abortCtrl.signal});
+      const stream = activeChatEngine === "webllm"
+        ? await webllmEngine.chat.completions.create({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.9, max_tokens: 1024 })
+        : await wllama.createChatCompletion({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.85, max_tokens: 512, abortSignal: abortCtrl.signal });
+
       for await (const ch of stream) {
         if(abortCtrl.signal.aborted){if(activeChatEngine==="webllm")webllmEngine.interruptGenerate?.();break;}
         const d=ch.choices?.[0]?.delta;
-        if(d?.reasoning_content){think+=d.reasoning_content;tok++;if(!full)contentDiv.innerHTML=`<span style="color:var(--muted);font-size:10.5px;">💭 Thinking... (${think.length} chars)</span>`;if(detectLoopReason(think)){loop=true;abortCtrl.abort();break;}}
-        if(d?.content){full+=d.content;tok++;const lr=detectLoopReason(full);if(lr){full=cleanRepeatedTail(full,lr);loop=true;contentDiv.innerHTML=renderMarkdown(full);abortCtrl.abort();if(activeChatEngine==="webllm")webllmEngine.interruptGenerate?.();break;}contentDiv.innerHTML=renderMarkdown(full);chatEl.scrollTop=chatEl.scrollHeight;}
+        if(d?.reasoning_content){
+          think+=d.reasoning_content;tok++;
+          if(!full)contentDiv.innerHTML=`<span style="color:var(--muted);font-size:10.5px;">💭 Thinking... (${think.length} chars)</span>`;
+          if(detectLoopReason(think)){loop=true;abortCtrl.abort();break;}
+        }
+        if(d?.content){
+          full+=d.content;tok++;
+          const lr=detectLoopReason(full);
+          if(lr){full=cleanRepeatedTail(full,lr);loop=true;contentDiv.innerHTML=renderMarkdown(full);abortCtrl.abort();if(activeChatEngine==="webllm")webllmEngine.interruptGenerate?.();break;}
+          contentDiv.innerHTML=renderMarkdown(full);chatEl.scrollTop=chatEl.scrollHeight;
+        }
       }
       if(!full&&think){full=cleanRepeatedTail(think,detectLoopReason(think));contentDiv.innerHTML=renderMarkdown(full);}
       history.push({role:"assistant",content:full});
@@ -1191,7 +1291,7 @@
   }
   sendBtn.onclick=sendMessage; stopBtn.onclick=()=>abortCtrl?.abort(); promptEl.oninput=()=>{promptEl.style.height="auto";promptEl.style.height=Math.min(promptEl.scrollHeight,110)+"px";};
 
-  // 11. MUSIC SYNTH
+  // 12. MUSIC SYNTH
   const NOTES={C:0,"C#":1,Db:1,D:2,"D#":3,Eb:3,E:4,F:5,"F#":6,Gb:6,G:7,"G#":8,Ab:8,A:9,"A#":10,Bb:10,B:11};
   const CHORDS={"":[0,4,7],m:[0,3,7],"7":[0,4,7,10],maj7:[0,4,7,11],m7:[0,3,7,10],dim:[0,3,6],sus4:[0,5,7]};
   function parseTok(tok){const[sy="",ds]=tok.split(":"),dur=Math.min(4,Math.max(.15,parseFloat(ds)||.5)),s=sy.trim();if(!s||s==="|"||s.toUpperCase()==="R")return{freqs:[],dur};const nm=s.match(/^([A-G][#b]?)(\d)$/i);if(nm){const sm=NOTES[nm[1][0].toUpperCase()+nm[1].slice(1)];if(sm!==undefined)return{freqs:[440*Math.pow(2,((+nm[2]+1)*12+sm-69)/12)],dur};}const cm=s.match(/^([A-G][#b]?)(maj7|m7|sus4|dim|m|7|)$/i);if(cm){const r=NOTES[cm[1][0].toUpperCase()+cm[1].slice(1)],iv=CHORDS[cm[2].toLowerCase()]||[0,4,7];if(r!==undefined)return{freqs:iv.map(i=>440*Math.pow(2,(48+r+i-69)/12)),dur};}return{freqs:[],dur:.25};}
@@ -1199,7 +1299,7 @@
   stopMusicBtn.onclick=stopSynth;
   function playMusicBlock(text){stopSynth();const AC=window.AudioContext||window.webkitAudioContext,ctx=new AC();activeSynthCtx=ctx;stopMusicBtn.style.display="inline-flex";let t=ctx.currentTime+.05;for(const tok of text.replace(/\|/g," ").trim().split(/\s+/).slice(0,120)){const{freqs,dur}=parseTok(tok),len=dur*.5;for(const f of freqs){const o=ctx.createOscillator(),g=ctx.createGain();o.type=freqs.length>1?"triangle":"sine";o.frequency.setValueAtTime(f,t);g.gain.setValueAtTime(.001,t);g.gain.linearRampToValueAtTime(.14/Math.max(1,freqs.length*.7),t+.02);g.gain.exponentialRampToValueAtTime(.001,t+len*.95);o.connect(g);g.connect(ctx.destination);o.start(t);o.stop(t+len);}t+=len;}setTimeout(()=>{if(activeSynthCtx===ctx)stopSynth();},Math.ceil((t-ctx.currentTime)*1000)+200);}
 
-  // 12. IMAGE AI
+  // 13. IMAGE AI
   function updateAspect(){const[w,h]=resSelect.value.split("x").map(Number);imgPreviewBox.classList.toggle("wide",w>h);}
   resSelect.onchange=async()=>{updateAspect();if(lastRawCanvas)await exportFromRaw(lastRawCanvas,"Re-scaling");}; updateAspect();
   function setImgProg(p,m){imgProgressWrap.style.display="flex";imgProgressFill.style.width=Math.max(0,Math.min(100,p))+"%";imgProgressText.textContent=m;}
@@ -1241,6 +1341,7 @@
   unloadImgBtn.onclick=async()=>{await unloadImageModels();loadImgBtn.disabled=false;setImgProg(0,"Unloaded.");};
   purgeImgBtn.onclick=async()=>{await unloadImageModels();loadImgBtn.disabled=false;for(const c of Object.values(SD_CONFIGS))try{await caches.delete(c.cacheName);}catch{}refreshOfflineStatusUI();setImgProg(0,"🧹 SD caches cleared.");};
 
+  function mulberry32(a){return()=>{let t=a+=0x6D2B79F5;t=Math.imul(t^(t>>>15),t|1);t^=t+Math.imul(t^(t>>>7),t|61);return((t^(t>>>14))>>>0)/4294967296;};}
   function makeLatents(n,seed){const r=seed>=0?mulberry32(seed>>>0):Math.random,o=new Float32Array(n);for(let i=0;i<n;i+=2){const u=Math.max(r(),1e-7),v=r(),m=Math.sqrt(-2*Math.log(u));o[i]=m*Math.cos(2*Math.PI*v);if(i+1<n)o[i+1]=m*Math.sin(2*Math.PI*v);}return o;}
   function sharpen3x3(c){const w=c.width,h=c.height,x=c.getContext("2d"),src=x.getImageData(0,0,w,h),dst=x.createImageData(w,h),s=src.data,d=dst.data,k=.14;for(let y=0;y<h;y++){const ym=y>0?y-1:0,yp=y<h-1?y+1:h-1;for(let i=0;i<w;i++){const xm=i>0?i-1:0,xp=i<w-1?i+1:w-1,p=(y*w+i)*4,U=(ym*w+i)*4,D=(yp*w+i)*4,L=(y*w+xm)*4,R=(y*w+xp)*4;for(let ch=0;ch<3;ch++)d[p+ch]=Math.min(255,Math.max(0,s[p+ch]*(1+4*k)-k*(s[U+ch]+s[D+ch]+s[L+ch]+s[R+ch])));d[p+3]=255;}}x.putImageData(dst,0,0);}
   async function upscaleExport(raw,tw,th){
@@ -1300,13 +1401,13 @@
   document.querySelectorAll(".zoom-btn").forEach(b=>b.onclick=()=>{const z=b.dataset.zoom;if(z==="fit"){zoomImgEl.style.width="";zoomImgEl.style.maxWidth="100%";zoomImgEl.style.maxHeight="100%";}else{zoomImgEl.style.maxWidth="none";zoomImgEl.style.maxHeight="none";zoomImgEl.style.width=(zoomImgEl.naturalWidth*+z)+"px";}});
   downloadImgBtn.onclick=()=>{if(!lastImgUrl)return;const a=document.createElement("a");a.href=lastImgUrl;a.download=`atelier-ai-${resSelect.value}.png`;a.click();};
 
-  // 13. VIDEO BRIDGE
+  // 14. VIDEO BRIDGE
   vidServerUrl.oninput=()=>vidOpenUiBtn.href=vidServerUrl.value.trim()||"http://127.0.0.1:8080";
   vidRefImgInput.onchange=async(e)=>{const f=e.target.files?.[0];if(!f)return;vidRefName.textContent=f.name;vidRefDataUrl=await new Promise(r=>{const fr=new FileReader();fr.onload=()=>r(fr.result);fr.readAsDataURL(f);});};
   vidTestBtn.onclick=async()=>{const b=vidServerUrl.value.trim().replace(/\/$/,"");vidStatus.textContent="Testing...";try{const r=await fetch(b+"/v1/models");vidStatus.textContent=r.ok?`✅ Connected to ${b}!`:`⚠ HTTP ${r.status}`;}catch(e){vidStatus.textContent="❌ Unreachable ("+e.message+").";}};
   vidGenBtn.onclick=async()=>{const b=vidServerUrl.value.trim().replace(/\/$/,""),pr=vidPrompt.value.trim();if(!pr)return alert("Enter a prompt.");if(vidModeSelect.value==="i2v"&&!vidRefDataUrl)return alert("Pick a start image.");vidGenBtn.disabled=true;vidStatus.textContent="Sending to local PC server...";try{const r=await fetch(b+"/sdapi/v1/txt2vid",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({prompt:pr,mode:vidModeSelect.value,init_image:vidModeSelect.value==="i2v"?vidRefDataUrl:undefined})});if(!r.ok)throw new Error(`HTTP ${r.status}`);vidPlayer.src=URL.createObjectURL(await r.blob());vidPlayer.style.display="block";vidStatus.textContent="✅ Video ready!";}catch(e){vidStatus.textContent="⚠ "+e.message;}finally{vidGenBtn.disabled=false;}};
 
-  // 14. ROBUST MARKDOWN + AUTO CODE/MUSIC/HTML DETECTOR (Interactive Buttons Even Without Backticks!)
+  // 15. ROBUST MARKDOWN + AUTO CODE/MUSIC/HTML DETECTOR (Interactive Buttons Guaranteed!)
   function escapeHtml(s){return String(s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");}
   function makeCodeBox(lang, code) {
     const l = (lang || "code").toLowerCase(), enc = encodeURIComponent(code);
@@ -1316,13 +1417,13 @@
   }
   function renderPlainSegment(seg) {
     if (!seg) return "";
-    // 1. Detect Raw HTML/SVG (even if model forgot code fences)
+    // Detect raw HTML / SVG even if model forgot code fences
     const hMatch = seg.match(/(<!doctype\s+html[\s\S]*?<\/html>|<html[\s\S]*?<\/html>|<svg[\s\S]*?<\/svg>)/i);
     if (hMatch) {
       const i = hMatch.index;
       return renderPlainSegment(seg.slice(0, i)) + makeCodeBox("html", hMatch[0]) + renderPlainSegment(seg.slice(i + hMatch[0].length));
     }
-    // 2. Detect Raw Music Notation Tokens (e.g. Am:1 C4:0.5 E4:0.5 | F:1 ...)
+    // Detect raw Music tokens (e.g. Am:1 C4:0.5 E4:0.5 | F:1 ...)
     const mRe = /(?:[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+(?:\s*\|\s*|\s+)){2,}[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+/i;
     const mM = mRe.exec(seg);
     if (mM) {
