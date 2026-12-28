@@ -481,12 +481,9 @@
   </div>
 </div>
 
-<!-- Live HTML Preview Modal (With Full Pointer-Lock & Same-Origin for 3D Games) -->
+<!-- Live HTML Preview Modal (Pointer-Lock Enabled for 3D Games) -->
 <div id="previewModal" class="modal">
-  <div class="modal-bar">
-    <span class="serif" style="font-weight:700;">🌐 Live 3D / Web Sandbox Preview</span>
-    <button id="closePreview" class="danger">Close</button>
-  </div>
+  <div class="modal-bar"><span class="serif" style="font-weight:700;">🌐 Live 3D / Web Sandbox Preview</span><button id="closePreview" class="danger">Close</button></div>
   <iframe id="previewFrame" sandbox="allow-scripts allow-same-origin allow-pointer-lock allow-forms"></iframe>
 </div>
 
@@ -580,7 +577,7 @@
     return tfModule;
   }
 
-  // 2. BROWSER IMAGE CONFIGS
+  // 2. BROWSER IMAGE DIFFUSION CONFIGS
   const SD_CONFIGS = {
     sdxs: {
       name:"SDXS-512 DreamShaper", cacheName:"sdxs-onnx-cache-v1", packName:"sdxs-512-offline.sdpack",
@@ -599,7 +596,7 @@
     }
   };
 
-  // 3. 1,224+ SKILL REGISTRY (Three.js 3D Game, Babylon, Tone.js, GitHub source hardened)
+  // 3. 1,224+ SKILL REGISTRY (Hardened Prompts)
   const FLAGSHIP_SKILLS = [
     { id:"3d-game-developer", name:"3D Game Developer (Three.js / WebGL)", cat:"Media & Vision", kw:["3d","game","three","three.js","webgl","webgpu","mesh","physics","arcade","fps"], prompt:"Act as an Expert 3D Game & WebGL/WebGPU Developer. When tasked with building a 3D game, ALWAYS produce a complete, self-contained HTML file in a single ```html code block importing Three.js (https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js), lights, shadows, textures, camera controls (OrbitControls or PointerLock), collision physics, and an interactive requestAnimationFrame render loop with keyboard/touch controls so the user can immediately click ▶ Preview and PLAY the 3D game inside the browser sandbox!" },
     { id:"babylon-3d-architect", name:"Babylon.js 3D Architect", cat:"Media & Vision", kw:["babylon","babylon.js","pbr","3d","vr","engine"], prompt:"Act as a Babylon.js 3D Architect. Deliver complete runnable ```html code importing Babylon.js CDN (https://cdn.babylonjs.com/babylon.js) with procedural materials, PBR lighting, and interactive controls." },
@@ -610,7 +607,7 @@
     { id:"mobile-app-dev", name:"Mobile App Engineer (iOS/Android)", cat:"Software Dev", kw:["ios","android","swift","kotlin","flutter","mobile","pwa","ipa","apk"], prompt:"Act as a Senior Mobile Engineer. Design offline-friendly, memory-safe architectures across iOS, Android, and PWAs." },
     { id:"software-architect", name:"Software Systems Architect", cat:"Software Dev", kw:["software","architecture","system","rust","c++","python","java","c#","app"], prompt:"Act as a Principal Software Engineer. Design clean modular architectures and memory-safe implementations." },
     { id:"bug-hunter-pro", name:"Bug Hunter & Root-Cause Detective", cat:"Bug Hunter", kw:["bug","error","crash","fix","debug","trace","exception","broken","issue"], prompt:"Act as an Elite Bug Hunter. Isolate root causes step-by-step and provide exact corrected code." },
-    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an App Security Auditor. Identify OWASP vulnerabilities and supply hardened fixes." },
+    { id:"security-auditor", name:"Cybersecurity & Code Auditor", cat:"Bug Hunter", kw:["security","xss","sql","injection","auth","vulnerability","audit","csrf"], prompt:"Act as an Application Security Auditor. Identify OWASP vulnerabilities and supply hardened fixes." },
     { id:"code-translator", name:"Polyglot Code Translator", cat:"Software Dev", kw:["translate","convert","port","rust","cpp","c++","python","java","c#","wasm"], prompt:"Act as a Polyglot Code Translator. Translate code accurately across Rust, C++, C#, Python, Java, and JS/Web preserving idioms." },
     { id:"sql-data-architect", name:"Database & SQL Architect", cat:"Data & AI", kw:["sql","database","query","schema","excel","csv","analytics"], prompt:"Act as a Database Architect. Design normalized schemas, indexes, and safe parameterized SQL." },
     { id:"python-automation", name:"Python Automation & Data Pro", cat:"Software Dev", kw:["python","script","csv","pandas","scrape","automate","cli"], prompt:"Act as a Senior Python Engineer. Deliver clean idiomatic Python scripts with minimal dependencies." },
@@ -694,7 +691,7 @@
   let activeImgEngine=null, activeSdKey=null, janusProcessor=null, janusModel=null, lastRawCanvas=null, lastImgUrl=null, lastImgSizeLabel="", activeSynthCtx=null, sharedAudioCtx=null, vidRefDataUrl=null;
   let webSearchActive = false;
 
-  // 4. LIVE WEB SEARCH & INSTANT URL / GITHUB FETCHER (Free, Zero-API, CORS-Safe via Jina)
+  // 4. LIVE WEB SEARCH & INSTANT URL / GITHUB FETCHER (CORS-Safe via Jina)
   webSearchToggleBtn.onclick = () => {
     webSearchActive = !webSearchActive;
     webSearchToggleBtn.textContent = webSearchActive ? "🌐 Web: ON" : "🌐 Web: OFF";
@@ -703,53 +700,37 @@
 
   async function fetchLiveUrl(targetUrl, statusCb) {
     statusCb?.(`Reading live URL: ${targetUrl.slice(0, 35)}...`);
-    // A) If raw GitHub blob, fetch directly via raw.githubusercontent.com (CORS enabled!)
     if (targetUrl.includes("github.com") && targetUrl.includes("/blob/")) {
       const raw = targetUrl.replace("github.com", "raw.githubusercontent.com").replace("/blob/", "/");
-      try {
-        const r = await fetch(raw);
-        if (r.ok) return await r.text();
-      } catch {}
+      try { const r = await fetch(raw); if (r.ok) return await r.text(); } catch {}
     }
-    // B) Jina Reader API (free, returns clean Markdown, CORS-friendly!)
     try {
       const r = await fetch("https://r.jina.ai/" + targetUrl, { headers: { "X-No-Cache": "true" } });
-      if (r.ok) {
-        const txt = await r.text();
-        if (txt && txt.length > 50) return txt.slice(0, 6000);
-      }
+      if (r.ok) { const txt = await r.text(); if (txt && txt.length > 50) return txt.slice(0, 4500); }
     } catch {}
-    // C) AllOrigins CORS Proxy fallback
     try {
       const r = await fetch(`https://api.allorigins.win/get?url=${encodeURIComponent(targetUrl)}`);
       if (r.ok) {
-        const d = await r.json();
-        const doc = new DOMParser().parseFromString(d.contents, "text/html");
+        const d = await r.json(), doc = new DOMParser().parseFromString(d.contents, "text/html");
         doc.querySelectorAll("script,style,noscript,nav,footer,svg").forEach(e => e.remove());
-        return doc.body.innerText.replace(/\s+/g, " ").trim().slice(0, 4500);
+        return doc.body.innerText.replace(/\s+/g, " ").trim().slice(0, 3500);
       }
     } catch {}
-    throw new Error("Could not fetch URL. Target website may be unreachable or private.");
+    throw new Error("Could not fetch URL.");
   }
 
   async function searchLiveWeb(query, statusCb) {
     statusCb?.(`Searching live web: "${query.slice(0, 30)}"...`);
-    // Jina Search API (returns live search snippets in markdown, zero-key, CORS-friendly!)
     try {
       const r = await fetch("https://s.jina.ai/" + encodeURIComponent(query));
-      if (r.ok) {
-        const txt = await r.text();
-        if (txt && txt.length > 80) return txt.slice(0, 4000);
-      }
+      if (r.ok) { const txt = await r.text(); if (txt && txt.length > 80) return txt.slice(0, 1500); }
     } catch {}
-    // DuckDuckGo Instant Answer API fallback
     try {
       const r = await fetch(`https://api.duckduckgo.com/?q=${encodeURIComponent(query)}&format=json`);
       if (r.ok) {
-        const d = await r.json();
-        const snips = [];
+        const d = await r.json(), snips = [];
         if (d.AbstractText) snips.push(`Abstract: ${d.AbstractText} (${d.AbstractURL})`);
-        if (d.RelatedTopics) for (const t of d.RelatedTopics.slice(0, 4)) if (t.Text) snips.push(`• ${t.Text} (${t.FirstURL || ''})`);
+        if (d.RelatedTopics) for (const t of d.RelatedTopics.slice(0, 3)) if (t.Text) snips.push(`• ${t.Text}`);
         if (snips.length) return snips.join("\n\n");
       }
     } catch {}
@@ -935,20 +916,16 @@
     }
     const ss = tail.split(/(?<=[.!?])\s+|\n+/).map(s=>s.trim()).filter(s=>s.length>=20);
     if (ss.length >= 3 && !ss[ss.length-1].startsWith("<") && ss.filter(s=>s===ss[ss.length-1]).length >= 3) return { type:"sentence", unit:ss[ss.length-1], offset:0 };
-    if (/\b([a-zA-Z]{2,})(?:\s+\1){5,}\s*$/i.test(tail)) return { type:"word_spam" };
-    if (/([^\s])\1{23,}$/.test(tail)) return { type:"char_spam" };
     return null;
   }
   function cleanRepeatedTail(t, r) {
     if (!r) return t;
     if (r.type==="phrase" && r.unit) { const cut = t.length - (r.offset||0) - r.unit.length*2; if (cut > 0) return t.slice(0, cut).trimEnd(); }
     if (r.type==="sentence" && r.unit) { const i = t.indexOf(r.unit); if (i !== -1) return t.slice(0, i + r.unit.length).trimEnd(); }
-    if (r.type==="word_spam") return t.replace(/(\b[a-zA-Z]{2,})(?:\s+\1){2,}\s*$/i, "$1");
-    if (r.type==="char_spam") return t.replace(/([^\s])\1{5,}$/, "$1$1$1");
     return t;
   }
 
-  // 8. SKILLS UI & CLEAN AUTO-ROUTER
+  // 8. SKILLS UI (ALL 1,224+ RENDERED)
   function populateSkillCategories() {
     const cnt = {}; for (const s of allSkills) cnt[s.cat] = (cnt[s.cat] || 0) + 1;
     skillCatFilter.innerHTML = `<option value="All Categories">All Categories (${allSkills.length})</option>` + Object.keys(cnt).map(c => `<option value="${escapeHtml(c)}">${escapeHtml(c)} (${cnt[c]})</option>`).join("");
@@ -1177,7 +1154,7 @@
     renderAttachTray();
   };
 
-  // 11. CHAT ENGINE (With Live Web Search & URL Reader Injection + Clean Sampling)
+  // 11. CHAT ENGINE (Safe Smart GPU Allocation & Clean Standard Sampling)
   async function unloadImageModels() {
     await janusModel?.dispose?.().catch(()=>{}); janusModel=null; janusProcessor=null; activeImgEngine=null; activeSdKey=null;
     imgPromptEl.disabled=true; genImgBtn.disabled=true; unloadImgBtn.disabled=true;
@@ -1187,6 +1164,7 @@
     webllmEngine=null; activeChatEngine=null; sendBtn.disabled=true;
   }
   function setBusy(b) { loadOnlineBtn.disabled=b; localFileInput.disabled=b; filePickLabel.classList.toggle("disabled",b); }
+
   async function loadChatModel(type, payload, label) {
     setBusy(true); progressWrap.style.display="flex"; progressFill.style.width="2%";
     const t0=Date.now(); let st=`Loading ${label}...`; clearInterval(timerHandle);
@@ -1201,7 +1179,15 @@
         webllmEngine=await webllmModule.CreateMLCEngine(id,{initProgressCallback:p=>{progressFill.style.width=Math.max(2,Math.round((p.progress||0)*100))+"%";st=p.text||`${Math.round((p.progress||0)*100)}%`;progressText.textContent=`⏳ [${Math.floor((Date.now()-t0)/1000)}s] ${st}`;}},isMobileDevice?{context_window_size:2048}:undefined);
         activeChatEngine="webllm";
       } else {
-        const params={n_ctx:parseInt(ctxSelect.value,10)||1024,n_gpu_layers:(backendSelect.value==="auto"&&hasWebGPU)?9999:0,cache_ram_mib:128,jinja:true};
+        // Smart GPU Allocation: K-quants (Q4_K_M) on mobile devices have float16 dequantization bugs in WebGPU shaders. Auto WebGPU safely uses CPU SIMD for K-quants on mobile, while allowing Q4_0 and desktop PC GPUs.
+        const isKQuant = payload.includes("_K_") || payload.includes("IQ") || payload.includes("-K");
+        const useGpu = (backendSelect.value === "auto" && hasWebGPU) && (!isMobileDevice || !isKQuant);
+        const params = {
+          n_ctx: parseInt(ctxSelect.value, 10) || 1024,
+          n_gpu_layers: useGpu ? 9999 : 0,
+          cache_ram_mib: 128,
+          jinja: true
+        };
         wllama = new Wllama(WLLAMA_PATHS); wllama.setCompat(WLLAMA_COMPAT);
         if(type==="file"){progressFill.style.width="40%";await wllama.loadModel([payload],params);}
         else await wllama.loadModelFromUrl(payload,{...params,progressCallback:({loaded,total})=>{if(total>0){progressFill.style.width=Math.max(2,Math.round((loaded/total)*100))+"%";st=`${Math.round((loaded/total)*100)}% (${(loaded/1e6).toFixed(1)}/${(total/1e6).toFixed(1)} MB)`;}else st=`${(loaded/1e6).toFixed(1)} MB...`;progressText.textContent=`⏳ [${Math.floor((Date.now()-t0)/1000)}s] ${st}`;}});
@@ -1229,7 +1215,7 @@
     promptEl.style.height = "auto";
 
     let liveWebContext = "";
-    // A) Detect any URL pasted directly in user prompt (e.g. GitHub link or website link)
+    // Detect URLs pasted in prompt (e.g. GitHub link)
     const urlMatches = raw.match(/https?:\/\/[^\s]+/gi);
     if (urlMatches && urlMatches.length > 0) {
       for (const targetUrl of urlMatches.slice(0, 2)) {
@@ -1241,8 +1227,9 @@
         }
       }
     }
-    // B) If Web Search toggle is ON, fetch live web search snippets
-    if (webSearchActive) {
+    // Only search the web if Web: ON and prompt is not a single greeting word
+    const isTrivialGreeting = /^(hi|hello|hey|test|sup|yo|gm|gn)\b/i.test(raw.trim());
+    if (webSearchActive && !isTrivialGreeting && raw.trim().length > 3) {
       try {
         const searchResults = await searchLiveWeb(raw, (msg) => { voiceStatus.textContent = msg; });
         if (searchResults) liveWebContext += `\n\n[LIVE WEB SEARCH RESULTS FOR "${raw}"]:\n${searchResults}`;
@@ -1257,9 +1244,12 @@
     const sys = (skills.length ? skills.map(s => `[SKILL: ${s.name}]\n${s.prompt}`).join("\n\n") + "\n\n" : "") +
       "Rules: You are a TEXT-ONLY model inside Atelier AI. You CANNOT generate images or videos directly—if asked to create an image or video, clearly say NO and tell the user to switch to the Image tab (SDXS-512 / SD-Turbo / Sentinel / Janus-Pro) or Video tab (Wan 2.2 / LTX-2.3 / sd-server). When building games or web apps, provide complete runnable ```html code. Be concise and never repeat sentences.";
 
-    const pf = Math.floor(getCtxBudget() / Math.max(1, atts.length + (liveWebContext ? 1 : 0)));
+    const budget = getCtxBudget();
+    const pf = Math.floor(budget / Math.max(1, atts.length + (liveWebContext ? 1 : 0)));
     const fc = atts.length ? "\n\n--- ATTACHED DATA ---\n" + atts.map(a => `File: ${a.name} (${a.kind})\n${(a.extractedText || a.summary || "").slice(0, pf)}`).join("\n---\n") : "";
-    const fullUserPrompt = (raw || "Analyze the request.") + fc + (liveWebContext ? liveWebContext.slice(0, pf * 2) : "");
+    const maxWebChars = budget <= 1900 ? 500 : 1800;
+    const trimmedWeb = liveWebContext ? liveWebContext.slice(0, maxWebChars) : "";
+    const fullUserPrompt = (raw || "Analyze the request.") + fc + trimmedWeb;
 
     history.push({ role: "user", content: fullUserPrompt });
     if (history.length > 4) history = history.slice(-4);
@@ -1270,6 +1260,7 @@
 
     try {
       const msgs = [{ role: "system", content: sys }, ...history];
+      // Clean, standard sampling parameters without logit-destroying additive penalties
       const stream = activeChatEngine === "webllm"
         ? await webllmEngine.chat.completions.create({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.9, max_tokens: 1024 })
         : await wllama.createChatCompletion({ messages: msgs, stream: true, temperature: 0.7, top_p: 0.85, max_tokens: 512, abortSignal: abortCtrl.signal });
@@ -1298,7 +1289,12 @@
       history.push({ role: "assistant", content: full });
       statsDiv.textContent = `${tok} tokens • ${(tok / Math.max((performance.now() - t0) / 1000, 0.1)).toFixed(1)} tok/s` + (loop ? " • 🛡 Anti-Loop Guard" : "");
     } catch (e) {
-      if (!abortCtrl?.signal?.aborted) contentDiv.textContent = "⚠️ " + e.message;
+      const isAbort = abortCtrl?.signal?.aborted || (e.message && e.message.includes("ABORT"));
+      if (!isAbort) {
+        contentDiv.textContent = "⚠️ " + e.message;
+      } else {
+        if (!full) contentDiv.innerHTML = `<span style="color:var(--muted); font-size:11px;">⏹ (Generation stopped)</span>`;
+      }
     } finally {
       isGenerating = false; sendBtn.style.display = "inline-block"; stopBtn.style.display = "none";
       attachCodeButtons(contentDiv); chatEl.scrollTop = chatEl.scrollHeight;
@@ -1432,13 +1428,11 @@
   }
   function renderPlainSegment(seg) {
     if (!seg) return "";
-    // Detect Raw HTML / SVG / 3D Canvas code even if model forgot backticks
     const hMatch = seg.match(/(<!doctype\s+html[\s\S]*?<\/html>|<html[\s\S]*?<\/html>|<svg[\s\S]*?<\/svg>)/i);
     if (hMatch) {
       const i = hMatch.index;
       return renderPlainSegment(seg.slice(0, i)) + makeCodeBox("html", hMatch[0]) + renderPlainSegment(seg.slice(i + hMatch[0].length));
     }
-    // Detect Raw Music Notation tokens
     const mRe = /(?:[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+(?:\s*\|\s*|\s+)){2,}[A-G][#b]?(?:maj7|m7|sus4|dim|m|7|\d)?:[0-9.]+/i;
     const mM = mRe.exec(seg);
     if (mM) {
