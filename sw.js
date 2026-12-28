@@ -1,5 +1,5 @@
 ```javascript
-const CACHE_NAME = "local-ai-v8-shell";
+const CACHE_NAME = "local-ai-v8.4-shell";
 
 self.addEventListener("install", (e) => {
   self.skipWaiting();
