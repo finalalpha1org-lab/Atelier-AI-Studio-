@@ -2,7 +2,7 @@
 
 A zero-backend, privacy-first web application (**Modern Vintage UI**) for running compressed **Large Language Models (LLMs)**, **Sparse MoE Models**, **1,224+ Dynamic AI Skills**, **Voice Dictation**, **Universal File Readers**, **Stable Diffusion Image Generation (up to 8K upscaled)**, and a **Local PC Video Generation Bridge (`Wan 2.2` T2V/I2V)**—with **no API keys** and **persistent offline caching**.
 
-🌐 **Live Site:** https://finalalpha1org-lab.github.io/Local-Ai-/
+🌐 **Live Site:** https://finalalpha1org-lab.github.io/Atelier-AI-Studio-/
 
 ---
 
@@ -126,17 +126,8 @@ This report documents how the **1,224+ Skill System** (`24` Deep Flagship Skills
 
 ---
 
-## 🚀 Setup &amp; Deployment (GitHub Pages)
 
-```text
-├── index.html   # Complete Atelier AI v8.0 application
-├── sw.js        # Service Worker for offline UI shell & runtime caching
-└── README.md    # Documentation, full model catalog & verification report
-```
-
-1. Upload `index.html`, `sw.js`, and `README.md` to the root of your public `Local-Ai-` repository.
-2. Enable **GitHub Pages** (`Settings → Pages → Deploy from a branch → main / (root)`).
-3. Open **https://finalalpha1org-lab.github.io/Local-Ai-/** in **Safari (iOS)** or **Chrome/Edge (Desktop)**.
+ Open **(https://finalalpha1org-lab.github.io/Atelier-AI-Studio-/)** in **Safari (iOS)** or **Chrome/Edge (Desktop)**.
 4. For best mobile stability, visit **📦 Offline** first to cache **Whisper EN (`q8 ~41 MB`)**, **OCR**, and optionally **SmolVLM Vision AI** before loading a chat LLM.
 
 ---
