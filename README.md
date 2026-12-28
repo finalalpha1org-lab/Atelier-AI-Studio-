@@ -1,6 +1,6 @@
 # ⚜ Atelier AI Studio v8.0 — Modern Vintage Local AI
 
-A zero-backend, privacy-first web application (**Modern Vintage UI**) for running compressed **Large Language Models (LLMs)**, **Code Assistants**, **1,224+ Dynamic AI Skills**, **Voice Dictation**, **Universal File Readers**, and **Stable Diffusion Image Generation (up to 8K upscaled)** 100% locally in your browser—with **no API keys** and **persistent offline caching**.
+A zero-backend, privacy-first web application (**Modern Vintage UI**) for running compressed **Large Language Models (LLMs)**, **Sparse MoE Models**, **1,224+ Dynamic AI Skills**, **Voice Dictation**, **Universal File Readers**, **Stable Diffusion Image Generation (up to 8K upscaled)**, and a **Local PC Video Generation Bridge (`Wan 2.2` T2V/I2V)**—with **no API keys** and **persistent offline caching**.
 
 🌐 **Live Site:** https://finalalpha1org-lab.github.io/Local-Ai-/
 
@@ -8,130 +8,151 @@ A zero-backend, privacy-first web application (**Modern Vintage UI**) for runnin
 
 ## ✨ Key Capabilities (v8.0)
 
-- **Modern Vintage UI:** Warm archival espresso, parchment ivory, and burnished brass aesthetic with compact, high-density typography.
-- **Single-File `.gguf` & WebGPU Dual Engine:** Download compressed `.gguf` models once (`⬇ Save .gguf`) and load them anytime offline (`📂 Open Local .gguf Model`), or stream directly via `☁️ Load Online`.
-- **1,224+ Skill Registry + Auto-Skill Router + Custom Builder:** Automatically matches and injects specialized skills (UI/UX, Web/Software Dev, Bug Hunter, Music Composer, Q&A, Document/Media Analysis) + custom `localStorage` skill creation & JSON import/export.
-- **Persistent `📦 Offline Models` Manager (`.atelierpack`):** Pre-cache **Whisper Tiny**, **SmolVLM-256M Vision AI**, and **Tesseract OCR** permanently inside IndexedDB, or export/restore single `.atelierpack` backup files directly to/from Phone Storage.
+- **Modern Vintage UI:** Warm archival espresso, parchment ivory, and burnished brass aesthetic with compact, high-density typography across 5 tabs (`💬 Chat`, `📜 Skills`, `📦 Offline`, `🎨 Image`, `🎬 Video`).
+- **Dual Local LLM Engine (`wllama` `.gguf` + `WebLLM` WebGPU):** Download compressed `.gguf` models once (`⬇ Save .gguf`) and load them anytime offline (`📂 Open Local .gguf Model`), or stream directly via `☁️ Load Online`.
+- **1,224+ Skills (All Visible + Auto-Skill Router + Custom Builder):** Browse **all 1,224+ skills** smoothly in `All Categories` (progressive rendering with category counts), pin up to 2 manual skills, let **Auto-Skill Router** pick dynamically, or create/export/import custom skills (`.json`).
+- **Persistent Offline Cache & Single-File Backups (`📦 Offline`):**
+  - IndexedDB v2 storage with a zero-RAM `meta` index store (avoids loading large model blobs into RAM when checking cache size).
+  - Export/restore single offline packs: **`.atelierpack`** (`Whisper`, `SmolVLM-256M`, `Janus-Pro 1B`) and **`.sdpack`** (`SDXS-512 DreamShaper` Stable Diffusion).
+- **18+ Self-Confirmed Age Gate (`🔒 18+ Uncensored`):** Dynamically unlocks optional open-source **Uncensored / Abliterated** GGUF models after Date-of-Birth confirmation. *(Client-side self-declaration only; users are responsible for outputs of unfiltered local models.)*
 - **Dual Voice Input:**
-  - `🎙️ Voice`: Pure Web Speech API (`EN` / `SI`) with explicit microphone capture permission request (no silent fallback).
-  - `🎙️ Whisper`: Dedicated 100% offline Direct-PCM microphone recorder with a live volume meter, fixed-width timer, and local `whisper-tiny` transcription.
-- **Universal Client-Side File Reader (`📎 Attach File`):** Reads Code/Text, PDF (with OCR fallback for scanned PDFs), Word (`.docx`), Excel (`.xlsx`/`.xls`/`.ods`), Images (OCR + Color Palette + **auto-SmolVLM Vision** when cached), Audio/Songs (Duration, BPM, Loudness, Pitch + **auto-Whisper** when cached), Videos (Keyframes + Audio track), and Binary headers.
-- **Universal Anti-Repetition Loop Guard:** Protects all models (135M to 7B) using native repetition/frequency/presence penalties plus a real-time streaming loop detector that stops and trims repetitive loops cleanly.
-- **Interactive Sandbox Previews:** Built-in `▶ Run Web Preview` (`<iframe sandbox="allow-scripts">`) for HTML/SVG outputs and `♪ Play Synth Preview` (Web Audio API polyphonic chord & note synthesizer) for ` ```music ` blocks.
+  - `🎙️ Voice`: Continuous English (`en-US`) Web Speech API dictation with automatic restart across pauses until stopped (no silent fallback).
+  - `🎙️ Whisper`: Low-RAM offline **`whisper-tiny.en` (`q8`, `wasm`, `~41 MB`)** with Direct PCM capture, parallel `MediaRecorder` backup, live timer, and volume meter.
+- **Universal File Reader (`📎 Attach File`):** Code/Text, PDF (`PDF.js` + scanned OCR fallback), Word (`.docx` via `Mammoth.js`), Excel (`.xlsx/.xls/.ods` via `SheetJS`), Images (OCR + Color Palette + **auto-SmolVLM Vision** when cached), Audio/Songs (Duration, BPM, dB Loudness, Pitch + **auto-Whisper** when cached), Videos (4 Keyframes + Audio extraction `≤ 60 MB`), and Binary headers.
+- **Universal Anti-Repetition Loop Guard:** Applies `penalty_repeat` / `repetition_penalty`, `frequency_penalty`, and `presence_penalty` plus real-time streaming tail loop detection across all models.
+- **Live Sandbox Previews:** Built-in `▶ Preview` (`<iframe sandbox="allow-scripts">`) for HTML/SVG outputs and `♪ Play` (Web Audio API polyphonic synthesizer) for ` ```music ` blocks.
 
 ---
 
-## 📦 Complete Model Catalog (All Supported Models)
+## 📦 Complete Model Catalog
 
 ### 1. Mobile / iPhone Safe LLMs (`.gguf` via `wllama`)
-| Model | Quantization | Size | Best Use Case | Source |
+| Model | Quant | Size | Best Use Case | Repo |
 | :--- | :--- | :--- | :--- | :--- |
-| **SmolLM2 135M Instruct** | `Q4_K_M` | `110 MB` | Ultra-tiny quick test | `bartowski/SmolLM2-135M-Instruct-GGUF` |
-| **SmolLM2 360M Instruct** | `IQ4_XS` | `~210 MB` | Compact iPhone chat | `bartowski/SmolLM2-360M-Instruct-GGUF` |
+| **SmolLM2 135M Instruct** | `Q4_K_M` | `110 MB` | Ultra-tiny test | `bartowski/SmolLM2-135M-Instruct-GGUF` |
+| **SmolLM2 360M Instruct** | `IQ4_XS` | `~210 MB` | Compact mobile chat | `bartowski/SmolLM2-360M-Instruct-GGUF` |
 | **SmolLM2 360M Instruct** | `Q4_0` | `230 MB` | **Default** safest iPhone model | `bartowski/SmolLM2-360M-Instruct-GGUF` |
-| **Qwen 3 0.6B** | `Q4_K_M` | `397 MB` | Tiny reasoning & chat | `unsloth/Qwen3-0.6B-GGUF` |
+| **Qwen 3 0.6B** | `Q4_K_M` | `397 MB` | Tiny reasoning | `unsloth/Qwen3-0.6B-GGUF` |
 | **Qwen 3.5 0.8B** | `Q3_K_S` | `~410 MB` | Extra-compressed compact LLM | `unsloth/Qwen3.5-0.8B-GGUF` |
-| **Qwen 2.5 Coder 0.5B** | `Q3_K_M` | `~420 MB` | Mobile code & web snippets | `Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF` |
+| **Qwen 2.5 Coder 0.5B** | `Q3_K_M` | `~420 MB` | Mobile code &amp; web snippets | `Qwen/Qwen2.5-Coder-0.5B-Instruct-GGUF` |
 | **Qwen 2.5 0.5B Instruct** | `Q4_K_M` | `491 MB` | General mobile chat | `Qwen/Qwen2.5-0.5B-Instruct-GGUF` |
 
-### 2. High-RAM Phone / Android / Tablet LLMs (`.gguf` via `wllama`)
-| Model | Quantization | Size | Best Use Case | Source |
+### 2. High-RAM Phone / Tablet LLMs (`.gguf` via `wllama`)
+| Model | Quant | Size | Best Use Case | Repo |
 | :--- | :--- | :--- | :--- | :--- |
 | **Llama 3.2 1B Instruct** | `IQ3_M` | `660 MB` | 3-bit compressed assistant | `bartowski/Llama-3.2-1B-Instruct-GGUF` |
 | **Llama 3.2 1B Instruct** | `Q4_K_M` | `808 MB` | Balanced 1B chat | `bartowski/Llama-3.2-1B-Instruct-GGUF` |
 | **Gemma 3 1B IT** | `Q4_K_M` | `806 MB` | Google compact instruct | `unsloth/gemma-3-1b-it-GGUF` |
 | **Qwen 2.5 Coder 1.5B** | `Q4_K_M` | `1.12 GB` | Strong mobile/tablet coding | `Qwen/Qwen2.5-Coder-1.5B-Instruct-GGUF` |
+| **Qwen 3 1.7B** | `Q4_K_M` | `1.28 GB` | Compact reasoning &amp; chat | `unsloth/Qwen3-1.7B-GGUF` |
+| **Qwen 3.5 2B** | `Q4_K_M` | `~1.3 GB` | Latest compact 2B | `unsloth/Qwen3.5-2B-GGUF` |
 
-### 3. PC / Mac Desktop LLMs — 3B to 4B (`.gguf` via `wllama`)
-| Model | Quantization | Size | Best Use Case | Source |
+### 3. PC / Mac Desktop Compressed &amp; Sparse MoE (`.gguf` via `wllama`)
+| Model | Quant | Size | Notes | Repo |
 | :--- | :--- | :--- | :--- | :--- |
-| **Qwen 2.5 Coder 3B** | `Q3_K_M` | `1.59 GB` | Desktop coding (lighter RAM) | `Qwen/Qwen2.5-Coder-3B-Instruct-GGUF` |
-| **Qwen 2.5 Coder 3B** | `Q4_K_M` | `1.93 GB` | Desktop coding & translation | `Qwen/Qwen2.5-Coder-3B-Instruct-GGUF` |
-| **Llama 3.2 3B Instruct** | `IQ3_M` | `1.60 GB` | Compressed desktop chat | `bartowski/Llama-3.2-3B-Instruct-GGUF` |
-| **Llama 3.2 3B Instruct** | `Q4_K_M` | `2.02 GB` | Balanced desktop assistant | `bartowski/Llama-3.2-3B-Instruct-GGUF` |
-| **Gemma 3 4B IT** | `Q4_K_M` | `~2.5 GB` | High-quality 4B desktop | `unsloth/gemma-3-4b-it-GGUF` |
+| **Qwen 2.5 Coder 3B** | `Q3_K_M` / `Q4_K_M` | `1.59 GB` / `1.93 GB` | Desktop coding &amp; translation | `Qwen/Qwen2.5-Coder-3B-Instruct-GGUF` |
+| **Llama 3.2 3B Instruct** | `IQ3_M` / `Q4_K_M` | `1.60 GB` / `2.02 GB` | Balanced desktop chat | `bartowski/Llama-3.2-3B-Instruct-GGUF` |
+| **SmolLM3 3B** | `Q4_K_M` | `1.92 GB` | Compact reasoning model | `ggml-org/SmolLM3-3B-GGUF` |
+| **OLMoE 1B-7B (MoE)** | `IQ2_XXS` | `~2.1 GB` | **6.9B total / 1.3B active** per token | `bartowski/OLMoE-1B-7B-0125-Instruct-GGUF` |
+| **Phi-4 Mini 3.8B** | `Q4_K_M` | `2.49 GB` | Strong logic &amp; coding | `bartowski/microsoft_Phi-4-mini-instruct-GGUF` |
+| **Qwen 3 4B** | `Q4_K_M` | `2.50 GB` | Strong desktop reasoning | `unsloth/Qwen3-4B-GGUF` |
+| **Gemma 3 4B IT** | `Q4_K_M` | `~2.5 GB` | Google 4B instruct | `unsloth/gemma-3-4b-it-GGUF` |
+| **Qwen 3.5 4B** | `Q4_K_M` | `2.74 GB` | Latest 4B desktop | `unsloth/Qwen3.5-4B-GGUF` |
 
-### 4. PC / Mac High-VRAM 3B–7B Models (WebGPU In-Browser + `.gguf` Downloads)
-| Model | Browser Engine (`WebLLM`) | Standalone `.gguf` Download | VRAM / File Size |
+### 4. PC Browser WebGPU Heavyweights (`WebLLM` `3B – 9B`)
+| Model | MLC WebGPU ID | Approx. VRAM | Companion `.gguf` |
 | :--- | :--- | :--- | :--- |
-| **Qwen 2.5 3B Instruct** | `Qwen2.5-3B-Instruct-q4f16_1-MLC` | `qwen2.5-3b-instruct-q4_k_m.gguf` | `~2.4 GB` |
-| **Qwen 2.5 7B Instruct** | `Qwen2.5-7B-Instruct-q4f16_1-MLC` | `Qwen2.5-7B-Instruct-Q4_K_M.gguf` | `~5.0 GB` (GGUF `4.68 GB`) |
-| **Qwen 2.5 Coder 7B** | `Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC` | `qwen2.5-coder-7b-instruct-q4_k_m.gguf` | `~5.0 GB` (GGUF `4.68 GB`) |
-| **Qwen 2.5 7B (Compressed)** | — *(Save for Desktop Apps)* | `Qwen2.5-7B-Instruct-IQ3_M.gguf` | `3.57 GB` |
-| **Qwen 2.5 Coder 7B (Compressed)** | — *(Save for Desktop Apps)* | `qwen2.5-coder-7b-instruct-q3_k_m.gguf` | `3.81 GB` |
+| **Qwen 2.5 3B** | `Qwen2.5-3B-Instruct-q4f16_1-MLC` | `~2.4 GB` | `qwen2.5-3b-instruct-q4_k_m.gguf` |
+| **Qwen 3 4B** | `Qwen3-4B-q4f16_1-MLC` | `~2.8 GB` | `Qwen3-4B-Q4_K_M.gguf` |
+| **Mistral 7B v0.3** | `Mistral-7B-Instruct-v0.3-q4f16_1-MLC` | `~4.5 GB` | — |
+| **Qwen 2.5 7B** | `Qwen2.5-7B-Instruct-q4f16_1-MLC` | `~5.0 GB` | `Qwen2.5-7B-Instruct-Q4_K_M.gguf` |
+| **Qwen 2.5 Coder 7B** | `Qwen2.5-Coder-7B-Instruct-q4f16_1-MLC` | `~5.0 GB` | `qwen2.5-coder-7b-instruct-q4_k_m.gguf` |
+| **Llama 3.1 8B** | `Llama-3.1-8B-Instruct-q4f16_1-MLC` | `~5.0 GB` | — |
+| **DeepSeek-R1 Qwen 7B** | `DeepSeek-R1-Distill-Qwen-7B-q4f16_1-MLC` | `~5.1 GB` | — *(Thinking/Reasoning)* |
+| **DeepSeek-R1 Llama 8B** | `DeepSeek-R1-Distill-Llama-8B-q4f16_1-MLC` | `~5.5 GB` | — *(Thinking/Reasoning)* |
+| **Qwen 3 8B** | `Qwen3-8B-q4f16_1-MLC` | `~5.5 GB` | — |
+| **Gemma 2 9B IT** | `gemma-2-9b-it-q4f16_1-MLC` | `~6.0 GB` | — |
 
-### 5. Local Image Generation Models (`🎨 Image AI` Tab)
-| Model | Engine | Size | Native Output &amp; Export Pipeline |
+### 5. Giant PC Workstation `.gguf` Downloads *(Native Apps: Ollama / LM Studio / `llama.cpp`)*
+| Model | Quant | Size | Active Params / Notes |
 | :--- | :--- | :--- | :--- |
-| **SDXS-512 DreamShaper** | `onnxruntime-web@1.24.3` (WebGPU) + `Xenova/clip-vit-large-patch14` | `~880 MB` (`246 MB` Text Encoder + `632 MB` UNet + `2.5 MB` TAESD VAE) | 1-step `512×512` generation (sequential load/release to save RAM) → **3×3 Sharpen + Progressive Upscale** up to `4K` &amp; `8K` (`7680×4320` / `7680×7680`) PNG + Fullscreen Zoom Preview |
-| **DeepSeek Janus-Pro 1B** | `@huggingface/transformers@3` (WebGPU) | `~2.2 GB` (`onnx-community/Janus-Pro-1B-ONNX`) | `384×384` multimodal image generation → Upscaled up to `4K` / `8K` PNG |
+| **Qwen 2.5 7B** | `IQ3_M` | `3.57 GB` | Compact 7B |
+| **Qwen 2.5 Coder 7B** | `Q3_K_M` | `3.81 GB` | Compact 7B coding |
+| **OLMoE 1B-7B (MoE)** | `Q4_K_M` | `4.20 GB` | **6.9B total / 1.3B active** |
+| **Qwen 1.5 MoE A2.7B** | `Q2_K` | `5.51 GB` | **14.3B total / 2.7B active** |
+| **Gemma 3 12B IT** | `Q4_K_M` | `7.30 GB` | Google 12B |
+| **Qwen 2.5 Coder 14B** | `Q4_K_M` | `8.99 GB` | Pro software engineering |
+| **Qwen 3 14B** | `Q4_K_M` | `9.00 GB` | Desktop reasoning &amp; chat |
+| **Qwen 3 30B-A3B (MoE)** | `Q4_K_M` | `18.6 GB` | **30B total / 3B active** speed |
+| **Qwen 3 32B** | `Q4_K_M` | `19.8 GB` | Workstation dense 32B |
+| **Qwen 2.5 Coder 32B** | `Q4_K_M` | `19.9 GB` | Workstation coding 32B |
 
-### 6. Persistent Offline Helper Models (`📦 Offline Models` Tab)
-| Model | Purpose | Size | Storage &amp; Export |
+### 6. Optional Uncensored / Abliterated Models *(Locked Behind 18+ DOB Gate)*
+| Model | Quant | Size | Repo |
 | :--- | :--- | :--- | :--- |
-| **Whisper Tiny** (`onnx-community/whisper-tiny`) | Offline mic speech-to-text &amp; audio/video track transcription | `~45–65 MB` | IndexedDB (`env.customCache`) + `whisper-tiny-offline.atelierpack` |
-| **SmolVLM-256M-Instruct** (`HuggingFaceTB/SmolVLM-256M-Instruct`, `q4`) | Offline image, UI screenshot &amp; video keyframe vision analysis | `~350 MB` | IndexedDB (`env.customCache`) + `smolvlm-256m-offline.atelierpack` (auto-runs on image upload once cached) |
-| **Tesseract.js OCR (`eng`)** (`tesseract.js@5.1.1`) | Offline text extraction from images &amp; scanned PDFs | `~15 MB` | Tesseract IndexedDB + Service Worker runtime cache |
+| **Qwen 3 0.6B Abliterated** | `Q4_K_M` | Mobile | `bartowski/mlabonne_Qwen3-0.6B-abliterated-GGUF` |
+| **Dolphin 3.0 Llama 3.2 1B** | `Q2_K_L` | `644 MB` | `bartowski/Dolphin3.0-Llama3.2-1B-GGUF` |
+| **Qwen 3 1.7B Abliterated** | `Q4_K_M` | Tablet/PC | `bartowski/mlabonne_Qwen3-1.7B-abliterated-GGUF` |
+| **Dolphin 3.0 Llama 3.2 3B** | `Q4_K_M` | `2.02 GB` | `bartowski/Dolphin3.0-Llama3.2-3B-GGUF` |
+
+### 7. Image Generation, Real Video Hub &amp; Offline Helper Models
+| Model | Tab / Role | Size | Storage &amp; Format |
+| :--- | :--- | :--- | :--- |
+| **SDXS-512 DreamShaper** | `🎨 Image` — 1-step FP16 Stable Diffusion (`onnxruntime-web` WebGPU) | `~880 MB` | `CacheStorage` + `.sdpack` export/restore + direct `.onnx` links + **up to 8K upscaled PNG** |
+| **DeepSeek Janus-Pro 1B** | `🎨 Image` — Multimodal WebGPU image generator | `~2.2 GB` | IndexedDB v2 + `.atelierpack` export/restore + **up to 8K upscaled PNG** |
+| **Wan 2.2 TI2V-5B** | `🎬 Video` — **Real T2V + I2V** (PC `stable-diffusion.cpp` / ComfyUI) | `2.55 GB` (`Q3_K_M`) / `3.87 GB` (`Q5_1`) *(+ VAE)* | Direct `.gguf` download + local PC `sd-server` bridge |
+| **Whisper Tiny EN** | `📦 Offline` — Low-RAM `q8` WASM STT | `~41 MB` | IndexedDB v2 + `whisper-tiny-offline.atelierpack` |
+| **SmolVLM-256M-Instruct** | `📦 Offline` — Vision AI (`q4`) for images/frames | `~350 MB` | IndexedDB v2 + `smolvlm-256m-offline.atelierpack` |
+| **Tesseract.js OCR (`eng`)** | `📦 Offline` — Image &amp; scanned PDF text extraction | `~15 MB` | Tesseract IndexedDB + Service Worker cache |
 
 ---
 
 ## 📋 Skill System Verification Report (1,224+ Skills)
 
-This report documents the architectural verification of how the **1,224+ Skill System** (`24` Deep Flagship Skills + `20` Domains × `60` Specialized Roles = `1,200` Matrix Skills + Custom User Skills) operates inside `index.html` (v8.0).
+This report documents how the **1,224+ Skill System** (`24` Deep Flagship Skills + `20` Domains × `60` Specialized Roles = `1,200` Matrix Skills + Custom User Skills) operates in `index.html` (v8.0).
 
-### 1. Skill Pipeline & Mechanism Verification
-| Component | Implementation Verified in `index.html` | Status | Notes |
+| Component | Verified Implementation | Status | Notes |
 | :--- | :--- | :--- | :--- |
-| **Catalog Generation (`buildSkillCatalog`)** | Combines `customSkills` + `24` `FLAGSHIP_SKILLS` + `20 × 60 = 1,200` domain/role matrix entries (`1,224+` total). | ✅ Verified in Code | Dynamically updates `Skills (1224+)` badge and category filter dropdown. |
-| **Search &amp; Virtual Window (`renderSkillGrid`)** | Filters across `name`, `cat`, and `kw[]`; renders top `48` matches per query to keep mobile DOM fast. | ✅ Verified in Code | Prevents mobile UI lag when browsing 1,200+ entries. |
-| **Auto-Skill Router (`resolveActiveSkills`)** | Tokenizes prompt + attached file metadata (`name`, `kind`) and scores keyword matches against all `1,224+` skills, giving priority weighting to deep flagship skills. | ✅ Verified in Code | Combines up to 2 active skills (pinned + auto-routed) and injects their `prompt` into `messages[0]` (`role: "system"`). |
-| **Active Skill Provenance Badge (`createAIMsg`)** | Displays the exact active skill name(s) (`📜 <Skill Name>`) at the top of each assistant response bubble. | ✅ Verified in Code | Confirms which skill(s) governed every reply. |
-| **Custom Skill Persistence &amp; Backup** | Saves user-created skills to `localStorage` (`atelier_custom_skills_v7`) and supports `.json` Export &amp; Import. | ✅ Verified in Code | Survives reloads; portable across devices. |
-| **Interactive Tool Hooks (`renderMarkdown` + `attachCodeButtons`)** | Automatically binds `▶ Run Web Preview` to ` ```html ` / ` ```svg ` blocks and `♪ Play Synth Preview` (Web Audio polyphonic synth) to ` ```music ` / ` ```notes ` blocks. | ✅ Verified in Code | Web UI, Game, and Music Composer skills produce runnable/playable outputs offline. |
-| **Multimodal Skill Context Injection (`sendMessage`)** | Budgets extracted text from PDF, DOCX, XLSX, OCR, SmolVLM Vision, Audio BPM/Pitch, Whisper transcripts, and Video keyframes to fit `Ctx: 1024/2048/4096`. | ✅ Verified in Code | Prevents context-window overflow on small mobile LLMs. |
-| **Anti-Repetition Protection (`detectLoopReason` + Penalties)** | Applies `penalty_repeat`, `frequency_penalty`, `presence_penalty` + real-time tail loop truncation across all skills and models. | ✅ Verified in Code | Eliminates infinite repetition loops common in `135M–1B` models. |
+| **Catalog Generation (`buildSkillCatalog`)** | Combines `customSkills` + `24` `FLAGSHIP_SKILLS` + `20 × 60 = 1,200` matrix entries (`1,224+` total). | ✅ Verified in Code | Dynamically updates `Skills (1224+)` badge and dropdown category counts. |
+| **Full-Catalog Display (`renderSkillGrid`)** | Displays **all 1,224+ matching skills** using progressive `requestAnimationFrame` batching (`120` instant + `200`/frame) and event delegation. | ✅ Verified in Code | Smooth mobile scrolling without losing scroll position when pinning. |
+| **Auto-Skill Router (`resolveActiveSkills`)** | Tokenizes prompt + attached file metadata (`name`, `kind`) and scores keywords across all `1,224+` skills. | ✅ Verified in Code | Injects up to 2 active skills (pinned + auto-routed) into `messages[0]`. |
+| **Provenance Badge (`createAIMsg`)** | Renders `📜 <Skill Name>` at the top of each assistant reply. | ✅ Verified in Code | Transparently shows which skill(s) governed every response. |
+| **Custom Skills &amp; JSON Backup** | Saves custom skills in `localStorage` (`atelier_custom_skills_v7`) with Export/Import `.json`. | ✅ Verified in Code | Survives reloads; portable across devices. |
+| **Interactive Previews (`renderMarkdown`)** | Binds `▶ Preview` to ` ```html ` / ` ```svg ` blocks and `♪ Play` (Web Audio synth) to ` ```music ` / ` ```notes ` blocks. | ✅ Verified in Code | Web UI, Game, and Music Composer skills produce runnable/playable outputs offline. |
+| **Context-Budgeted Multimodal Injection** | Caps extracted text from PDF, DOCX, XLSX, OCR, SmolVLM, Audio BPM/Pitch, Whisper, and Video keyframes to fit `Ctx: 1024/2048/4096`. | ✅ Verified in Code | Prevents context-window overflows on compact LLMs. |
+| **Anti-Repetition Guard (`detectLoopReason`)** | Native sampling penalties + real-time tail truncation across both `wllama` and `WebLLM`. | ✅ Verified in Code | Stops looping outputs common in small quantized models. |
 
-### 2. Flagship Skill Categories Verified
-- **UI/UX &amp; Web Development:** `UI/UX Product Architect`, `Modern Vintage UI Designer`, `Web Developer + Live Preview`, `HTML5 Game & Canvas Builder` *(outputs runnable ` ```html ` sandbox previews)*.
-- **Software Engineering &amp; Bug Hunting:** `Mobile App Engineer (iOS/Android)`, `Software Systems Architect`, `Bug Hunter & Root-Cause Detective`, `Cybersecurity & Code Auditor`, `API & Network Debugger`, `Polyglot Code Translator`, `Database & SQL Architect`, `Python Automation & Data Pro`, `Regex & Terminal Command Crafter`.
-- **Music &amp; Composers:** `Music Composer (Playable Synth)`, `Classical & Film Score Composer`, `Lo-Fi & Synthwave Producer`, `Audio & Song Signal Analyst` *(outputs playable ` ```music ` chord/note progressions + critiques uploaded audio BPM/Pitch/Transcript)*.
-- **Media, Documents &amp; Assistants:** `Video & Film Analyst`, `Image & Screenshot Inspector`, `Document, PDF & Spreadsheet Analyst`, `Technical README & Spec Writer`, `Prompt & Local AI Optimizer`, `Socratic Q&A & Precision Tutor`, `Executive AI Assistant`.
-
-### 3. Practical Scope &amp; Honest Caveats
-- **Model Capacity Governs Skill Depth:** While all `1,224+` skills correctly route and inject structured system instructions at runtime, **output reasoning quality depends directly on the loaded model**:
-  - `135M – 0.8B` (Mobile Safe): Best for concise Q&A, short summaries, simple HTML/CSS widgets, and short chord progressions.
-  - `1.5B – 3B` (Tablet / Desktop): Reliable multi-step bug hunting, document analysis, Python scripts, and code translation.
-  - `7B WebGPU` (PC/Mac): Best adherence to complex architectural, security audit, and polyglot translation skills.
-- **Verification Scope:** Skill routing, system-prompt injection, `localStorage` persistence, preview hooks, and anti-loop guards are verified structurally across the codebase; individual prompt accuracy across all 1,224 combinations has not been exhaustively benchmarked as an automated suite and remains subject to quantized local LLM limitations.
+**Practical Caveat:** While routing, prompt injection, persistence, and preview hooks are structurally verified across the codebase, individual reasoning quality depends on the loaded model size (`135M–0.8B` for short Q&amp;A/snippets; `1.5B–3B` for balanced coding/analysis; `7B–9B WebGPU` / `14B–32B PC` for deep engineering and complex workflows). Individual accuracy across all 1,224 combinations has not been exhaustively benchmarked as an automated suite.
 
 ---
 
 ## 🚀 Setup &amp; Deployment (GitHub Pages)
 
 ```text
-├── index.html   # Complete Atelier AI v8.0 frontend & inference engine
-├── sw.js        # Service Worker for offline UI shell & JS/WASM runtime caching
-└── README.md    # Documentation & verification report
+├── index.html   # Complete Atelier AI v8.0 application
+├── sw.js        # Service Worker for offline UI shell & runtime caching
+└── README.md    # Documentation, full model catalog & verification report
 ```
 
-1. Upload `index.html`, `sw.js`, and `README.md` to the root of your public GitHub repository.
+1. Upload `index.html`, `sw.js`, and `README.md` to the root of your public `Local-Ai-` repository.
 2. Enable **GitHub Pages** (`Settings → Pages → Deploy from a branch → main / (root)`).
-3. Open your `https://` site in **Safari (iOS)** or **Chrome/Edge (Desktop)**.
-4. *(For Offline Use)* Visit **📦 Offline Models** once to download Whisper, SmolVLM Vision, and OCR (and optionally export `.atelierpack` backups), and save a `.gguf` file via **⬇ Save .gguf**.
+3. Open **https://finalalpha1org-lab.github.io/Local-Ai-/** in **Safari (iOS)** or **Chrome/Edge (Desktop)**.
+4. For best mobile stability, visit **📦 Offline** first to cache **Whisper EN (`q8 ~41 MB`)**, **OCR**, and optionally **SmolVLM Vision AI** before loading a chat LLM.
 
 ---
 
-## ⚠️ Browser &amp; Hardware Limits
+## ⚠️ Important Limitations &amp; Disclaimers
 
-- **iOS Browser Memory Ceiling:** Apple WebKit limits each browser tab (`WebContent`) to ~1.5–2.0 GB RAM. On iPhone, use `135M–600M` `.gguf` models with **CPU Safe** and **Ctx: 1024**.
-- **Web Speech on iOS 3rd-Party Browsers:** Apple restricts `SpeechRecognition` inside Chrome/Edge on iOS (`service-not-allowed`). Use **Apple Safari** (with Dictation enabled in iOS Settings) for `🎙️ Voice`, or use **`🎙️ Whisper`** for 100% offline recording in any browser.
-- **Desktop 7B &amp; 8K Exports:** Running `7B` WebGPU models and exporting `8K` (`7680×4320` / `7680×7680`) PNG canvases requires a Desktop PC/Mac with 8–16 GB+ RAM.
+- **AI Accuracy:** Local AI models can make mistakes or produce inaccurate results. Always verify important information and generated code.
+- **iOS Memory Ceiling &amp; Dictation:** iOS browser tabs enforce ~1.5–2.0 GB RAM limits—use `135M–600M` models with **CPU Safe** and **Ctx: 1024** on iPhone. Apple blocks Web Speech inside 3rd-party iOS browsers (use **Apple Safari** for `🎙️ Voice`, or **`🎙️ Whisper`** for offline local transcription).
+- **Browser vs. Native PC Workloads:** Realistic **Text-to-Video / Image-to-Video (`Wan 2.2 TI2V-5B`)**, **Giant LLMs (`12B–32B` / `30B-A3B MoE`)**, and **8K PNG canvas exports** require PC/Mac hardware (8–32 GB+ VRAM/RAM) and native runners such as `stable-diffusion.cpp` (`sd-server`), `ComfyUI`, `Ollama`, or `LM Studio`.
+- **18+ Gate &amp; Uncensored Models:** The Date-of-Birth confirmation is a client-side self-declaration UI prompt only. Unfiltered local models contain no built-in safety moderation; users are solely responsible for ensuring lawful and responsible use.
 
 ---
 
 ## 🛠️ Powered By
 
-- [`@wllama/wllama`](https://github.com/ngxson/wllama) (`llama.cpp` WASM/WebGPU) &amp; [`@mlc-ai/web-llm`](https://github.com/mlc-ai/web-llm)
+- [`@wllama/wllama`](https://github.com/ngxson/wllama) (`llama.cpp` WASM/WebGPU), [`@mlc-ai/web-llm`](https://github.com/mlc-ai/web-llm), &amp; [`stable-diffusion.cpp`](https://github.com/leejet/stable-diffusion.cpp)
 - [`onnxruntime-web`](https://onnxruntime.ai/) &amp; [`@huggingface/transformers`](https://huggingface.co/docs/transformers.js)
-- [`pdfjs-dist`](https://mozilla.github.io/pdf.js/), [`mammoth.js`](https://github.com/mwilliamson/mammoth.js), [`SheetJS (xlsx)`](https://sheetjs.com/), and [`tesseract.js`](https://github.com/naptha/tesseract.js)
-- Open-weight models by **HuggingFaceTB**, **Qwen**, **Meta**, **Google**, **DeepSeek**, **OpenAI (Whisper)**, **bartowski**, **Unsloth**, and **skillsafeai**.
+- [`pdfjs-dist`](https://mozilla.github.io/pdf.js/), [`mammoth.js`](https://github.com/mwilliamson/mammoth.js), [`SheetJS`](https://sheetjs.com/), &amp; [`tesseract.js`](https://github.com/naptha/tesseract.js)
+- Open-weight models by **HuggingFaceTB**, **Qwen**, **Meta**, **Google**, **DeepSeek**, **Mistral**, **Microsoft (Phi)**, **AllenAI (OLMoE)**, **OpenAI (Whisper)**, **Wan**, **Eric Hartford (Dolphin)**, **mlabonne**, **bartowski**, **Unsloth**, **QuantStack**, and **skillsafeai**.
