@@ -178,7 +178,6 @@
     .filmstrip { display: flex; gap: 4px; flex-wrap: wrap; margin-top: 4px; }
     .filmstrip img { width: 54px; height: 34px; object-fit: cover; border-radius: 3px; border: 1px solid var(--border); }
 
-    /* Dedicated Stable Voice / Mic Meter Bar */
     .mic-status-bar {
       display: none; align-items: center; gap: 8px; padding: 4px 8px;
       background: #15110d; border: 1px solid var(--border); border-radius: 6px;
@@ -188,16 +187,9 @@
       font-family: ui-monospace, monospace; font-variant-numeric: tabular-nums;
       font-size: 11px; font-weight: 700; color: #f2a299; min-width: 48px;
     }
-    .mic-meter-track {
-      flex: 1; height: 6px; background: #261e16; border-radius: 999px; overflow: hidden;
-    }
-    .mic-meter-fill {
-      height: 100%; width: 0%; background: linear-gradient(90deg, var(--sage), var(--brass), var(--crimson));
-      transition: width 0.08s linear;
-    }
-    .mic-status-msg {
-      font-size: 10px; color: var(--brass); min-height: 14px; line-height: 1.3;
-    }
+    .mic-meter-track { flex: 1; height: 6px; background: #261e16; border-radius: 999px; overflow: hidden; }
+    .mic-meter-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--sage), var(--brass), var(--crimson)); transition: width 0.08s linear; }
+    .mic-status-msg { font-size: 10px; color: var(--brass); min-height: 14px; line-height: 1.3; }
 
     .composer-wrap {
       background: var(--panel); border-top: 1px solid var(--border);
@@ -205,20 +197,14 @@
     }
     .composer-tools { display: flex; gap: 5px; align-items: center; flex-wrap: wrap; }
     .composer { display: flex; gap: 5px; align-items: flex-end; }
-    textarea {
-      flex: 1; resize: none; min-height: 36px; max-height: 110px;
-      padding: 7px 9px; line-height: 1.35; font-size: 12px;
-    }
+    textarea { flex: 1; resize: none; min-height: 36px; max-height: 110px; padding: 7px 9px; line-height: 1.35; font-size: 12px; }
 
     .ai-disclaimer {
       background: #130f0b; border-top: 1px solid #2b2219; color: var(--muted);
       font-size: 9.5px; text-align: center; padding: 3px 8px; line-height: 1.25;
     }
 
-    /* Skills & Offline Models Cards */
-    .skills-wrap, .offline-wrap {
-      flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px;
-    }
+    .skills-wrap, .offline-wrap { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; }
     .skill-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 7px; }
     .skill-card, .offline-card {
       background: var(--panel); border: 1px solid var(--border); border-radius: 7px;
@@ -234,7 +220,6 @@
     }
     .custom-skill-box.open { display: flex; }
 
-    /* Image AI */
     .img-area { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 8px; align-items: center; }
     .info-box {
       width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--muted);
@@ -402,7 +387,7 @@
       <div class="msg system-note">
         <b class="serif" style="color:var(--brass);">Atelier AI v8.0 — Persistent Offline Models &amp; Anti-Loop Guard</b><br/>
         • <b>Pre-Cache Voice &amp; Vision Once:</b> Open <b>📦 Offline Models</b> to download <b>Whisper</b>, <b>SmolVLM Vision AI</b>, and <b>OCR</b> into permanent IndexedDB storage (or export <code>.atelierpack</code> files to your phone!). Once cached, image uploads &amp; voice transcription work <b>instantly offline</b>.<br/>
-        • <b>Voice Buttons:</b> <b>🎙️ Voice</b> uses native Web Speech (requests audio capture permission first, no silent fallback). <b>🎙️ Whisper</b> records raw mic PCM with a live volume meter and transcribes 100% locally.
+        • <b>Voice Buttons:</b> <b>🎙️ Voice</b> uses native Web Speech (Safari / Desktop). <b>🎙️ Whisper</b> records mic audio directly and transcribes 100% locally (works in iPhone Chrome too).
       </div>
     </main>
 
@@ -625,7 +610,7 @@
   const WLLAMA_COMPAT = { wasm: "https://cdn.jsdelivr.net/npm/@wllama/wllama-compat@4.1.0/wasm/wllama.wasm" };
   if ("serviceWorker" in navigator) navigator.serviceWorker.register("./sw.js").catch(() => {});
 
-  // 1. PERSISTENT INDEXEDDB CUSTOM CACHE FOR TRANSFORMERS.JS + .ATELIERPACK
+  // 1. PERSISTENT INDEXEDDB CACHE
   const IDB_NAME = "atelier_ai_models_v1";
   const IDB_STORE = "files";
 
@@ -670,14 +655,8 @@
           r.onerror = () => rej(r.error);
         });
         if (!rec || !rec.bytes) return undefined;
-        return new Response(rec.bytes, {
-          status: rec.status || 200,
-          statusText: rec.statusText || "OK",
-          headers: rec.headers || {}
-        });
-      } catch {
-        return undefined;
-      }
+        return new Response(rec.bytes, { status: rec.status || 200, statusText: rec.statusText || "OK", headers: rec.headers || {} });
+      } catch { return undefined; }
     },
     async put(request, response) {
       const url = typeof request === "string" ? request : request.url;
@@ -691,17 +670,12 @@
         const db = await openModelDB();
         await new Promise((res, rej) => {
           const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put({
-            url, tag, size: bytes.byteLength, bytes,
-            status: clone.status, statusText: clone.statusText, headers
-          });
+          tx.objectStore(IDB_STORE).put({ url, tag, size: bytes.byteLength, bytes, status: clone.status, statusText: clone.statusText, headers });
           tx.oncomplete = () => res();
           tx.onerror = () => rej(tx.error);
         });
         refreshOfflineStatusUI();
-      } catch (e) {
-        console.warn("IDB cache put failed:", e);
-      }
+      } catch (e) { console.warn("IDB cache put failed:", e); }
     }
   };
 
@@ -714,14 +688,11 @@
         const req = idx.getAll(tag);
         req.onsuccess = () => {
           const items = req.result || [];
-          const totalBytes = items.reduce((s, it) => s + (it.size || 0), 0);
-          res({ count: items.length, bytes: totalBytes, items });
+          res({ count: items.length, bytes: items.reduce((s, it) => s + (it.size || 0), 0), items });
         };
         req.onerror = () => rej(req.error);
       });
-    } catch {
-      return { count: 0, bytes: 0, items: [] };
-    }
+    } catch { return { count: 0, bytes: 0, items: [] }; }
   }
 
   async function deleteTagCache(tag) {
@@ -738,9 +709,7 @@
   }
 
   async function configureTransformers() {
-    if (!tfModule) {
-      tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
-    }
+    if (!tfModule) tfModule = await import("https://cdn.jsdelivr.net/npm/@huggingface/transformers@3");
     tfModule.env.useBrowserCache = false;
     tfModule.env.useCustomCache = true;
     tfModule.env.customCache = idbModelCache;
@@ -1004,13 +973,8 @@
       vlmStatusPill.className = "pill";
     }
 
-    if (ocrDone) {
-      ocrStatusPill.textContent = "✅ Cached Offline";
-      ocrStatusPill.className = "pill ok";
-    } else {
-      ocrStatusPill.textContent = "⚪ Not Cached";
-      ocrStatusPill.className = "pill";
-    }
+    if (ocrDone) { ocrStatusPill.textContent = "✅ Cached Offline"; ocrStatusPill.className = "pill ok"; }
+    else { ocrStatusPill.textContent = "⚪ Not Cached"; ocrStatusPill.className = "pill"; }
 
     if (navigator.storage && navigator.storage.estimate) {
       try {
@@ -1097,19 +1061,15 @@
 
   cacheWhisperBtn.addEventListener("click", async () => {
     cacheWhisperBtn.disabled = true;
-    try {
-      await ensureWhisper((pct, msg) => setOfflineProgress(pct, msg));
-      setOfflineProgress(100, "✅ Whisper Tiny cached permanently in IndexedDB!");
-    } catch (err) { setOfflineProgress(0, "❌ Whisper Cache Error: " + err.message); }
+    try { await ensureWhisper((pct, msg) => setOfflineProgress(pct, msg)); setOfflineProgress(100, "✅ Whisper Tiny cached permanently in IndexedDB!"); }
+    catch (err) { setOfflineProgress(0, "❌ Whisper Cache Error: " + err.message); }
     finally { cacheWhisperBtn.disabled = false; }
   });
 
   cacheVlmBtn.addEventListener("click", async () => {
     cacheVlmBtn.disabled = true;
-    try {
-      await ensureSmolVLM((pct, msg) => setOfflineProgress(pct, msg));
-      setOfflineProgress(100, "✅ SmolVLM-256M Vision AI cached permanently in IndexedDB!");
-    } catch (err) { setOfflineProgress(0, "❌ Vision AI Cache Error: " + err.message); }
+    try { await ensureSmolVLM((pct, msg) => setOfflineProgress(pct, msg)); setOfflineProgress(100, "✅ SmolVLM-256M Vision AI cached permanently in IndexedDB!"); }
+    catch (err) { setOfflineProgress(0, "❌ Vision AI Cache Error: " + err.message); }
     finally { cacheVlmBtn.disabled = false; }
   });
 
@@ -1129,19 +1089,12 @@
   async function exportModelPack(tag, filename) {
     setOfflineProgress(10, `Packing ${tag} files from IndexedDB...`);
     const { items } = await getTagStats(tag);
-    if (!items.length) {
-      setOfflineProgress(0, `⚠️ ${tag} is not cached yet. Click Download & Cache first!`);
-      return;
-    }
-    const manifest = items.map(it => ({
-      url: it.url, tag: it.tag, size: it.size,
-      status: it.status || 200, statusText: it.statusText || "OK", headers: it.headers || {}
-    }));
+    if (!items.length) { setOfflineProgress(0, `⚠️ ${tag} is not cached yet. Click Download & Cache first!`); return; }
+    const manifest = items.map(it => ({ url: it.url, tag: it.tag, size: it.size, status: it.status || 200, statusText: it.statusText || "OK", headers: it.headers || {} }));
     const jsonBytes = new TextEncoder().encode(JSON.stringify(manifest));
     const header = new Uint8Array(8);
     header.set([65, 84, 80, 75], 0);
     new DataView(header.buffer).setUint32(4, jsonBytes.byteLength, true);
-
     const blob = new Blob([header, jsonBytes, ...items.map(it => it.bytes)], { type: "application/octet-stream" });
     const a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = filename; a.click();
     setOfflineProgress(100, `✅ Saved ${filename} (${(blob.size/1e6).toFixed(1)} MB) to device storage!`);
@@ -1149,12 +1102,10 @@
 
   exportWhisperBtn.addEventListener("click", () => exportModelPack("whisper", "whisper-tiny-offline.atelierpack"));
   exportVlmBtn.addEventListener("click", () => exportModelPack("smolvlm", "smolvlm-256m-offline.atelierpack"));
-
   clearWhisperBtn.addEventListener("click", async () => { whisperPipe = null; await deleteTagCache("whisper"); setOfflineProgress(0, "🧹 Whisper cache cleared."); });
   clearVlmBtn.addEventListener("click", async () => {
     if (vlmModel && typeof vlmModel.dispose === "function") await vlmModel.dispose().catch(() => {});
-    vlmModel = null; vlmProcessor = null; await deleteTagCache("smolvlm");
-    setOfflineProgress(0, "🧹 SmolVLM Vision cache cleared.");
+    vlmModel = null; vlmProcessor = null; await deleteTagCache("smolvlm"); setOfflineProgress(0, "🧹 SmolVLM Vision cache cleared.");
   });
 
   importPackInput.addEventListener("change", async (e) => {
@@ -1162,24 +1113,18 @@
     importPackInput.value = "";
     try {
       setOfflineProgress(5, `Reading ${file.name}...`);
-      const headBuf = await file.slice(0, 8).arrayBuffer();
-      const hb = new Uint8Array(headBuf);
+      const headBuf = await file.slice(0, 8).arrayBuffer(), hb = new Uint8Array(headBuf);
       if (hb[0] !== 65 || hb[1] !== 84 || hb[2] !== 80 || hb[3] !== 75) throw new Error("Invalid .atelierpack file");
       const jsonLen = new DataView(headBuf).getUint32(4, true);
       const manifest = JSON.parse(new TextDecoder().decode(await file.slice(8, 8 + jsonLen).arrayBuffer()));
       await requestPersistentStorage();
-      const db = await openModelDB();
-      let offset = 8 + jsonLen;
+      const db = await openModelDB(); let offset = 8 + jsonLen;
       for (let i = 0; i < manifest.length; i++) {
-        const entry = manifest[i];
-        const bytes = await file.slice(offset, offset + entry.size).arrayBuffer();
+        const entry = manifest[i], bytes = await file.slice(offset, offset + entry.size).arrayBuffer();
         offset += entry.size;
         await new Promise((res, rej) => {
           const tx = db.transaction(IDB_STORE, "readwrite");
-          tx.objectStore(IDB_STORE).put({
-            url: entry.url, tag: entry.tag, size: entry.size, bytes,
-            status: entry.status || 200, statusText: entry.statusText || "OK", headers: entry.headers || {}
-          });
+          tx.objectStore(IDB_STORE).put({ url: entry.url, tag: entry.tag, size: entry.size, bytes, status: entry.status || 200, statusText: entry.statusText || "OK", headers: entry.headers || {} });
           tx.oncomplete = () => res(); tx.onerror = () => rej(tx.error);
         });
         setOfflineProgress(Math.round(((i + 1) / manifest.length) * 100), `Restoring file ${i + 1}/${manifest.length}...`);
@@ -1200,8 +1145,7 @@
         const unit = sub.slice(-len);
         if (!/[a-zA-Z0-9]{4}/.test(unit)) continue;
         if (/^(<\/[a-z]+>\s*)+$/i.test(unit)) continue;
-        const prev1 = sub.slice(-len * 2, -len);
-        const prev2 = sub.slice(-len * 3, -len * 2);
+        const prev1 = sub.slice(-len * 2, -len), prev2 = sub.slice(-len * 3, -len * 2);
         if (unit === prev1 && unit === prev2) return { type: "phrase", unit, offset };
       }
     }
@@ -1243,26 +1187,16 @@
 
   function renderActiveSkillsStrip() {
     const pinned = pinnedSkillIds.map(id => allSkills.find(s => s.id === id)).filter(Boolean);
-    if (!pinned.length) {
-      activeSkillsStrip.innerHTML = `<span style="font-size:10px; color:var(--muted);">No pinned skills (Auto-Router active)</span>`;
-      return;
-    }
-    activeSkillsStrip.innerHTML = pinned.map(s =>
-      `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}" title="Unpin">✕</button></span>`
-    ).join("");
+    if (!pinned.length) { activeSkillsStrip.innerHTML = `<span style="font-size:10px; color:var(--muted);">No pinned skills (Auto-Router active)</span>`; return; }
+    activeSkillsStrip.innerHTML = pinned.map(s => `<span class="skill-chip">📜 ${escapeHtml(s.name)} <button data-unpin="${s.id}" title="Unpin">✕</button></span>`).join("");
     activeSkillsStrip.querySelectorAll("[data-unpin]").forEach(b => {
-      b.onclick = () => {
-        pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin);
-        renderActiveSkillsStrip();
-        syncPinnedCardsUI();
-      };
+      b.onclick = () => { pinnedSkillIds = pinnedSkillIds.filter(id => id !== b.dataset.unpin); renderActiveSkillsStrip(); syncPinnedCardsUI(); };
     });
   }
 
   function syncPinnedCardsUI() {
     skillGrid.querySelectorAll("[data-pin]").forEach(btn => {
-      const id = btn.dataset.pin;
-      const isPinned = pinnedSkillIds.includes(id);
+      const id = btn.dataset.pin, isPinned = pinnedSkillIds.includes(id);
       btn.className = isPinned ? "active-toggle" : "secondary";
       btn.textContent = isPinned ? "✓ Pinned" : "+ Pin Skill";
       const card = btn.closest(".skill-card");
@@ -1290,9 +1224,7 @@
       const id = pinBtn.dataset.pin;
       if (pinnedSkillIds.includes(id)) pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
       else { if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift(); pinnedSkillIds.push(id); }
-      renderActiveSkillsStrip();
-      syncPinnedCardsUI();
-      return;
+      renderActiveSkillsStrip(); syncPinnedCardsUI(); return;
     }
     const delBtn = e.target.closest("[data-del]");
     if (delBtn) {
@@ -1300,33 +1232,24 @@
       customSkills = customSkills.filter(c => c.id !== id);
       localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
       pinnedSkillIds = pinnedSkillIds.filter(x => x !== id);
-      allSkills = buildSkillCatalog();
-      populateSkillCategories();
-      renderActiveSkillsStrip();
-      renderSkillGrid();
+      allSkills = buildSkillCatalog(); populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
     }
   });
 
   function renderSkillGrid() {
     const token = ++skillRenderToken;
-    const q = skillSearchInput.value.trim().toLowerCase();
-    const cat = skillCatFilter.value;
+    const q = skillSearchInput.value.trim().toLowerCase(), cat = skillCatFilter.value;
     const filtered = allSkills.filter(s => {
       if (cat && cat !== "All Categories" && s.cat !== cat) return false;
       if (!q) return true;
       return s.name.toLowerCase().includes(q) || s.cat.toLowerCase().includes(q) || s.kw.some(k => k.includes(q));
     });
-
     skillsSummary.textContent = `Showing all ${filtered.length} matching skills (Total library: ${allSkills.length} skills). Pin up to 2 manual skills or let Auto-Skill Router select dynamically.`;
-
-    const firstChunk = filtered.slice(0, 120);
-    skillGrid.innerHTML = firstChunk.map(skillCardHtml).join("");
-
+    skillGrid.innerHTML = filtered.slice(0, 120).map(skillCardHtml).join("");
     let idx = 120;
     function appendMore() {
       if (token !== skillRenderToken || idx >= filtered.length) return;
-      const batch = filtered.slice(idx, idx + 200);
-      idx += 200;
+      const batch = filtered.slice(idx, idx + 200); idx += 200;
       skillGrid.insertAdjacentHTML("beforeend", batch.map(skillCardHtml).join(""));
       if (idx < filtered.length) requestAnimationFrame(appendMore);
     }
@@ -1345,16 +1268,12 @@
 
   saveCustomSkillBtn.addEventListener("click", () => {
     const name = csName.value.trim(), cat = csCat.value.trim() || "Custom";
-    const kw = csKeywords.value.split(",").map(x => x.trim().toLowerCase()).filter(Boolean);
-    const prompt = csPrompt.value.trim();
+    const kw = csKeywords.value.split(",").map(x => x.trim().toLowerCase()).filter(Boolean), prompt = csPrompt.value.trim();
     if (!name || !prompt) return alert("Please enter both a Skill Name and Instructions.");
     const newSkill = { id: "custom-" + Date.now(), name, cat, kw: kw.length ? kw : [name.toLowerCase()], prompt, isCustom: true };
     customSkills.unshift(newSkill); localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
-    allSkills = buildSkillCatalog();
-    if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift();
-    pinnedSkillIds.push(newSkill.id);
-    csName.value = ""; csCat.value = ""; csKeywords.value = ""; csPrompt.value = "";
-    customSkillBox.classList.remove("open");
+    allSkills = buildSkillCatalog(); if (pinnedSkillIds.length >= 2) pinnedSkillIds.shift(); pinnedSkillIds.push(newSkill.id);
+    csName.value = ""; csCat.value = ""; csKeywords.value = ""; csPrompt.value = ""; customSkillBox.classList.remove("open");
     populateSkillCategories(); renderActiveSkillsStrip(); renderSkillGrid();
   });
 
@@ -1368,13 +1287,10 @@
     try {
       const arr = JSON.parse(await f.text()); if (!Array.isArray(arr)) throw new Error("Invalid JSON array");
       for (const item of arr) {
-        if (item?.name && item?.prompt) {
-          customSkills.unshift({ id: item.id || ("custom-" + Math.random().toString(36).slice(2, 8)), name: String(item.name), cat: String(item.cat || "Custom"), kw: Array.isArray(item.kw) ? item.kw : [], prompt: String(item.prompt), isCustom: true });
-        }
+        if (item?.name && item?.prompt) customSkills.unshift({ id: item.id || ("custom-" + Math.random().toString(36).slice(2, 8)), name: String(item.name), cat: String(item.cat || "Custom"), kw: Array.isArray(item.kw) ? item.kw : [], prompt: String(item.prompt), isCustom: true });
       }
       localStorage.setItem(CUSTOM_SKILLS_KEY, JSON.stringify(customSkills));
-      allSkills = buildSkillCatalog(); populateSkillCategories(); renderSkillGrid();
-      alert("Custom skills imported!");
+      allSkills = buildSkillCatalog(); populateSkillCategories(); renderSkillGrid(); alert("Custom skills imported!");
     } catch (err) { alert("Import failed: " + err.message); }
     importSkillsInput.value = "";
   });
@@ -1391,10 +1307,7 @@
       for (const s of allSkills) {
         if (selected.some(p => p.id === s.id)) continue;
         let score = 0;
-        for (const k of s.kw) {
-          if (tokens.includes(k)) score += 3;
-          else if (k.length > 3 && text.includes(k)) score += 2;
-        }
+        for (const k of s.kw) { if (tokens.includes(k)) score += 3; else if (k.length > 3 && text.includes(k)) score += 2; }
         if (s.id.startsWith("mx-")) score *= 0.85;
         if (score > bestScore) { bestScore = score; best = s; }
       }
@@ -1404,11 +1317,11 @@
     return selected.slice(0, 2);
   }
 
-  // 6. DEDICATED VOICE & WHISPER RECORDER
-  async function getUnlockedAudioContext() {
+  // 6. FIXED NON-BLOCKING VOICE & DUAL-CAPTURE WHISPER RECORDER
+  function getAudioContextSafe() {
     const AC = window.AudioContext || window.webkitAudioContext;
     if (!sharedAudioCtx || sharedAudioCtx.state === "closed") sharedAudioCtx = new AC();
-    if (sharedAudioCtx.state === "suspended") await sharedAudioCtx.resume();
+    if (sharedAudioCtx.state === "suspended") sharedAudioCtx.resume().catch(() => {});
     return sharedAudioCtx;
   }
 
@@ -1423,7 +1336,7 @@
   }
 
   async function decodeAudioTo16k(arrayBuffer) {
-    const ctx = await getUnlockedAudioContext();
+    const ctx = getAudioContextSafe();
     const audioBuf = await ctx.decodeAudioData(arrayBuffer.slice(0));
     const targetRate = 16000, length = Math.max(1, Math.ceil(audioBuf.duration * targetRate));
     const offline = new OfflineAudioContext(1, length, targetRate);
@@ -1433,112 +1346,202 @@
     return { pcm16k: rendered.getChannelData(0), audioBuf };
   }
 
+  // A) Pure Web Speech Button (direct start inside tap gesture, NO Whisper fallback)
   let speechRec = null, isDictating = false;
-  voiceWebBtn.addEventListener("click", async () => {
+  voiceWebBtn.addEventListener("click", () => {
     const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
     if (!SR) { voiceStatus.textContent = "⚠ Web Speech API is not supported in this browser. Use 🎙️ Whisper."; return; }
     if (isDictating && speechRec) { speechRec.stop(); return; }
 
-    try {
-      if (navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
-        voiceStatus.textContent = "Requesting audio capture permission...";
-        const permStream = await navigator.mediaDevices.getUserMedia({ audio: true });
-        permStream.getTracks().forEach(t => t.stop());
-      }
-    } catch (err) {
-      voiceStatus.textContent = "❌ Microphone permission denied: " + err.message;
-      return;
-    }
-
+    voiceStatus.textContent = "🎤 Starting Web Speech...";
     speechRec = new SR();
-    speechRec.continuous = false; speechRec.interimResults = true; speechRec.lang = voiceLangSelect.value || "en-US";
+    speechRec.continuous = false;
+    speechRec.interimResults = true;
+    speechRec.lang = voiceLangSelect.value || "en-US";
     const baseText = promptEl.value ? promptEl.value + " " : "";
 
     speechRec.onstart = () => {
-      isDictating = true; voiceWebBtn.textContent = "⏹ Stop Voice"; voiceWebBtn.className = "danger";
-      voiceWhisperBtn.disabled = true; voiceStatus.textContent = `🎤 Listening (${speechRec.lang})...`;
+      isDictating = true;
+      voiceWebBtn.textContent = "⏹ Stop Voice";
+      voiceWebBtn.className = "danger";
+      voiceWhisperBtn.disabled = true;
+      voiceStatus.textContent = `🎤 Listening (${speechRec.lang})...`;
     };
     speechRec.onresult = (ev) => {
       let transcript = "";
       for (let i = 0; i < ev.results.length; i++) transcript += ev.results[i][0].transcript;
       promptEl.value = baseText + transcript;
-      promptEl.style.height = "auto"; promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+      promptEl.style.height = "auto";
+      promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
     };
     speechRec.onerror = (ev) => {
-      if (ev.error === "service-not-allowed") voiceStatus.textContent = "⚠ Web Speech blocked by iOS/Browser (enable Dictation in iOS Settings or open in Apple Safari). Use 🎙️ Whisper for local recording.";
-      else if (ev.error === "not-allowed") voiceStatus.textContent = "❌ Audio capture permission blocked in browser settings.";
-      else voiceStatus.textContent = "⚠ Web Speech error: " + ev.error;
+      isDictating = false;
+      voiceWebBtn.textContent = "🎙️ Voice";
+      voiceWebBtn.className = "secondary";
+      voiceWhisperBtn.disabled = false;
+      if (ev.error === "service-not-allowed") {
+        voiceStatus.textContent = "⚠ Blocked by iOS Chrome / Siri settings. Open in Apple Safari (enable iOS Settings → General → Keyboard → Dictation & Privacy → Speech Recognition) or tap 🎙️ Whisper.";
+      } else if (ev.error === "not-allowed") {
+        voiceStatus.textContent = "❌ Microphone permission denied in browser settings.";
+      } else {
+        voiceStatus.textContent = "⚠ Web Speech error: " + ev.error;
+      }
     };
     speechRec.onend = () => {
-      isDictating = false; voiceWebBtn.textContent = "🎙️ Voice"; voiceWebBtn.className = "secondary";
+      isDictating = false;
+      voiceWebBtn.textContent = "🎙️ Voice";
+      voiceWebBtn.className = "secondary";
       voiceWhisperBtn.disabled = false;
     };
 
-    try { speechRec.start(); } catch (err) { voiceStatus.textContent = "⚠ Could not start Web Speech: " + err.message; }
+    try {
+      speechRec.start();
+    } catch (err) {
+      isDictating = false;
+      voiceWhisperBtn.disabled = false;
+      voiceStatus.textContent = "⚠ Could not start Web Speech: " + err.message;
+    }
   });
 
+  // B) Offline Whisper Mic (Immediate getUserMedia + Direct PCM + MediaRecorder Backup)
   let pcmRec = null;
 
   async function stopWhisperRecording() {
-    const st = pcmRec; if (!st) return;
-    pcmRec = null; clearInterval(st.uiTimer); cancelAnimationFrame(st.meterRaf);
-    micStatusBar.classList.remove("open"); micMeterFill.style.width = "0%";
-    try { st.proc.disconnect(); st.analyser.disconnect(); st.src.disconnect(); st.mute.disconnect(); } catch {}
+    const st = pcmRec;
+    if (!st) return;
+    pcmRec = null;
+    clearInterval(st.uiTimer);
+    cancelAnimationFrame(st.meterRaf);
+    micStatusBar.classList.remove("open");
+    micMeterFill.style.width = "0%";
+    voiceWhisperBtn.textContent = "🎙️ Whisper";
+    voiceWhisperBtn.className = "secondary";
+    voiceWebBtn.disabled = false;
+
+    try {
+      if (st.proc) st.proc.disconnect();
+      if (st.analyser) st.analyser.disconnect();
+      if (st.src) st.src.disconnect();
+      if (st.mute) st.mute.disconnect();
+    } catch {}
+
+    let mrBlob = null;
+    if (st.mr && st.mr.state !== "inactive") {
+      mrBlob = await new Promise((resolve) => {
+        const timer = setTimeout(() => resolve(st.mrChunks.length ? new Blob(st.mrChunks, { type: st.mr.mimeType || "audio/mp4" }) : null), 450);
+        st.mr.onstop = () => {
+          clearTimeout(timer);
+          resolve(st.mrChunks.length ? new Blob(st.mrChunks, { type: st.mr.mimeType || "audio/mp4" }) : null);
+        };
+        try { st.mr.stop(); } catch { clearTimeout(timer); resolve(null); }
+      });
+    }
     st.stream.getTracks().forEach(t => t.stop());
 
-    voiceWhisperBtn.textContent = "🎙️ Whisper"; voiceWhisperBtn.className = "secondary"; voiceWebBtn.disabled = false;
     try {
-      const total = st.chunks.reduce((acc, c) => acc + c.length, 0);
-      if (total < st.sampleRate * 0.3) throw new Error("Audio too short — hold at least 1 second before tapping Stop.");
-      const merged = new Float32Array(total);
-      let off = 0; for (const c of st.chunks) { merged.set(c, off); off += c.length; }
-      const pcm16k = resampleTo16k(merged, st.sampleRate);
+      voiceStatus.textContent = "Processing recorded audio...";
+      let pcm16k = null;
+      const totalPcm = st.chunks.reduce((acc, c) => acc + c.length, 0);
+      if (totalPcm >= st.sampleRate * 0.25) {
+        const merged = new Float32Array(totalPcm);
+        let off = 0; for (const c of st.chunks) { merged.set(c, off); off += c.length; }
+        pcm16k = resampleTo16k(merged, st.sampleRate);
+      } else if (mrBlob && mrBlob.size > 500) {
+        const decoded = await decodeAudioTo16k(await mrBlob.arrayBuffer());
+        pcm16k = decoded.pcm16k;
+      }
+
+      if (!pcm16k || pcm16k.length < 4000) {
+        throw new Error("No audio captured — tap 🎙️ Whisper, speak 1–2s+, then tap Stop Mic.");
+      }
+
       const asr = await ensureWhisper((pct, msg) => { voiceStatus.textContent = msg; });
       voiceStatus.textContent = "Transcribing offline...";
       const out = await asr(pcm16k);
       const txt = (out?.text || "").trim();
       if (txt) {
         promptEl.value = (promptEl.value ? promptEl.value + " " : "") + txt;
-        promptEl.style.height = "auto"; promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
+        promptEl.style.height = "auto";
+        promptEl.style.height = Math.min(promptEl.scrollHeight, 110) + "px";
       }
       voiceStatus.textContent = txt ? "✓ Transcribed via Offline Whisper" : "No clear speech detected.";
-    } catch (err) { voiceStatus.textContent = "❌ Whisper error: " + err.message; }
+    } catch (err) {
+      voiceStatus.textContent = "❌ Whisper error: " + err.message;
+    }
   }
 
   voiceWhisperBtn.addEventListener("click", async () => {
     if (pcmRec) { await stopWhisperRecording(); return; }
+    voiceStatus.textContent = "⏳ Requesting microphone permission...";
     try {
-      const ctx = await getUnlockedAudioContext();
-      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw new Error("Audio capture requires HTTPS.");
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true, channelCount: 1 } });
-      const src = ctx.createMediaStreamSource(stream), analyser = ctx.createAnalyser(); analyser.fftSize = 256;
-      const proc = ctx.createScriptProcessor(4096, 1, 1), mute = ctx.createGain(); mute.gain.value = 0;
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+        throw new Error("Microphone capture requires HTTPS.");
+      }
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+      const ctx = getAudioContextSafe();
+
       const chunks = [];
-      proc.onaudioprocess = (e) => { chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
-      src.connect(analyser); analyser.connect(proc); proc.connect(mute); mute.connect(ctx.destination);
+      let src = null, analyser = null, proc = null, mute = null, meterRaf = 0;
+      try {
+        src = ctx.createMediaStreamSource(stream);
+        analyser = ctx.createAnalyser();
+        analyser.fftSize = 256;
+        proc = ctx.createScriptProcessor(4096, 1, 1);
+        mute = ctx.createGain();
+        mute.gain.value = 0;
+        proc.onaudioprocess = (e) => { chunks.push(new Float32Array(e.inputBuffer.getChannelData(0))); };
+        src.connect(analyser);
+        analyser.connect(proc);
+        proc.connect(mute);
+        mute.connect(ctx.destination);
+
+        const timeData = new Uint8Array(analyser.frequencyBinCount);
+        const drawMeter = () => {
+          analyser.getByteTimeDomainData(timeData);
+          let peak = 0;
+          for (let i = 0; i < timeData.length; i++) {
+            const d = Math.abs(timeData[i] - 128) / 128;
+            if (d > peak) peak = d;
+          }
+          micMeterFill.style.width = Math.min(100, Math.round(peak * 220)) + "%";
+          meterRaf = requestAnimationFrame(drawMeter);
+        };
+        meterRaf = requestAnimationFrame(drawMeter);
+      } catch (audioErr) {
+        console.warn("PCM capture warning:", audioErr);
+      }
+
+      let mr = null;
+      const mrChunks = [];
+      if (typeof MediaRecorder !== "undefined") {
+        try {
+          mr = new MediaRecorder(stream);
+          mr.ondataavailable = (ev) => { if (ev.data && ev.data.size > 0) mrChunks.push(ev.data); };
+          mr.start(250);
+        } catch {}
+      }
 
       const startMs = Date.now();
-      micStatusBar.classList.add("open"); micTimer.textContent = "00:00.0";
-      voiceStatus.textContent = "Recording local audio... Tap Stop when finished.";
-      voiceWhisperBtn.textContent = "⏹ Stop Mic"; voiceWhisperBtn.className = "danger"; voiceWebBtn.disabled = true;
+      micStatusBar.classList.add("open");
+      micTimer.textContent = "00:00.0";
+      voiceStatus.textContent = "🔴 Recording... Speak now, tap Stop Mic when done.";
+      voiceWhisperBtn.textContent = "⏹ Stop Mic";
+      voiceWhisperBtn.className = "danger";
+      voiceWebBtn.disabled = true;
 
       const uiTimer = setInterval(() => {
         const s = (Date.now() - startMs) / 1000;
         micTimer.textContent = `${String(Math.floor(s / 60)).padStart(2, "0")}:${(s % 60).toFixed(1).padStart(4, "0")}`;
       }, 100);
 
-      const timeData = new Uint8Array(analyser.frequencyBinCount);
-      let meterRaf = 0;
-      const drawMeter = () => {
-        analyser.getByteTimeDomainData(timeData);
-        let peak = 0;
-        for (let i = 0; i < timeData.length; i++) { const d = Math.abs(timeData[i] - 128) / 128; if (d > peak) peak = d; }
-        micMeterFill.style.width = Math.min(100, Math.round(peak * 220)) + "%";
-        meterRaf = requestAnimationFrame(drawMeter);
-      };
-      meterRaf = requestAnimationFrame(drawMeter);
-      pcmRec = { stream, src, analyser, proc, mute, chunks, sampleRate: ctx.sampleRate, uiTimer, meterRaf };
-    } catch (err) { voiceStatus.textContent = "❌ Mic capture failed: " + err.message; }
+      pcmRec = { stream, src, analyser, proc, mute, chunks, mr, mrChunks, sampleRate: ctx.sampleRate || 48000, uiTimer, meterRaf };
+    } catch (err) {
+      voiceWhisperBtn.textContent = "🎙️ Whisper";
+      voiceWhisperBtn.className = "secondary";
+      voiceWebBtn.disabled = false;
+      micStatusBar.classList.remove("open");
+      voiceStatus.textContent = "❌ Mic capture failed: " + (err?.message || String(err));
+    }
   });
 
   // 7. UNIVERSAL FILE READER
